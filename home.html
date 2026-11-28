@@ -85,6 +85,11 @@
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
+    @keyframes starGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
+      50% { box-shadow: 0 0 14px rgba(56, 189, 248, 0.35); }
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -133,7 +138,8 @@
     .btn-primary-card .ico-svg,
     .btn-info-aba .ico-svg,
     .carousel-arrow .ico-svg,
-    .carousel-status-label .ico-svg {
+    .carousel-status-label .ico-svg,
+    .btn-back-circle .ico-svg {
       stroke-width: 2.65;
     }
 
@@ -147,7 +153,8 @@
     .btn-fav-card .ico-svg,
     .hero-greeting-pill .ico-svg,
     .card-badge-tag .ico-svg,
-    .top-nav-link .ico-svg {
+    .top-nav-link .ico-svg,
+    .max-star-tag .ico-svg {
       stroke-width: 2.25;
     }
 
@@ -174,6 +181,7 @@
       gap: 11px;
     }
 
+    /* ================= BARRA SUPERIOR RECOLHÍVEL (ESTILO PLANILHA) ================= */
     .top-navbar-collapse {
       max-height: 90px;
       opacity: 1;
@@ -205,6 +213,7 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .brand-logo {
@@ -215,12 +224,13 @@
       color: #ffffff;
       font-weight: 800;
       font-size: 18px;
+      flex-shrink: 0;
     }
 
     .brand-logo img {
       height: 32px;
       width: auto;
-      max-width: 145px;
+      max-width: 140px;
       object-fit: contain;
       display: block;
     }
@@ -245,7 +255,7 @@
       color: #38bdf8;
       font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.45px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       white-space: nowrap;
     }
@@ -259,13 +269,30 @@
       animation: pulseDot 2s infinite;
     }
 
+    .max-star-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.24), rgba(56, 189, 248, 0.22));
+      border: 1px solid rgba(56, 189, 248, 0.50);
+      color: #7dd3fc;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      animation: starGlow 3.2s infinite;
+    }
+
     .user-avatar-ring {
       width: 30px;
       height: 30px;
       border-radius: 50%;
       border: 1.5px solid #38bdf8;
       background: rgba(15, 23, 42, 0.85);
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
       color: #7dd3fc;
       font-size: 10.5px;
       font-weight: 800;
@@ -287,21 +314,84 @@
       color: #cbd5e1;
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.35px;
+      letter-spacing: 0.3px;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 8px;
+      padding: 5px 7px;
+      border: 1px solid transparent;
       border-radius: 8px;
       white-space: nowrap;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .top-nav-link:hover,
-    .top-nav-link.active {
+    .top-nav-link:hover {
       color: #38bdf8;
       background: rgba(56, 189, 248, 0.14);
+    }
+
+    .top-nav-link.active {
+      color: #7dd3fc !important;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.16)) !important;
+      border: 1px solid rgba(56, 189, 248, 0.62) !important;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(186, 230, 253, 0.28) !important;
+    }
+
+    .top-nav-link.active .ico-svg {
+      color: #38bdf8 !important;
+      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+    }
+
+    .btn-back-circle {
+      position: relative;
+      overflow: hidden;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.72);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.94));
+      color: #7dd3fc;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 11px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
+    }
+
+    .btn-back-circle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(186, 230, 253, 0.45) 50%, transparent 80%);
+      transform: translateX(-140%);
+      transition: transform 0.52s ease;
+      pointer-events: none;
+    }
+
+    .btn-back-circle:hover:not(:disabled) {
+      transform: translateX(-2px) scale(1.06);
+      border-color: #e0f2fe;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.62), 0 6px 18px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-back-circle:hover:not(:disabled)::before {
+      transform: translateX(140%);
+    }
+
+    .btn-back-circle:active:not(:disabled) {
+      transform: translateX(-1px) scale(0.95);
+    }
+
+    .btn-back-circle.has-prev-tab {
+      border-color: rgba(56, 189, 248, 0.88);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(186, 230, 253, 0.42);
     }
 
     .hero-banner {
@@ -1324,6 +1414,7 @@
 <body>
   <div class="page-container">
 
+    <!-- 1. BARRA SUPERIOR RECOLHÍVEL (MESMO ESTILO DO PLANILHA.HTML) -->
     <div class="top-navbar-collapse">
       <header class="top-navbar">
         <div class="nav-brand-side">
@@ -1338,6 +1429,10 @@
             REDES ONLINE • 12ms · CENTRAL DE CONTROLE
           </span>
 
+          <span class="max-star-tag" id="maxStarTagEl">
+            MAX STAR 2.0
+          </span>
+
           <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
         </div>
 
@@ -1348,6 +1443,7 @@
           <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
           <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
           <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+          <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
         </nav>
       </header>
     </div>
@@ -1438,7 +1534,7 @@
 
     <footer class="ellca-official-footer">
       <div class="footer-system-text" id="footerSysText">
-        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+        <span>Sistema ELLCA <strong>v2.5.0 · Max Star 2.0</strong></span>
         <span>•</span>
         <span>Módulo: <strong>Central de Controle</strong></span>
       </div>
@@ -1483,6 +1579,7 @@
       let timerCarrossel = null;
       let itemAtualDrawer = null;
       let assinaturaDomAtual = "";
+      const pilhaHistoricoAbas = ["home.html"];
 
       let modoIconeAtivo = "nativo"; // "nativo" | "site"
       const cacheIconesSite = {};
@@ -1503,6 +1600,7 @@
         checkCircle: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21.5 11.2V12a9.5 9.5 0 1 1-5.6-8.7"/><polyline points="21.5 4.5 12 14 9 11"/></svg>',
         check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20 6.5 9.5 17 4.5 12"/></svg>',
         rocket: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4.8 16.2c-1.4 1.2-1.8 4.6-1.8 4.6s3.4-.4 4.6-1.8c.65-.8.65-2-.08-2.72a2.05 2.05 0 0 0-2.72-.08z"/><path d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><path d="M9 12H4.5s.5-2.8 1.9-3.8c1.5-1 4.6 0 4.6 0"/><path d="M12 15v4.5s2.8-.5 3.8-1.9c1-1.5 0-4.6 0-4.6"/></svg>',
+        arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
         lock: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.5" y="11" width="17" height="10.5" rx="2.2"/><path d="M7.5 11V7.2a4.5 4.5 0 0 1 9 0V11"/></svg>',
         layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
         pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
@@ -1549,12 +1647,13 @@
         cloud: "cloud",
         rain: "cloud-rain",
         bolt: "zap",
-        checkCircle: "check-circle-2",
+        checkCircle: "circle-check",
         check: "check",
         rocket: "rocket",
+        arrowLeft: "arrow-left",
         lock: "lock",
         layers: "layers",
-        pie: "pie-chart",
+        pie: "chart-pie",
         chart: "bar-chart-3",
         trendUp: "trending-up",
         calendar: "calendar",
@@ -1596,14 +1695,14 @@
         if (!rawSvg || !rawSvg.includes("<svg")) return null;
         const extraClass = name === "search" ? "ico-svg search-ico" : "ico-svg";
         const filledStyle = name === "starFilled" ? ' style="fill:currentColor;"' : "";
-        return rawSvg
-          .replace(/<svg\b([^>]*)>/i, `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">`)
-          .replace(/class="[^"]*"/i, `class="${extraClass}"`);
+        const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
+        if (!innerMatch) return null;
+        return `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">${innerMatch[1]}</svg>`;
       }
 
       async function tentarAtivarIconesDoSite() {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 1400);
+        const timer = setTimeout(() => controller.abort(), 6000);
 
         try {
           const probeUrl = `${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`;
@@ -1797,6 +1896,95 @@
         alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
       });
 
+      // ================= HISTÓRICO DE ABAS & BOTÃO VOLTAR =================
+      const btnVoltarPortal = document.getElementById("btnVoltarHome");
+
+      function obterAbaAtual() {
+        const path = window.location.pathname || "";
+        const nomeArquivo = path.split("/").pop();
+        return nomeArquivo || "home.html";
+      }
+
+      function sincronizarHistoricoAbas() {
+        try {
+          const salvo = JSON.parse(sessionStorage.getItem("ellca_tab_history") || "null");
+          if (Array.isArray(salvo) && salvo.length > 0) {
+            pilhaHistoricoAbas.splice(0, pilhaHistoricoAbas.length, ...salvo);
+          }
+        } catch {}
+        const atual = obterAbaAtual();
+        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
+          pilhaHistoricoAbas.push(atual);
+        }
+        try {
+          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
+        } catch {}
+      }
+
+      function registrarVisitaAba(destinoHref) {
+        if (!destinoHref || destinoHref === "#" || destinoHref.startsWith("#") || destinoHref.startsWith("javascript:")) return;
+        const destino = destinoHref.split("/").pop();
+        const atual = obterAbaAtual();
+        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
+          pilhaHistoricoAbas.push(atual);
+        }
+        if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) {
+          pilhaHistoricoAbas.push(destino);
+        }
+        try {
+          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
+        } catch {}
+      }
+
+      function descobrirAbaAnterior() {
+        const atual = obterAbaAtual();
+        for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
+          if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) {
+            return pilhaHistoricoAbas[i];
+          }
+        }
+        return "home.html";
+      }
+
+      function sincronizarLinkAtivoMenu() {
+        const atual = obterAbaAtual().toLowerCase();
+        document.querySelectorAll(".top-nav-link").forEach(link => {
+          const destino = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
+          link.classList.toggle("active", destino === atual);
+        });
+      }
+
+      function atualizarVisualBotaoVoltar() {
+        const abaAnterior = descobrirAbaAnterior();
+        const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
+        btnVoltarPortal.dataset.prevTab = abaAnterior;
+        btnVoltarPortal.classList.toggle("has-prev-tab", abaAnterior !== "home.html");
+        btnVoltarPortal.title = `Voltar para a aba anterior (${labelAnterior})`;
+        btnVoltarPortal.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
+        sincronizarLinkAtivoMenu();
+      }
+
+      sincronizarHistoricoAbas();
+      atualizarVisualBotaoVoltar();
+
+      document.querySelectorAll(".top-nav-link").forEach(link => {
+        link.addEventListener("click", () => {
+          registrarVisitaAba(link.getAttribute("href"));
+        });
+      });
+
+      btnVoltarPortal.addEventListener("click", () => {
+        const atual = obterAbaAtual();
+        while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
+          pilhaHistoricoAbas.pop();
+        }
+        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "home.html";
+        try {
+          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
+        } catch {}
+        window.location.href = abaAnterior;
+      });
+
       document.getElementById("btnSairRodape").addEventListener("click", () => {
         sessionStorage.removeItem("ellca_auth");
         sessionStorage.removeItem("ellca_user_name");
@@ -1849,6 +2037,8 @@
             if (antiga) antiga.remove();
             el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
           });
+          document.getElementById("maxStarTagEl").innerHTML = `${svg("starFilled")} MAX STAR 2.0`;
+          document.getElementById("btnVoltarHome").innerHTML = svg("arrowLeft");
           document.getElementById("heroMainIconBox").innerHTML = svg("layers");
           const clockEl = document.getElementById("liveClockTxt");
           const clockText = clockEl ? clockEl.textContent : "Portal ativo · --:--";
@@ -1943,6 +2133,7 @@
 
       function navegarParaModulo(mod) {
         if (!mod || !usuarioTemAcesso(mod) || rotaTravada(mod.url)) return;
+        registrarVisitaAba(mod.url);
         window.location.href = mod.url;
       }
 
