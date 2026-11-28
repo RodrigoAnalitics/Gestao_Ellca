@@ -19,8 +19,8 @@
   <style>
     :root {
       --card-w: clamp(276px, 19.5vw, 316px);
-      --card-h: clamp(326px, 39vh, 354px);
-      --card-img-h: clamp(125px, 12.1vh, 145px);
+      --card-h: clamp(318px, 38vh, 348px);
+      --card-img-h: clamp(120px, 11.8vh, 142px);
       --card-turn: 3.2s;
       --card-count: 4;
       --cycle-total: calc(var(--card-turn) * var(--card-count));
@@ -111,7 +111,7 @@
       color: #f8fafc;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: clamp(10px, 1.4vh, 16px) clamp(14px, 2vw, 24px);
+      padding: clamp(10px, 1.3vh, 14px) clamp(14px, 2vw, 24px);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
@@ -175,12 +175,12 @@
     .page-container {
       max-width: 1560px;
       width: 100%;
-      min-height: calc(100dvh - 30px);
+      min-height: calc(100dvh - 28px);
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 11px;
+      gap: 10px;
     }
 
     /* ================= BARRA SUPERIOR RECOLHÍVEL ================= */
@@ -358,7 +358,7 @@
     .hero-banner {
       position: relative;
       border-radius: 16px;
-      padding: 15px 22px;
+      padding: 14px 20px;
       background:
         linear-gradient(135deg, rgba(14, 32, 66, 0.82) 0%, rgba(9, 17, 36, 0.86) 55%, rgba(15, 32, 64, 0.80) 100%),
         url('img/Programacao.jpg') center/cover no-repeat;
@@ -370,7 +370,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -391,7 +391,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: 14px;
       position: relative;
       z-index: 2;
     }
@@ -423,7 +423,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      min-height: 30px;
+      min-height: 28px;
       font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.15px;
@@ -433,9 +433,9 @@
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      padding: 6px 15px;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .hero-greeting-pill .pill-sep {
@@ -478,14 +478,14 @@
     }
 
     .quick-stat-pill {
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(14px) saturate(150%);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      min-width: 114px;
+      min-width: 112px;
     }
 
     .quick-stat-pill small {
@@ -605,7 +605,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding: 8px 14px;
+      padding: 7px 14px;
       border-radius: 13px;
       background: rgba(13, 19, 34, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -683,15 +683,15 @@
       border-radius: 16px;
       background: rgba(10, 16, 30, 0.65);
       border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: 13px 18px 13px;
+      padding: 12px 18px;
       backdrop-filter: blur(16px);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
       flex: 1 1 auto;
-      min-height: 392px;
+      min-height: 376px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .carousel-header-bar {
@@ -784,7 +784,7 @@
       height: var(--card-img-h);
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 1180px) {
       .cards-track {
         grid-template-columns: repeat(2, minmax(272px, var(--card-w)));
       }
@@ -807,9 +807,9 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      min-height: 392px;
+      min-height: 368px;
       overflow: hidden;
-      padding: 12px 0;
+      padding: 8px 0;
     }
 
     .cards-track.mode-3d .card-3d-wrap {
@@ -817,9 +817,9 @@
       width: clamp(290px, 23vw, 332px);
       min-width: clamp(290px, 23vw, 332px);
       max-width: clamp(290px, 23vw, 332px);
-      height: 362px;
-      min-height: 362px;
-      max-height: 362px;
+      height: 352px;
+      min-height: 352px;
+      max-height: 352px;
       transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, z-index 0.2s ease;
     }
 
@@ -997,13 +997,13 @@
     .card-body {
       position: relative;
       z-index: 2;
-      padding: 13px 15px 14px;
+      padding: 12px 14px 13px;
       border-radius: 15px;
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 7px;
+      gap: 6px;
     }
 
     .card-img-banner {
@@ -1164,11 +1164,11 @@
     }
 
     .btn-glass-card {
-      flex: 0 0 29px;
+      flex: 0 0 28px;
       width: 100%;
-      height: 29px;
-      min-height: 29px;
-      max-height: 29px;
+      height: 28px;
+      min-height: 28px;
+      max-height: 28px;
       padding: 0 12px;
       border-radius: 8px;
       border: 1px solid rgba(147, 197, 253, 0.28);
@@ -1837,7 +1837,7 @@
         {
           key: "sup_programacao",
           setor: "programacao",
-          categoria: "CAMPO",
+          categoria: "PLANEJAMENTO",
           badge: "AGENDA",
           badgeGold: false,
           icone: "calendarCheck",
@@ -1877,7 +1877,7 @@
         {
           key: "sup_inspecoes",
           setor: "sesmt",
-          categoria: "CAMPO",
+          categoria: "QUALIDADE",
           badge: "INSPEÇÕES",
           badgeGold: true,
           icone: "clipboardCheck",
@@ -2099,15 +2099,17 @@
         return permitidos.includes("todos") || permitidos.includes("*") || permitidos.includes(String(item.setor).toLowerCase());
       }
 
-      function temLinkValido(url) {
+      function temLinkExternoOuPagina(url) {
         const limpo = String(url || "").trim();
-        return limpo !== "" && limpo !== "#";
+        return limpo !== "" && limpo !== "#" && !limpo.startsWith("#");
       }
 
       function navegarParaDestino(mod) {
         if (!mod || !usuarioTemAcesso(mod)) return;
-        if (temLinkValido(mod.url)) {
+        if (temLinkExternoOuPagina(mod.url)) {
           window.location.href = mod.url.trim();
+        } else {
+          abrirDrawerDetalhes(mod.key);
         }
       }
 
@@ -2169,7 +2171,7 @@
 
       function obterQtdVisivelCarrossel() {
         if (window.innerWidth <= 520) return 1;
-        if (window.innerWidth <= 1100) return 2;
+        if (window.innerWidth <= 1180) return 2;
         return 4;
       }
 
@@ -2402,12 +2404,15 @@
         `).join("");
 
         const btnDrawer = document.getElementById("btnDrawerAcessar");
-        btnDrawer.disabled = !permitido;
-        btnDrawer.style.opacity = permitido ? "1" : "0.45";
-        btnDrawer.style.pointerEvents = permitido ? "auto" : "none";
-        btnDrawer.innerHTML = permitido
-          ? `ABRIR PAINEL DE SUPERVISÃO ${svg("shieldUser")}`
-          : `${svg("lock")} ACESSO BLOQUEADO`;
+        const possuiPagina = temLinkExternoOuPagina(mod.url);
+        btnDrawer.disabled = !permitido || !possuiPagina;
+        btnDrawer.style.opacity = (permitido && possuiPagina) ? "1" : "0.45";
+        btnDrawer.style.pointerEvents = (permitido && possuiPagina) ? "auto" : "none";
+        btnDrawer.innerHTML = !permitido
+          ? `${svg("lock")} ACESSO BLOQUEADO`
+          : (possuiPagina
+              ? `ABRIR PAINEL DE SUPERVISÃO ${svg("shieldUser")}`
+              : `${svg("checkCircle")} MÓDULO EM IMPLANTAÇÃO`);
 
         detailsBackdrop.classList.add("open");
         detailsDrawer.classList.add("open");
@@ -2422,7 +2427,9 @@
       detailsBackdrop.addEventListener("click", fecharDrawerDetalhes);
       document.getElementById("btnDrawerAcessar").addEventListener("click", () => {
         if (!itemAtualDrawer || !usuarioTemAcesso(itemAtualDrawer)) return;
-        navegarParaDestino(itemAtualDrawer);
+        if (temLinkExternoOuPagina(itemAtualDrawer.url)) {
+          window.location.href = itemAtualDrawer.url.trim();
+        }
       });
 
       function avancarCarrossel(passo) {
