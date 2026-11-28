@@ -303,9 +303,10 @@
       align-items: center;
       gap: 5px;
       padding: 5px 7px;
+      border: 1px solid transparent;
       border-radius: 8px;
       white-space: nowrap;
-      transition: color 0.2s ease, background 0.2s ease;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .top-nav-link:hover {
@@ -323,12 +324,6 @@
     .top-nav-link.active .ico-svg {
       color: #38bdf8 !important;
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
-    }
-
-    .top-nav-link.prev-tab-highlight:not(.active) {
-      color: #7dd3fc;
-      background: rgba(56, 189, 248, 0.12);
-      box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.28);
     }
 
     .btn-back-circle {
@@ -2512,6 +2507,15 @@
         return "home.html";
       }
 
+      function sincronizarLinkAtivoMenu() {
+        const atual = obterAbaAtual().toLowerCase();
+        document.querySelectorAll(".top-nav-link").forEach(link => {
+          const destino = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
+          link.classList.remove("prev-tab-highlight");
+          link.classList.toggle("active", destino === atual);
+        });
+      }
+
       function atualizarVisualBotaoVoltar() {
         const abaAnterior = descobrirAbaAnterior();
         const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
@@ -2519,11 +2523,7 @@
         btnVoltarPortal.classList.toggle("has-prev-tab", abaAnterior !== "home.html");
         btnVoltarPortal.title = `Voltar para a aba anterior (${labelAnterior})`;
         btnVoltarPortal.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
-
-        document.querySelectorAll(".top-nav-link").forEach(link => {
-          const hrefArquivo = (link.getAttribute("href") || "").split("/").pop();
-          link.classList.toggle("prev-tab-highlight", hrefArquivo === abaAnterior && !link.classList.contains("active"));
-        });
+        sincronizarLinkAtivoMenu();
       }
 
       sincronizarHistoricoAbas();
