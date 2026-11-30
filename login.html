@@ -10,6 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
+  <script src="js/auth-guard.js"></script>
+
   <style>
     :root {
       --shell-max-w: clamp(320px, 94vw, 1240px);
@@ -256,6 +258,12 @@
       color: #38bdf8;
       border-color: #38bdf8;
       background: rgba(56, 189, 248, 0.14);
+    }
+
+    .top-nav-link.nav-sem-acesso {
+      opacity: 0.38;
+      pointer-events: none;
+      filter: grayscale(0.75);
     }
 
     /* ================= ÁREA CENTRAL DE LOGIN PROPORCIONAL ================= */
@@ -808,29 +816,29 @@
 
   <script>
     const USUARIOS_VALIDOS = [
-      { user: 'admin', pass: 'ellca2026', nome: 'Administrador', setores: ['todos'] },
-      { user: 'rodrigo.lopes@ellca2.com.br', pass: '#EllcaPA2023', nome: 'Rodrigo Lopes', setores: ['todos'] },
-      { user: 'arioston.paixao@ellca2.com.br', pass: '4779', nome: 'Arioston Paixão', setores: ['todos'] },
-      { user: 'jhonattan.alencar@ellca2.com.br', pass: '4549', nome: 'Jhonattan Alencar', setores: ['todos'] },
-      { user: 'adriana.souza@ellca2.com.br', pass: '4540', nome: 'Adriana Costa', setores: ['almoxarifado'] },
-      { user: 'adriano.leite@ellca2.com.br', pass: '4737', nome: 'Adriano Leite', setores: ['produtividade', 'estrutura', 'programacao'] },
-      { user: 'elenilson.lima@ellca2.com.br', pass: '5001', nome: 'Elenilson Lima', setores: ['produtividade', 'estrutura', 'programacao'] },
-      { user: 'jadison.santos@ellca2.com.br', pass: '4651', nome: 'Jadison Santos', setores: ['produtividade', 'estrutura', 'programacao', 'backoffice'] },
-      { user: 'janilson.vieira@ellca2.com.br', pass: '4795', nome: 'Janilson Vieira', setores: ['produtividade', 'estrutura', 'programacao'] },
-      { user: 'amiel.junior@ellca2.com.br', pass: '4667', nome: 'José Amiel', setores: ['produtividade', 'estrutura', 'programacao'] },
-      { user: 'julio.gomes@ellca2.com.br', pass: '4355', nome: 'Júlio Moura', setores: ['produtividade', 'estrutura', 'programacao'] },
-      { user: 'fabio.lima@ellca2.com.br', pass: '4806', nome: 'Fabio Lima', setores: ['projeto', 'programacao'] },
-      { user: 'ana.portilho@ellca2.com.br', pass: '4720', nome: 'Ana Carolina', setores: ['backoffice'] },
-      { user: 'daniel.cardozo@ellca2.com.br', pass: '4762', nome: 'Danel Pantoja', setores: ['backoffice'] },
-      { user: 'gladson.franca@ellca2.com.br', pass: '4741', nome: 'Gladson Afonso', setores: ['backoffice'] },
-      { user: 'suellem.nunes@ellca2.com.br', pass: '4665', nome: 'Suellem Lopes', setores: ['projeto', 'programacao'] },
-      { user: 'eduarda.ribeiro@ellca2.com.br', pass: '4977', nome: 'Eduarda Ribeiro', setores: ['rh', 'dp'] },
-      { user: 'alex.caldeira@ellca2.com.br', pass: '4543', nome: 'Alex Sandro', setores: ['frota'] },
-      { user: 'andreza.gomes@ellca2.com.br', pass: '4280', nome: 'Andreza Gomes', setores: ['rh', 'dp'] },
-      { user: 'vanessa.oliveira@ellca2.com.br', pass: '4070', nome: 'Vanessa Oliveira', setores: ['rh', 'dp'] },
-      { user: 'wellington.pantoja@ellca2.com.br', pass: '4977', nome: 'Wellington Pantoja', setores: ['rh', 'dp'] },
-      { user: 'jacqueline.moura@ellca2.com.br', pass: '4544', nome: 'Jacqueline Pimentel', setores: ['infraestrutura'] },
-      { user: 'fernanda.bezerra@ellca2.com.br', pass: '4802', nome: 'Fernanda Dantas', setores: ['infraestrutura'] }
+      { user: 'admin', pass: 'ellca2026', nome: 'Administrador', setores: ['todos'], navbar: ['*'], cards: ['*'] },
+      { user: 'rodrigo.lopes@ellca2.com.br', pass: '#EllcaPA2023', nome: 'Rodrigo Lopes', setores: ['todos'], navbar: ['*'], cards: ['*'] },
+      { user: 'arioston.paixao@ellca2.com.br', pass: '4779', nome: 'Arioston Paixão', setores: ['todos'], navbar: ['*'], cards: ['*'] },
+      { user: 'jhonattan.alencar@ellca2.com.br', pass: '4549', nome: 'Jhonattan Alencar', setores: ['todos'], navbar: ['*'], cards: ['*'] },
+      { user: 'adriana.souza@ellca2.com.br', pass: '4540', nome: 'Adriana Costa', setores: ['almoxarifado'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['ALMOXARIFADO'] },
+      { user: 'adriano.leite@ellca2.com.br', pass: '4737', nome: 'Adriano Leite', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
+      { user: 'elenilson.lima@ellca2.com.br', pass: '5001', nome: 'Elenilson Lima', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
+      { user: 'jadison.santos@ellca2.com.br', pass: '4651', nome: 'Jadison Santos', setores: ['produtividade', 'estrutura', 'programacao', 'backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'BACKOFFICE', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
+      { user: 'janilson.vieira@ellca2.com.br', pass: '4795', nome: 'Janilson Vieira', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
+      { user: 'amiel.junior@ellca2.com.br', pass: '4667', nome: 'José Amiel', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
+      { user: 'julio.gomes@ellca2.com.br', pass: '4355', nome: 'Júlio Moura', setores: ['produtividade', 'estrutura', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PRODUÇÃO DE CAMPO', 'ESTRUTURA OPERACIONAL', 'PRODUTIVIDADE', 'ESTRUTURA', 'PROGRAMAÇÃO'] },
+      { user: 'fabio.lima@ellca2.com.br', pass: '4806', nome: 'Fabio Lima', setores: ['projeto', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PROJETO', 'PROGRAMAÇÃO'] },
+      { user: 'ana.portilho@ellca2.com.br', pass: '4720', nome: 'Ana Carolina', setores: ['backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['BACKOFFICE'] },
+      { user: 'daniel.cardozo@ellca2.com.br', pass: '4762', nome: 'Danel Pantoja', setores: ['backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['BACKOFFICE'] },
+      { user: 'gladson.franca@ellca2.com.br', pass: '4741', nome: 'Gladson Afonso', setores: ['backoffice'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['BACKOFFICE'] },
+      { user: 'suellem.nunes@ellca2.com.br', pass: '4665', nome: 'Suellem Lopes', setores: ['projeto', 'programacao'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'supervisor.html'], cards: ['PROGRAMAÇÃO DE CAMPO', 'PROJETO', 'PROGRAMAÇÃO'] },
+      { user: 'eduarda.ribeiro@ellca2.com.br', pass: '4977', nome: 'Eduarda Ribeiro', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
+      { user: 'alex.caldeira@ellca2.com.br', pass: '4543', nome: 'Alex Sandro', setores: ['frota'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['FROTA'] },
+      { user: 'andreza.gomes@ellca2.com.br', pass: '4280', nome: 'Andreza Gomes', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
+      { user: 'vanessa.oliveira@ellca2.com.br', pass: '4070', nome: 'Vanessa Oliveira', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
+      { user: 'wellington.pantoja@ellca2.com.br', pass: '4977', nome: 'Wellington Pantoja', setores: ['rh', 'dp'], navbar: ['home.html', 'dashboard.html', 'planilha.html', 'organograma.html'], cards: ['RH', 'DP'] },
+      { user: 'jacqueline.moura@ellca2.com.br', pass: '4544', nome: 'Jacqueline Pimentel', setores: ['infraestrutura'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['INFRAESTRUTURA'] },
+      { user: 'fernanda.bezerra@ellca2.com.br', pass: '4802', nome: 'Fernanda Dantas', setores: ['infraestrutura'], navbar: ['home.html', 'dashboard.html', 'planilha.html'], cards: ['INFRAESTRUTURA'] }
     ];
 
     const SVG_EYE_OPEN = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -893,9 +901,21 @@
       );
 
       if (encontrado) {
+        const perfilBase = {
+          navbar: Array.isArray(encontrado.navbar) ? encontrado.navbar : ['*'],
+          cards: Array.isArray(encontrado.cards) ? encontrado.cards : ['*']
+        };
+
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.registrarPerfilSessao === 'function') {
+          window.ELLCA_ACCESS.registrarPerfilSessao(encontrado.nome, perfilBase);
+        }
+
         sessionStorage.setItem('ellca_auth', 'true');
         sessionStorage.setItem('ellca_user_name', encontrado.nome);
+        sessionStorage.setItem('ellca_user_email', encontrado.user);
         sessionStorage.setItem('ellca_user_setores', JSON.stringify(encontrado.setores));
+        sessionStorage.setItem('ellca_navbar_permitido', JSON.stringify(perfilBase.navbar));
+        sessionStorage.setItem('ellca_cards_permitidos', JSON.stringify(perfilBase.cards));
 
         window.location.href = 'home.html';
       } else {
