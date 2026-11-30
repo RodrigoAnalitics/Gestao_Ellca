@@ -433,6 +433,12 @@
       gap: clamp(7px, 1.1vw, 14px);
       max-width: clamp(260px, 68vw, 1040px);
       flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .hero-title-col {
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .hero-icon-box {
@@ -453,25 +459,40 @@
     .hero-greeting-pill {
       display: inline-flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: clamp(4px, 0.7vw, 10px);
+      flex-wrap: nowrap;
+      gap: clamp(3px, 0.65vw, 9px);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
       min-height: clamp(22px, 3vh, 30px);
-      font-size: clamp(8.5px, 0.98vw, 11.5px);
+      font-size: clamp(8px, 0.96vw, 11.5px);
       font-weight: 700;
-      letter-spacing: 0.1px;
+      letter-spacing: 0.08px;
       color: #fef08a;
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(14px) saturate(150%);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      padding: clamp(3px, 0.5vh, 6px) clamp(7px, 1.2vw, 15px);
+      padding: clamp(3px, 0.5vh, 6px) clamp(6px, 1.15vw, 15px);
       border-radius: clamp(8px, 2vw, 999px);
       margin-bottom: clamp(3px, 0.5vh, 6px);
     }
 
-    .hero-greeting-pill .pill-sep { opacity: 0.5; color: #cbd5e1; margin: 0 1px; }
-    .hero-greeting-pill .pill-item { display: inline-flex; align-items: center; gap: clamp(3px, 0.35vw, 5px); }
+    .hero-greeting-pill::-webkit-scrollbar { display: none; }
+
+    #homeGreetingText {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: inherit;
+      white-space: nowrap;
+    }
+
+    .hero-greeting-pill .pill-sep { opacity: 0.55; color: #cbd5e1; margin: 0; flex-shrink: 0; }
+    .hero-greeting-pill .pill-item { display: inline-flex; align-items: center; gap: clamp(2px, 0.3vw, 4px); flex-shrink: 0; }
     .hero-greeting-pill .pill-temp { color: #7dd3fc; }
     .hero-greeting-pill .pill-clock { color: #6ee7b7; }
 
@@ -808,7 +829,7 @@
 
     @media (max-width: 1180px) {
       .cards-track {
-        grid-template-columns: repeat(2, minmax(clamp(225px, 40vw, 300px), var(--card-w)));
+        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
       }
     }
 
@@ -1405,7 +1426,7 @@
 
     .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
 
-    /* ================= VERSÃO MOBILE ENXUTA (MAIS ITENS POR LINHA) ================= */
+    /* ================= VERSÃO MOBILE ENXUTA ================= */
     @media (max-width: 1180px) {
       .cards-track {
         grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
@@ -1422,15 +1443,25 @@
 
     @media (max-width: 760px) {
       .cards-track.mode-3d .card-3d-wrap {
-        width: clamp(228px, 68vw, 272px);
-        min-width: clamp(228px, 68vw, 272px);
-        max-width: clamp(228px, 68vw, 272px);
+        width: clamp(172px, 50vw, 224px);
+        min-width: clamp(172px, 50vw, 224px);
+        max-width: clamp(172px, 50vw, 224px);
       }
-      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-64%, 0, 0) scale(0.76); }
-      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(64%, 0, 0) scale(0.76); }
+      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-66%, 0, 0) scale(0.76); }
+      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
     }
 
     @media (max-width: 640px) {
+      .hero-greeting-pill {
+        display: flex;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: clamp(2px, 0.65vw, 5px);
+        padding: clamp(2.5px, 0.45vh, 4px) clamp(5px, 1.1vw, 8px);
+        font-size: clamp(7.2px, 1.88vw, 9.2px);
+      }
       .hero-top-split { align-items: flex-start; gap: clamp(5px, 1vw, 8px); }
       .hero-right-stats { width: 100%; gap: clamp(4px, 0.9vw, 6px); }
       .quick-stat-pill {
@@ -1454,17 +1485,17 @@
       }
       .search-box-wrap { flex: 1 1 clamp(130px, 34vw, 190px); min-width: clamp(120px, 30vw, 160px); }
       .cards-track, .cards-track.grid-mode {
-        grid-template-columns: repeat(2, minmax(clamp(142px, 44vw, 220px), 1fr));
-        gap: clamp(6px, 1.4vw, 10px);
+        grid-template-columns: repeat(2, minmax(clamp(126px, 42vw, 178px), 1fr));
+        gap: clamp(6px, 1.3vw, 9px);
       }
       .cards-track .card-3d-wrap,
       .cards-track.grid-mode .card-3d-wrap {
-        max-width: 100%;
-        height: clamp(256px, 34vh, 292px);
-        min-height: clamp(256px, 34vh, 292px);
-        max-height: clamp(256px, 34vh, 292px);
+        max-width: clamp(148px, 44vw, 178px);
+        height: clamp(252px, 34vh, 288px);
+        min-height: clamp(252px, 34vh, 288px);
+        max-height: clamp(252px, 34vh, 288px);
       }
-      .card-img-banner { height: clamp(74px, 10vh, 96px); }
+      .card-img-banner { height: clamp(70px, 9.5vh, 92px); }
       .ellca-official-footer { font-size: clamp(7.8px, 1.85vw, 9.5px); }
       .btn-footer-support, .btn-footer-sair {
         height: clamp(20px, 2.5vh, 24px);
@@ -1474,15 +1505,23 @@
     }
 
     @media (max-width: 400px) {
+      .hero-greeting-pill {
+        gap: 2px;
+        padding: 2.5px 5px;
+        font-size: clamp(6.6px, 1.82vw, 7.6px);
+      }
       .cards-track, .cards-track.grid-mode {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(clamp(116px, 43vw, 158px), 1fr));
+        gap: 5px;
       }
       .cards-track .card-3d-wrap,
       .cards-track.grid-mode .card-3d-wrap {
-        height: clamp(244px, 33vh, 276px);
-        min-height: clamp(244px, 33vh, 276px);
-        max-height: clamp(244px, 33vh, 276px);
+        max-width: clamp(138px, 44vw, 158px);
+        height: clamp(242px, 33vh, 272px);
+        min-height: clamp(242px, 33vh, 272px);
+        max-height: clamp(242px, 33vh, 272px);
       }
+      .card-img-banner { height: clamp(62px, 8.8vh, 80px); }
     }
   </style>
 </head>
@@ -1524,7 +1563,7 @@
       <div class="hero-top-split">
         <div class="hero-title-row">
           <div class="hero-icon-box" id="heroMainIconBox"></div>
-          <div>
+          <div class="hero-title-col">
             <div class="hero-greeting-pill tabular" id="homeGreetingPill">
               <span id="homeGreetingIconWrap"></span>
               <span id="homeGreetingText">Olá, Rodrigo Lopes • Carregando local e clima...</span>
@@ -2238,7 +2277,6 @@
       }
 
       function obterQtdVisivelCarrossel() {
-        if (window.innerWidth <= 400) return 1;
         if (window.innerWidth <= 640) return 2;
         if (window.innerWidth <= 1180) return 2;
         return 4;
