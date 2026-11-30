@@ -29,14 +29,22 @@
       --page-pad-x: clamp(8px, 1.1vw, 18px);
       --page-gap: clamp(8px, 1.2vh, 13px);
 
-      /* Dimensões dos cards no modo Carrossel / Grade */
+      /* Dimensões dos cards no modo Carrossel / Grade (tamanho geral mantido) */
       --card-w: clamp(236px, 21vw, 336px);
       --card-h: clamp(282px, 38.5vh, 352px);
-      --card-img-h: clamp(92px, 12vh, 142px);
+      /* Altura da imagem aumentada levemente sem alterar largura */
+      --card-img-h: clamp(102px, 13.4vh, 158px);
 
-      /* Dimensões dos cards no modo Carrossel 3D */
-      --card-3d-w: clamp(236px, 23vw, 332px);
+      /* Dimensões dos cards no modo Carrossel 3D (mais estreito no desktop) */
+      --card-3d-w: clamp(216px, 20.5vw, 296px);
       --card-3d-h: clamp(296px, 40.5vh, 360px);
+
+      /* Respiro entre bloco da imagem e bloco de título/descrição */
+      --card-img-gap: clamp(8px, 1.1vh, 13px);
+
+      /* Alturas levemente maiores para botões ACESSAR e DETALHES */
+      --btn-acessar-h: clamp(29px, 3.5vh, 35px);
+      --btn-detalhes-h: clamp(27px, 3.3vh, 33px);
 
       /* Ciclo de animação luminosa das bordas dos cards */
       --card-turn: 3.2s;
@@ -513,11 +521,10 @@
     }
 
     /* ==========================================================================
-       5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL - MAIS ALTO NO DESKTOP)
+       5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL)
        ========================================================================== */
     .hero-banner {
       position: relative;
-      /* Ajuste aqui a altura mínima e o padding vertical do Hero Banner no desktop */
       min-height: clamp(132px, 19vh, 184px);
       border-radius: clamp(10px, 1.3vw, 16px);
       padding: clamp(14px, 2.2vh, 24px) clamp(14px, 1.9vw, 26px);
@@ -629,8 +636,9 @@
     .hero-greeting-pill .pill-temp { color: #7dd3fc; }
     .hero-greeting-pill .pill-clock { color: #6ee7b7; }
 
+    /* Título principal levemente reduzido no desktop */
     .hero-main-title {
-      font-size: clamp(14px, 1.65vw, 20px);
+      font-size: clamp(13px, 1.42vw, 17.5px);
       font-weight: 800;
       letter-spacing: 0.25px;
       color: #ffffff;
@@ -666,6 +674,7 @@
       min-width: clamp(78px, 9.5vw, 120px);
     }
 
+    /* Rótulo superior mantido */
     .quick-stat-pill small {
       display: block;
       font-size: clamp(7.2px, 0.78vw, 9px);
@@ -675,9 +684,10 @@
       color: #cbd5e1;
     }
 
+    /* Respostas (5 Módulos / Integrado / Online) levemente diminuídas */
     .quick-stat-pill strong {
       display: block;
-      font-size: clamp(10px, 1.1vw, 13px);
+      font-size: clamp(8.8px, 0.92vw, 11px);
       font-weight: 800;
       color: #ffffff;
       margin-top: 2px;
@@ -939,7 +949,7 @@
       color: #ffffff;
     }
 
-    /* Grade padrão de 4 colunas no desktop */
+    /* Grade padrão de 4 colunas no modo carrossel desktop */
     .cards-track {
       display: grid;
       grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
@@ -967,18 +977,24 @@
 
     .cards-track .card-img-banner { height: var(--card-img-h); }
 
-    /* Modo Grade completo */
+    /* Modo Grade organizado com 4 cards por linha no desktop sem alterar tamanho */
     .cards-track.grid-mode {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(225px, 26vw, 290px), var(--card-w)));
+      grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
       gap: clamp(10px, 1.4vw, 20px);
       justify-content: center;
-      align-items: stretch;
-      align-content: start;
+      align-items: center;
+      align-content: center;
       padding: 4px 2px 8px;
     }
 
-    /* Modo Carrossel 3D com destaque central */
+    @media (max-width: 1180px) {
+      .cards-track.grid-mode {
+        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
+      }
+    }
+
+    /* Modo Carrossel 3D com destaque central e card mais estreito */
     .cards-track.mode-3d {
       display: flex;
       align-items: center;
@@ -1244,7 +1260,12 @@
       color: #1c1402;
     }
 
-    /* Título e descrição dos cards (levemente mais compactos no desktop) */
+    /* Respiro adicional entre a imagem e o bloco de título/descrição */
+    .card-copy-block {
+      margin-top: var(--card-img-gap);
+    }
+
+    /* Título e descrição dos cards */
     .card-title-txt {
       font-size: clamp(10.5px, 1.05vw, 12px);
       font-weight: 800;
@@ -1257,7 +1278,7 @@
       font-size: clamp(8.8px, 0.85vw, 10px);
       line-height: 1.3;
       color: #cbd5e1;
-      margin-top: 1px;
+      margin-top: 2px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1290,7 +1311,7 @@
     .card-actions-stack {
       display: flex;
       flex-direction: column;
-      gap: clamp(3.5px, 0.45vh, 5px);
+      gap: clamp(4px, 0.5vh, 6px);
       margin-top: auto;
     }
 
@@ -1299,15 +1320,16 @@
       align-items: center;
       gap: clamp(4px, 0.55vw, 6px);
       width: 100%;
-      height: clamp(26px, 3.2vh, 31px);
+      height: var(--btn-acessar-h);
     }
 
+    /* Botão ACESSAR com altura levemente aumentada */
     .btn-primary-card {
       flex: 1 1 auto;
       width: 100%;
-      height: clamp(26px, 3.2vh, 31px);
-      min-height: clamp(26px, 3.2vh, 31px);
-      max-height: clamp(26px, 3.2vh, 31px);
+      height: var(--btn-acessar-h);
+      min-height: var(--btn-acessar-h);
+      max-height: var(--btn-acessar-h);
       padding: 0 clamp(8px, 1vw, 12px);
       border-radius: clamp(6px, 0.7vw, 8px);
       border: 1px solid rgba(56, 189, 248, 0.58);
@@ -1332,12 +1354,13 @@
       box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
     }
 
+    /* Botão DETALHES com altura levemente aumentada */
     .btn-glass-card {
-      flex: 0 0 clamp(24px, 3vh, 29px);
+      flex: 0 0 var(--btn-detalhes-h);
       width: 100%;
-      height: clamp(24px, 3vh, 29px);
-      min-height: clamp(24px, 3vh, 29px);
-      max-height: clamp(24px, 3vh, 29px);
+      height: var(--btn-detalhes-h);
+      min-height: var(--btn-detalhes-h);
+      max-height: var(--btn-detalhes-h);
       padding: 0 clamp(8px, 1vw, 12px);
       border-radius: clamp(6px, 0.7vw, 8px);
       border: 1px solid rgba(147, 197, 253, 0.28);
@@ -1362,10 +1385,10 @@
     }
 
     .btn-info-aba {
-      width: clamp(26px, 3.2vh, 31px);
-      height: clamp(26px, 3.2vh, 31px);
-      min-height: clamp(26px, 3.2vh, 31px);
-      max-height: clamp(26px, 3.2vh, 31px);
+      width: var(--btn-acessar-h);
+      height: var(--btn-acessar-h);
+      min-height: var(--btn-acessar-h);
+      max-height: var(--btn-acessar-h);
       flex-shrink: 0;
       background: rgba(6, 18, 42, 0.78);
       border: 1px solid rgba(56, 189, 248, 0.45);
@@ -1599,7 +1622,6 @@
 
     /* Layout mobile limpo (<= 640px) */
     @media (max-width: 640px) {
-      /* Garante que a barra superior fique fixa e limpa mesmo se o menu desktop foi ocultado */
       body.menu-hidden .top-navbar-collapse {
         max-height: 60px;
         opacity: 1;
@@ -1608,12 +1630,10 @@
         margin-bottom: 0;
       }
 
-      /* Oculta os links inline no topo do celular e exibe o botão Menu Suspenso */
       .nav-links-side { display: none; }
       .mobile-menu-actions { display: inline-flex; }
       .mobile-dropdown-panel { display: flex; }
 
-      /* Compacta o badge de rede no mobile para caber com folga ao lado do botão Menu */
       .module-pill {
         max-width: 145px;
         overflow: hidden;
@@ -1622,7 +1642,6 @@
         padding: 3px 8px;
       }
 
-      /* Hero Banner mais enxuto no mobile para liberar espaço para o card */
       .hero-banner {
         min-height: auto;
         padding: 10px 12px;
@@ -1653,13 +1672,12 @@
         min-width: 0;
         padding: 5px 7px;
       }
+      .quick-stat-pill strong { font-size: clamp(9.5px, 2.5vw, 11.5px); }
 
-      /* Deixa na barra do Hero mobile apenas o status ativo e o atalho de Favoritos */
       .hero-actions-row { padding-top: 6px; gap: 6px; }
       .hero-actions-row .desktop-only-control { display: none !important; }
       .hero-actions-row #btnFiltroFavoritos { margin-left: auto; }
 
-      /* Toolbar compacta: categorias em rolagem horizontal limpa + busca abaixo */
       .filter-toolbar {
         flex-direction: column;
         align-items: stretch;
@@ -1683,14 +1701,12 @@
         min-width: 0;
       }
 
-      /* Apenas 1 card por vez no carrossel mobile com respiro elegante nas laterais */
       .cards-track {
         grid-template-columns: minmax(clamp(200px, 76vw, 290px), 1fr);
         padding: 4px clamp(20px, 7vw, 36px);
         gap: 8px;
       }
 
-      /* No Modo Grade mobile, mantém 2 colunas organizadas */
       .cards-track.grid-mode {
         grid-template-columns: repeat(2, minmax(clamp(126px, 42vw, 178px), 1fr));
         padding: 4px 2px 8px;
@@ -1812,7 +1828,7 @@
     </div>
 
     <!-- ========================================================================
-         BLOCO 2: HERO BANNER (CABEÇALHO PRINCIPAL MAIS ALTO NO DESKTOP)
+         BLOCO 2: HERO BANNER (CABEÇALHO PRINCIPAL)
          ======================================================================== -->
     <section class="hero-banner" id="heroBanner">
       <div class="hero-top-split">
@@ -2123,7 +2139,7 @@
       const MODULOS_HOME = [
         {
           key: "dashboards",
-          setor: null, // null = acesso liberado a todos os usuários autenticados
+          setor: null,
           categoria: "BI_DADOS",
           badge: "BI",
           badgeGold: false,
@@ -2579,7 +2595,7 @@
                   </button>
                 </div>
 
-                <div>
+                <div class="card-copy-block">
                   <h3 class="card-title-txt">${mod.titulo}</h3>
                   <p class="card-desc-txt">${mod.desc}</p>
                 </div>
