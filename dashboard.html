@@ -20,7 +20,7 @@
 
   <style>
     /* ==========================================================================
-       1. VARIÁVEIS GLOBAIS DE LAYOUT, DIMENSÕES E ANIMAÇÕES
+1. VARIÁVEIS GLOBAIS DE LAYOUT, DIMENSÕES E ANIMAÇÕES
        ========================================================================== */
     :root {
       /* Largura e espaçamento externo da página (barra geral mais comprida no desktop) */
@@ -116,7 +116,7 @@
     }
 
     /* ==========================================================================
-       2. RESET E FUNDO GLOBAL DA PÁGINA
+2. RESET E FUNDO GLOBAL DA PÁGINA
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -149,7 +149,7 @@
     }
 
     /* ==========================================================================
-       3. SISTEMA DE ÍCONES SVG BOLD
+3. SISTEMA DE ÍCONES SVG BOLD
        ========================================================================== */
     .ico-svg {
       width: 1.08em;
@@ -217,7 +217,7 @@
     }
 
     /* ==========================================================================
-       4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
+4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
        ========================================================================== */
     .top-navbar-collapse {
       max-height: clamp(64px, 16vh, 130px);
@@ -380,7 +380,7 @@
       border: 1px solid transparent;
       border-radius: clamp(5px, 0.6vw, 8px);
       white-space: nowrap;
-      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
     }
 
     .top-nav-link:hover {
@@ -398,6 +398,26 @@
     .top-nav-link.active .ico-svg {
       color: #38bdf8 !important;
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+    }
+
+    /* Regra de autorização da navbar: link sem permissão */
+    .top-nav-link.nav-sem-acesso,
+    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso {
+      opacity: 0.35;
+      color: #94a3b8 !important;
+      background: rgba(15, 23, 42, 0.42) !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
+      box-shadow: none !important;
+      cursor: not-allowed;
+      pointer-events: auto;
+    }
+
+    .top-nav-link.nav-sem-acesso:hover,
+    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso:hover {
+      opacity: 0.35;
+      color: #94a3b8 !important;
+      background: rgba(15, 23, 42, 0.42) !important;
+      border-color: rgba(148, 163, 184, 0.16) !important;
     }
 
     /* Botão circular de voltar para aba anterior */
@@ -521,7 +541,7 @@
     }
 
     /* ==========================================================================
-       5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL)
+5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL)
        ========================================================================== */
     .hero-banner {
       position: relative;
@@ -787,7 +807,7 @@
     }
 
     /* ==========================================================================
-       6. BARRA DE FILTROS E PESQUISA
+6. BARRA DE FILTROS E PESQUISA
        ========================================================================== */
     .filter-toolbar {
       display: flex;
@@ -868,7 +888,7 @@
     }
 
     /* ==========================================================================
-       7. CONTAINER DO CARROSSEL, GRADE E CARDS
+7. CONTAINER DO CARROSSEL, GRADE E CARDS
        ========================================================================== */
     .carousel-shell {
       position: relative;
@@ -1437,7 +1457,7 @@
     }
 
     /* ==========================================================================
-       8. DRAWER LATERAL DE DETALHES DO MÓDULO
+8. DRAWER LATERAL DE DETALHES DO MÓDULO
        ========================================================================== */
     .details-drawer-backdrop {
       display: none;
@@ -1537,7 +1557,7 @@
     }
 
     /* ==========================================================================
-       9. RODAPÉ OFICIAL
+9. RODAPÉ OFICIAL
        ========================================================================== */
     .ellca-official-footer {
       padding: 2px 2px 0;
@@ -1592,7 +1612,7 @@
     .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
 
     /* ==========================================================================
-       10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
+10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
        ========================================================================== */
     @media (max-width: 1180px) {
       .cards-track {
@@ -1965,7 +1985,7 @@
   </aside>
 
   <!-- ==========================================================================
-       7. LÓGICA JAVASCRIPT DO DASHBOARD ELLCA
+7. LÓGICA JAVASCRIPT DO DASHBOARD ELLCA
        ========================================================================== -->
   <script>
     (function iniciarDashboardPortal() {
@@ -2106,7 +2126,7 @@
       }
 
       // ------------------------------------------------------------------------
-      // 7.4 PERMISSÕES DE ACESSO E CATÁLOGO DOS PAINÉIS DO DASHBOARD
+      // 7.4 PERMISSÕES DE ACESSO, REGRAS DA NAVBAR E CATÁLOGO DOS PAINÉIS
       // ------------------------------------------------------------------------
       const PERMISSOES_POR_USUARIO = {
         "Administrador": ["todos"],
@@ -2132,6 +2152,16 @@
         "Wellington Pantoja": ["rh", "dp"],
         "Jacqueline Pimentel": ["infraestrutura"],
         "Fernanda Dantas": ["infraestrutura"]
+      };
+
+      // Mapeamento de rotas exigidas por cada item da navbar
+      const REGRAS_NAVBAR_POR_ROTA = {
+        "home.html": [],
+        "dashboard.html": [],
+        "planilha.html": [],
+        "supervisor.html": ["supervisor", "produtividade", "estrutura", "programacao", "backoffice", "projeto"],
+        "gerencial.html": ["gerencial", "diretoria", "executivo", "backoffice"],
+        "organograma.html": []
       };
 
       const PAINEIS_DASHBOARD = [
@@ -2305,10 +2335,41 @@
       mobileDropdownBackdrop.addEventListener("click", () => alternarMenuSuspensoMobile(false));
 
       // ------------------------------------------------------------------------
-      // 7.7 HISTÓRICO DE NAVEGAÇÃO ENTRE ABAS E BOTÃO VOLTAR
+      // 7.7 HISTÓRICO, AUTORIZAÇÃO DA NAVBAR E BOTÃO VOLTAR
       // ------------------------------------------------------------------------
       const btnVoltarPortal = document.getElementById("btnVoltarDash");
       const btnVoltarMobile = document.getElementById("btnVoltarMobile");
+
+      function obterSetoresPermitidosUsuario() {
+        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
+          return setoresSessao.map(s => String(s).toLowerCase());
+        }
+        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).toLowerCase());
+      }
+
+      function usuarioTemAcessoNaNavbar(href) {
+        const rota = String(href || "").split("/").pop().split("?")[0].split("#")[0].toLowerCase();
+        if (!rota || rota === "#") return true;
+        const exigidos = (REGRAS_NAVBAR_POR_ROTA[rota] || []).map(s => String(s).toLowerCase());
+        if (exigidos.length === 0) return true;
+        const permitidos = obterSetoresPermitidosUsuario();
+        if (permitidos.includes("todos") || permitidos.includes("*")) return true;
+        return exigidos.some(req => permitidos.includes(req));
+      }
+
+      function aplicarAutorizacaoNavbar() {
+        document.querySelectorAll(".top-nav-link").forEach(link => {
+          const href = link.getAttribute("href") || "";
+          const autorizado = usuarioTemAcessoNaNavbar(href);
+          link.classList.toggle("nav-sem-acesso", !autorizado);
+          link.setAttribute("aria-disabled", String(!autorizado));
+          if (!autorizado) {
+            link.title = "Acesso não autorizado";
+          } else if (link.title === "Acesso não autorizado") {
+            link.removeAttribute("title");
+          }
+        });
+      }
 
       function obterAbaAtual() {
         const path = window.location.pathname || "";
@@ -2365,6 +2426,7 @@
           btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
         });
         sincronizarLinkAtivoMenu();
+        aplicarAutorizacaoNavbar();
       }
 
       function executarVoltarAba() {
@@ -2383,9 +2445,16 @@
       atualizarVisualBotaoVoltar();
 
       document.querySelectorAll(".top-nav-link").forEach(link => {
-        link.addEventListener("click", () => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href") || "";
+          if (!usuarioTemAcessoNaNavbar(href)) {
+            e.preventDefault();
+            e.stopPropagation();
+            link.title = "Acesso não autorizado";
+            return;
+          }
           alternarMenuSuspensoMobile(false);
-          registrarVisitaAba(link.getAttribute("href"));
+          registrarVisitaAba(href);
         });
       });
 
@@ -2477,6 +2546,7 @@
           document.getElementById("btnSairRodape").insertAdjacentHTML("afterbegin", svg("logout"));
           document.getElementById("btnFecharDrawer").innerHTML = svg("close");
           renderizarSaudacaoEHorario();
+          aplicarAutorizacaoNavbar();
         } catch (err) {
           console.warn("Aviso ao aplicar ícones:", err);
         }
@@ -2526,13 +2596,6 @@
       // ------------------------------------------------------------------------
       // 7.9 CONTROLE DE PERMISSÕES, FAVORITOS E FILTROS
       // ------------------------------------------------------------------------
-      function obterSetoresPermitidosUsuario() {
-        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
-          return setoresSessao.map(s => String(s).toLowerCase());
-        }
-        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).toLowerCase());
-      }
-
       function usuarioTemAcesso(item) {
         if (!item.setor) return true;
         const permitidos = obterSetoresPermitidosUsuario();
