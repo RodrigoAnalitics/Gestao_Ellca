@@ -928,6 +928,68 @@
       overflow: hidden;
     }
 
+    @keyframes cardSweepPass {
+      0% {
+        transform: translateX(-145%) skewX(-22deg);
+        opacity: 0;
+      }
+      14% {
+        opacity: 0.9;
+      }
+      55% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateX(255%) skewX(-22deg);
+        opacity: 0;
+      }
+    }
+
+    @media (min-width: 761px) {
+      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso) .card-surface::after {
+        content: "";
+        position: absolute;
+        top: -15%;
+        left: 0;
+        width: 48%;
+        height: 130%;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(56, 189, 248, 0.08) 28%,
+          rgba(250, 204, 21, 0.24) 50%,
+          rgba(255, 255, 255, 0.14) 64%,
+          transparent 100%
+        );
+        pointer-events: none;
+        z-index: 4;
+        transform: translateX(-145%) skewX(-22deg);
+        animation: cardSweepPass 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      }
+
+      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):nth-child(2) .card-surface::after {
+        animation-delay: 1.15s;
+      }
+
+      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):nth-child(3) .card-surface::after {
+        animation-delay: 2.3s;
+      }
+
+      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):nth-child(4) .card-surface::after {
+        animation-delay: 3.45s;
+      }
+
+      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):hover .card-surface::after {
+        animation: cardSweepPass 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+      }
+    }
+
+    body.effects-disabled .card-surface::after,
+    body.glow-paused .card-surface::after {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+
     .card-3d-wrap:not(.sem-acesso):hover .card-surface {
       border-color: rgba(250, 204, 21, 0.45);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(250, 204, 21, 0.12);
@@ -952,13 +1014,13 @@
       overflow: hidden;
     }
 
-/*    .card-img-banner::after {
+    .card-img-banner::after {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg, rgba(6, 11, 22, 0.18) 0%, rgba(6, 11, 22, 0.72) 100%);
     }
-*/
+
     .card-badge-tag {
       position: absolute;
       top: 9px;
@@ -1411,7 +1473,13 @@
 
       .top-nav,
       #btnToggleMenu,
-      .kbd-hint {
+      .kbd-hint,
+      .hero-subtitle,
+      .exec-ai-strip,
+      .live-badge,
+      #btnAutoPlay,
+      #btnToggleEfeitos,
+      .btn-info-aba {
         display: none !important;
       }
 
@@ -1422,26 +1490,33 @@
       .top-header {
         flex-wrap: nowrap;
         justify-content: space-between;
+        padding: 7px 12px;
+        min-height: 54px;
+        border-radius: 14px;
+      }
+
+      .user-avatar-circle {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
       }
 
       .hero-banner {
         padding: 12px 14px;
         gap: 8px;
+        border-radius: 16px;
       }
 
       .hero-icon-box {
         width: 36px;
         height: 36px;
+        border-radius: 10px;
       }
 
       .hero-greeting-pill {
         font-size: 10.5px;
         padding: 4px 10px;
         gap: 5px;
-      }
-
-      .hero-subtitle {
-        font-size: 11px;
       }
 
       .hero-right-stats {
@@ -1454,6 +1529,7 @@
       .quick-stat-pill {
         min-width: 0;
         padding: 6px 8px;
+        border-radius: 10px;
       }
 
       .quick-stat-pill small {
@@ -1470,11 +1546,6 @@
         gap: 6px;
       }
 
-      .hero-actions-row .live-badge {
-        grid-column: 1 / -1;
-        justify-content: center;
-      }
-
       .hero-actions-row .hero-btn {
         width: 100%;
         height: 32px;
@@ -1483,8 +1554,12 @@
         justify-content: center;
       }
 
+      #btnFiltroFavoritos {
+        grid-column: 1 / -1;
+      }
+
       .filter-toolbar {
-        padding: 8px 10px;
+        padding: 6px 2px;
         gap: 8px;
       }
 
@@ -1492,7 +1567,7 @@
         flex-wrap: nowrap;
         overflow-x: auto;
         width: 100%;
-        padding-bottom: 4px;
+        padding-bottom: 2px;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
       }
@@ -1518,8 +1593,9 @@
       }
 
       .carousel-shell {
-        padding: 10px 12px;
+        padding: 4px 0;
         min-height: 340px;
+        gap: 8px;
       }
 
       .carousel-arrow {
@@ -1560,6 +1636,14 @@
         height: 26px;
       }
 
+      .brand-titles strong {
+        font-size: 12.5px;
+      }
+
+      .brand-titles span {
+        font-size: 8px;
+      }
+
       .hero-main-title {
         font-size: 19px;
       }
@@ -1595,8 +1679,7 @@
         opacity: 0.16;
       }
 
-      .btn-primary-card,
-      .btn-info-aba {
+      .btn-primary-card {
         height: 33px;
         min-height: 33px;
         max-height: 33px;
@@ -1621,7 +1704,8 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 8px;
-        padding-bottom: 6px;
+        padding: 10px 12px;
+        border-radius: 12px;
       }
 
       .footer-right-actions {
@@ -3164,6 +3248,39 @@
         indiceCarrossel = 0;
         renderizarCards(true);
       });
+
+      let efeitosAtivos = true;
+      function alternarEfeitos() {
+        efeitosAtivos = !efeitosAtivos;
+        document.body.classList.toggle("effects-disabled", !efeitosAtivos);
+
+        const btnDesk = document.getElementById("btnToggleEfeitos");
+        const txtDesk = document.getElementById("txtEfeitos");
+        if (btnDesk) {
+          btnDesk.className = efeitosAtivos ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+        }
+        if (txtDesk) {
+          txtDesk.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
+        }
+
+        const btnMob = document.getElementById("mobBtnEfeitos");
+        const txtMob = document.getElementById("mobTxtEfeitos");
+        if (btnMob) {
+          btnMob.classList.toggle("active", efeitosAtivos);
+        }
+        if (txtMob) {
+          txtMob.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
+        }
+      }
+
+      document.getElementById("btnToggleEfeitos").addEventListener("click", alternarEfeitos);
+      const mobBtnEffEl = document.getElementById("mobBtnEfeitos");
+      if (mobBtnEffEl) {
+        mobBtnEffEl.addEventListener("click", () => {
+          alternarEfeitos();
+          fecharMenuMobile();
+        });
+      }
 
       document.getElementById("btnToggleMenu").addEventListener("click", () => {
         const oculto = document.body.classList.toggle("menu-hidden");
