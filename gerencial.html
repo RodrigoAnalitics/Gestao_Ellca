@@ -64,7 +64,7 @@
       to { --sweep-angle: 360deg; }
     }
 
-    /* Luz dourada percorre cada card no seu turno e só troca os cards após completar a rodada visível */
+    /* Luz dourada estritamente exclusiva de 1 card por vez (sem sobreposição entre turnos) */
     @keyframes cardGlowRelay {
       0% {
         opacity: 1;
@@ -76,7 +76,7 @@
           0 0 14px rgba(253, 224, 71, 0.25),
           inset 0 1px 0 rgba(254, 249, 195, 0.32);
       }
-      calc(100% / var(--card-count) * 0.82) {
+      calc(100% / var(--card-count) * 0.999) {
         opacity: 1;
         background: linear-gradient(160deg, rgba(56, 42, 14, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
         border-color: rgba(250, 204, 21, 0.82);
@@ -86,7 +86,7 @@
           0 0 14px rgba(253, 224, 71, 0.25),
           inset 0 1px 0 rgba(254, 249, 195, 0.32);
       }
-      calc(100% / var(--card-count) * 0.98), 100% {
+      calc(100% / var(--card-count)), 100% {
         opacity: 0.78;
         background: linear-gradient(160deg, rgba(28, 25, 16, 0.56) 0%, rgba(11, 17, 32, 0.68) 100%);
         border-color: rgba(250, 204, 21, 0.22);
@@ -96,8 +96,8 @@
 
     @keyframes borderBeamRelay {
       0% { opacity: 1; }
-      calc(100% / var(--card-count) * 0.82) { opacity: 1; }
-      calc(100% / var(--card-count) * 0.98), 100% { opacity: 0; }
+      calc(100% / var(--card-count) * 0.999) { opacity: 1; }
+      calc(100% / var(--card-count)), 100% { opacity: 0; }
     }
 
     /* Alternância periódica das cores do feixe luminoso mantendo identidade executiva dourada + acentos */
@@ -1125,7 +1125,7 @@
       overflow: hidden;
       animation:
         paletteCycle360 48s steps(1, end) infinite,
-        cardGlowRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+        cardGlowRelay var(--cycle-total) linear var(--relay-delay) infinite;
     }
 
     .card-surface::before {
@@ -1151,7 +1151,7 @@
       z-index: 4;
       animation:
         borderSweepContinuous var(--card-turn) linear infinite,
-        borderBeamRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+        borderBeamRelay var(--cycle-total) linear var(--relay-delay) infinite;
     }
 
     .card-surface:hover {
