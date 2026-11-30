@@ -2825,9 +2825,14 @@
         cardsWrapper.classList.toggle("mode-3d", modoVisualizacao === "3d");
 
         const qtdVisivel = Math.min(obterQtdVisivelCarrossel(), total);
-        const mostraSetas = modoVisualizacao !== "grade" && (modoVisualizacao === "3d" ? total > 1 : total > qtdVisivel);
-        document.getElementById("carouselNavControls").style.display = mostraSetas ? "inline-flex" : "none";
-        paginationDots.style.display = mostraSetas ? "flex" : "none";
+        const mostraControlesCarrossel = modoVisualizacao !== "grade" && total > 0;
+        const podeNavegar = total > 1;
+        document.getElementById("carouselNavControls").style.display = mostraControlesCarrossel ? "inline-flex" : "none";
+        document.getElementById("btnPrevCard").disabled = !podeNavegar;
+        document.getElementById("btnNextCard").disabled = !podeNavegar;
+        document.getElementById("btnPrevCard").style.opacity = podeNavegar ? "1" : "0.4";
+        document.getElementById("btnNextCard").style.opacity = podeNavegar ? "1" : "0.4";
+        paginationDots.style.display = (modoVisualizacao !== "grade" && podeNavegar) ? "flex" : "none";
 
         const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
         document.getElementById("carouselStatusLabel").innerHTML =
