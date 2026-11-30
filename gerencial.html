@@ -917,7 +917,23 @@
       z-index: 1;
     }
 
+    @property --gold-border-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes goldBorder360 {
+      0% {
+        --gold-border-angle: 0deg;
+      }
+      100% {
+        --gold-border-angle: 360deg;
+      }
+    }
+
     .card-surface {
+      --gold-border-angle: 0deg;
       position: relative;
       height: 100%;
       border-radius: 18px;
@@ -928,64 +944,40 @@
       overflow: hidden;
     }
 
-    @keyframes cardSweepPass {
-      0% {
-        transform: translateX(-145%) skewX(-22deg);
-        opacity: 0;
-      }
-      14% {
-        opacity: 0.9;
-      }
-      55% {
-        opacity: 0.7;
-      }
-      100% {
-        transform: translateX(255%) skewX(-22deg);
-        opacity: 0;
-      }
-    }
-
     @media (min-width: 761px) {
-      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso) .card-surface::after {
+      body:not(.effects-disabled):not(.glow-paused) .card-3d-wrap:not(.sem-acesso).gold-border-active .card-surface {
+        border-color: rgba(250, 204, 21, 0.28);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(250, 204, 21, 0.16);
+      }
+
+      body:not(.effects-disabled):not(.glow-paused) .card-3d-wrap:not(.sem-acesso).gold-border-active .card-surface::before {
         content: "";
         position: absolute;
-        top: -15%;
-        left: 0;
-        width: 48%;
-        height: 130%;
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(56, 189, 248, 0.08) 28%,
-          rgba(250, 204, 21, 0.24) 50%,
-          rgba(255, 255, 255, 0.14) 64%,
-          transparent 100%
+        inset: 0;
+        border-radius: inherit;
+        padding: 1.5px;
+        background: conic-gradient(
+          from var(--gold-border-angle),
+          transparent 0deg,
+          transparent 265deg,
+          rgba(250, 204, 21, 0.25) 295deg,
+          rgba(253, 224, 71, 0.92) 332deg,
+          #facc15 352deg,
+          rgba(250, 204, 21, 0.35) 360deg
         );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
         pointer-events: none;
-        z-index: 4;
-        transform: translateX(-145%) skewX(-22deg);
-        animation: cardSweepPass 5.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      }
-
-      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):nth-child(2) .card-surface::after {
-        animation-delay: 1.15s;
-      }
-
-      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):nth-child(3) .card-surface::after {
-        animation-delay: 2.3s;
-      }
-
-      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):nth-child(4) .card-surface::after {
-        animation-delay: 3.45s;
-      }
-
-      body:not(.effects-disabled) .card-3d-wrap:not(.sem-acesso):hover .card-surface::after {
-        animation: cardSweepPass 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1;
+        z-index: 5;
+        animation: goldBorder360 var(--card-turn, 4.2s) linear 1 forwards;
       }
     }
 
-    body.effects-disabled .card-surface::after,
-    body.glow-paused .card-surface::after {
+    body.effects-disabled .card-3d-wrap .card-surface::before,
+    body.glow-paused .card-3d-wrap .card-surface::before {
       animation: none !important;
       opacity: 0 !important;
     }
@@ -2166,7 +2158,65 @@
           clearTimeout(timer);
           siteCdnDisponivel = true;
           modoIconeAtivo = "site";
-          reaplicarTodosOsIcones();
+          let goldRelayTimer = null;
+      let goldRelayCardIdx = 0;
+
+      function pararRevezamentoBordaDourada() {
+        if (goldRelayTimer) {
+          clearTimeout(goldRelayTimer);
+          goldRelayTimer = null;
+        }
+        cardsWrapper.querySelectorAll(".card-3d-wrap.gold-border-active").forEach(el => {
+          el.classList.remove("gold-border-active");
+        });
+      }
+
+      function iniciarRevezamentoBordaDourada(reiniciarDoZero = false) {
+        pararRevezamentoBordaDourada();
+        if (window.innerWidth <= 760) return;
+        if (!efeitosAtivos || document.body.classList.contains("effects-disabled") || document.body.classList.contains("glow-paused")) return;
+
+        const elegiveis = Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap:not(.sem-acesso)")).filter(card => {
+          if (modoVisualizacao === "3d") return card.classList.contains("slot-center");
+          return true;
+        });
+
+        if (!elegiveis.length) return;
+        if (reiniciarDoZero || goldRelayCardIdx >= elegiveis.length) {
+          goldRelayCardIdx = 0;
+        }
+
+        const duracaoMs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-turn")) * 1000 || 4200;
+
+        const dispararProximo = () => {
+          cardsWrapper.querySelectorAll(".card-3d-wrap.gold-border-active").forEach(el => {
+            el.classList.remove("gold-border-active");
+          });
+
+          const atuais = Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap:not(.sem-acesso)")).filter(card => {
+            if (modoVisualizacao === "3d") return card.classList.contains("slot-center");
+            return true;
+          });
+
+          if (!atuais.length || !efeitosAtivos || document.body.classList.contains("effects-disabled") || document.body.classList.contains("glow-paused") || window.innerWidth <= 760) {
+            return;
+          }
+
+          const idx = goldRelayCardIdx % atuais.length;
+          const alvo = atuais[idx];
+
+          // Force clean restart of the 360-degree border animation on this card
+          void alvo.offsetWidth;
+          alvo.classList.add("gold-border-active");
+
+          goldRelayCardIdx = (idx + 1) % atuais.length;
+          goldRelayTimer = setTimeout(dispararProximo, duracaoMs);
+        };
+
+        dispararProximo();
+      }
+
+      reaplicarTodosOsIcones();
           renderizarCards(true);
         } catch {
           clearTimeout(timer);
@@ -2999,6 +3049,7 @@
             cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
             vincularEventosCards();
           }
+          iniciarRevezamentoBordaDourada(true);
         }
 
         if (total > 1 && modoVisualizacao !== "grade") {
@@ -3151,6 +3202,7 @@
       function iniciarAutoPlay() {
         clearInterval(timerCarrossel);
         document.body.classList.toggle("glow-paused", false);
+        iniciarRevezamentoBordaDourada(false);
         if (!autoPlayAtivo || modoVisualizacao === "grade") return;
         const intervalo = modoVisualizacao === "3d" ? 5000 : 5500;
         timerCarrossel = setInterval(() => avancarCarrossel(1), intervalo);
@@ -3271,6 +3323,8 @@
         if (txtMob) {
           txtMob.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
         }
+        if (efeitosAtivos) iniciarRevezamentoBordaDourada(true);
+        else pararRevezamentoBordaDourada();
       }
 
       document.getElementById("btnToggleEfeitos").addEventListener("click", alternarEfeitos);
@@ -3293,6 +3347,7 @@
           fecharMenuMobile();
         }
         if (modoVisualizacao === "carrossel") renderizarCards(true);
+        iniciarRevezamentoBordaDourada(false);
       });
 
       reaplicarTodosOsIcones();
@@ -3301,6 +3356,7 @@
       setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
       renderizarCards(true);
       iniciarAutoPlay();
+      iniciarRevezamentoBordaDourada(true);
       tentarAtivarIconesDoSite();
     })();
   </script>
