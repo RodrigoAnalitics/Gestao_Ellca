@@ -18,12 +18,12 @@
 
   <style>
     :root {
-      --page-max-w: clamp(300px, 97vw, 1560px);
+      --page-max-w: clamp(300px, 99vw, 1780px);
       --page-pad-y: clamp(6px, 1.3vh, 16px);
-      --page-pad-x: clamp(8px, 1.8vw, 24px);
+      --page-pad-x: clamp(8px, 1.1vw, 18px);
       --page-gap: clamp(6px, 1.1vh, 11px);
 
-      --card-w: clamp(236px, 19.5vw, 316px);
+      --card-w: clamp(236px, 21vw, 336px);
       --card-h: clamp(282px, 39vh, 354px);
       --card-img-h: clamp(92px, 12.1vh, 145px);
       --card-3d-w: clamp(236px, 23vw, 332px);
@@ -389,7 +389,7 @@
     .hero-banner {
       position: relative;
       border-radius: clamp(10px, 1.3vw, 16px);
-      padding: clamp(8px, 1.4vh, 15px) clamp(10px, 1.7vw, 22px);
+      padding: clamp(8px, 1.4vh, 15px) clamp(10px, 1.7vw, 24px);
       background:
         linear-gradient(135deg, rgba(14, 32, 66, 0.82) 0%, rgba(9, 17, 36, 0.86) 55%, rgba(15, 32, 64, 0.80) 100%),
         url('img/Card_dashboard.jpg') center/cover no-repeat;
@@ -431,7 +431,7 @@
       display: flex;
       align-items: flex-start;
       gap: clamp(7px, 1.1vw, 14px);
-      max-width: clamp(260px, 68vw, 1040px);
+      max-width: clamp(260px, 72vw, 1180px);
       flex: 1 1 auto;
       min-width: 0;
     }
@@ -650,7 +650,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: clamp(5px, 0.9vw, 10px);
-      padding: clamp(5px, 0.85vh, 8px) clamp(8px, 1.2vw, 14px);
+      padding: clamp(5px, 0.85vh, 8px) clamp(8px, 1.2vw, 16px);
       border-radius: clamp(8px, 1.1vw, 13px);
       background: rgba(13, 19, 34, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -728,7 +728,7 @@
       border-radius: clamp(10px, 1.3vw, 16px);
       background: rgba(10, 16, 30, 0.65);
       border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: clamp(8px, 1.2vh, 13px) clamp(9px, 1.5vw, 18px);
+      padding: clamp(8px, 1.2vh, 13px) clamp(9px, 1.5vw, 20px);
       backdrop-filter: blur(16px);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
       flex: 1 1 auto;
@@ -802,8 +802,8 @@
 
     .cards-track {
       display: grid;
-      grid-template-columns: repeat(4, minmax(clamp(220px, 20vw, 272px), var(--card-w)));
-      gap: clamp(10px, 1.4vw, 18px);
+      grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 20px);
       justify-content: center;
       align-items: center;
       align-content: center;
@@ -835,8 +835,8 @@
 
     .cards-track.grid-mode {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(225px, 26vw, 272px), var(--card-w)));
-      gap: clamp(10px, 1.4vw, 18px);
+      grid-template-columns: repeat(auto-fit, minmax(clamp(225px, 26vw, 290px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 20px);
       justify-content: center;
       align-items: stretch;
       align-content: start;
@@ -1107,7 +1107,7 @@
     }
 
     .card-title-txt {
-      font-size: clamp(11px, 1.2vw, 13.5px);
+      font-size: clamp(10.5px, 1.05vw, 12px);
       font-weight: 800;
       color: #ffffff;
       letter-spacing: 0.2px;
@@ -1115,7 +1115,7 @@
     }
 
     .card-desc-txt {
-      font-size: clamp(9.2px, 0.95vw, 11px);
+      font-size: clamp(8.8px, 0.85vw, 10px);
       line-height: 1.3;
       color: #cbd5e1;
       margin-top: 1px;
@@ -1443,9 +1443,9 @@
 
     @media (max-width: 760px) {
       .cards-track.mode-3d .card-3d-wrap {
-        width: clamp(172px, 50vw, 224px);
-        min-width: clamp(172px, 50vw, 224px);
-        max-width: clamp(172px, 50vw, 224px);
+        width: clamp(190px, 66vw, 270px);
+        min-width: clamp(190px, 66vw, 270px);
+        max-width: clamp(190px, 66vw, 270px);
       }
       .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-66%, 0, 0) scale(0.76); }
       .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
@@ -1458,9 +1458,9 @@
         flex-wrap: nowrap;
         overflow-x: auto;
         white-space: nowrap;
-        gap: clamp(2px, 0.65vw, 5px);
-        padding: clamp(2.5px, 0.45vh, 4px) clamp(5px, 1.1vw, 8px);
-        font-size: clamp(7.2px, 1.88vw, 9.2px);
+        gap: clamp(2px, 0.5vw, 4px);
+        padding: clamp(2.5px, 0.45vh, 4px) clamp(5px, 0.9vw, 7px);
+        font-size: clamp(6.6px, 1.65vw, 8.2px);
       }
       .hero-top-split { align-items: flex-start; gap: clamp(5px, 1vw, 8px); }
       .hero-right-stats { width: 100%; gap: clamp(4px, 0.9vw, 6px); }
@@ -1484,18 +1484,29 @@
         height: clamp(22px, 2.8vh, 25px);
       }
       .search-box-wrap { flex: 1 1 clamp(130px, 34vw, 190px); min-width: clamp(120px, 30vw, 160px); }
-      .cards-track, .cards-track.grid-mode {
+      .cards-track {
+        grid-template-columns: minmax(clamp(190px, 72vw, 286px), 1fr);
+        padding: 4px clamp(18px, 6vw, 32px);
+        gap: 8px;
+      }
+      .cards-track.grid-mode {
         grid-template-columns: repeat(2, minmax(clamp(126px, 42vw, 178px), 1fr));
+        padding: 4px 2px 8px;
         gap: clamp(6px, 1.3vw, 9px);
       }
-      .cards-track .card-3d-wrap,
+      .cards-track .card-3d-wrap {
+        max-width: clamp(210px, 78vw, 300px);
+        height: clamp(268px, 36vh, 308px);
+        min-height: clamp(268px, 36vh, 308px);
+        max-height: clamp(268px, 36vh, 308px);
+      }
       .cards-track.grid-mode .card-3d-wrap {
         max-width: clamp(148px, 44vw, 178px);
         height: clamp(252px, 34vh, 288px);
         min-height: clamp(252px, 34vh, 288px);
         max-height: clamp(252px, 34vh, 288px);
       }
-      .card-img-banner { height: clamp(70px, 9.5vh, 92px); }
+      .card-img-banner { height: clamp(82px, 10.5vh, 104px); }
       .ellca-official-footer { font-size: clamp(7.8px, 1.85vw, 9.5px); }
       .btn-footer-support, .btn-footer-sair {
         height: clamp(20px, 2.5vh, 24px);
@@ -1508,20 +1519,30 @@
       .hero-greeting-pill {
         gap: 2px;
         padding: 2.5px 5px;
-        font-size: clamp(6.6px, 1.82vw, 7.6px);
+        font-size: clamp(6.1px, 1.6vw, 7.1px);
       }
-      .cards-track, .cards-track.grid-mode {
+      .cards-track {
+        grid-template-columns: minmax(clamp(176px, 72vw, 252px), 1fr);
+        padding: 4px clamp(14px, 5.5vw, 24px);
+      }
+      .cards-track.grid-mode {
         grid-template-columns: repeat(2, minmax(clamp(116px, 43vw, 158px), 1fr));
+        padding: 4px 2px 8px;
         gap: 5px;
       }
-      .cards-track .card-3d-wrap,
+      .cards-track .card-3d-wrap {
+        max-width: clamp(190px, 76vw, 256px);
+        height: clamp(256px, 35vh, 292px);
+        min-height: clamp(256px, 35vh, 292px);
+        max-height: clamp(256px, 35vh, 292px);
+      }
       .cards-track.grid-mode .card-3d-wrap {
         max-width: clamp(138px, 44vw, 158px);
         height: clamp(242px, 33vh, 272px);
         min-height: clamp(242px, 33vh, 272px);
         max-height: clamp(242px, 33vh, 272px);
       }
-      .card-img-banner { height: clamp(62px, 8.8vh, 80px); }
+      .card-img-banner { height: clamp(74px, 9.8vh, 92px); }
     }
   </style>
 </head>
@@ -2277,7 +2298,7 @@
       }
 
       function obterQtdVisivelCarrossel() {
-        if (window.innerWidth <= 640) return 2;
+        if (window.innerWidth <= 640) return 1;
         if (window.innerWidth <= 1180) return 2;
         return 4;
       }
