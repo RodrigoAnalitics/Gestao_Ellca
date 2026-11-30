@@ -1,1084 +1,1270 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gerência Executiva | Portal Corporativo ELLCA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ELLCA | GERÊNCIA EXECUTIVA</title>
   <link rel="icon" type="image/png" href="img/Logo_guia.png" />
 
+  <!-- Fonte principal do portal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Proteção de sessão: redireciona para o login se não estiver autenticado -->
   <script>
-    if (sessionStorage.getItem("ellca_auth") !== "true") {
-      window.location.href = "login.html";
+    if (sessionStorage.getItem('ellca_auth') !== 'true') {
+      window.location.replace('login.html');
     }
   </script>
 
   <style>
+    /* ==========================================================================
+       1. VARIÁVEIS GLOBAIS DE LAYOUT, CORES DO GERENCIAL E EFEITOS DO DASHBOARD
+       ========================================================================== */
     :root {
-      --bg-primary: #060b16;
-      --bg-surface: rgba(14, 24, 46, 0.72);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --cyan: #38bdf8;
-      --gold: #facc15;
-      --emerald: #34d399;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --card-turn: 4.2s;
+      /* Largura e espaçamento externo da página (mesmo padrão do dashboard_2.html) */
+      --page-max-w: clamp(300px, 99vw, 1780px);
+      --page-pad-y: clamp(8px, 1.5vh, 18px);
+      --page-pad-x: clamp(8px, 1.1vw, 18px);
+      --page-gap: clamp(8px, 1.2vh, 13px);
+
+      /* Dimensões dos cards no modo Carrossel / Grade */
+      --card-w: clamp(236px, 21vw, 336px);
+      --card-h: clamp(282px, 38.5vh, 352px);
+      --card-img-h: clamp(102px, 13.4vh, 158px);
+
+      /* Dimensões dos cards no modo Carrossel 3D */
+      --card-3d-w: clamp(216px, 20.5vw, 296px);
+      --card-3d-h: clamp(296px, 40.5vh, 360px);
+
+      /* Respiro entre bloco da imagem e bloco de título/descrição */
+      --card-img-gap: clamp(8px, 1.1vh, 13px);
+
+      /* Alturas para botões ACESSAR e DETALHES */
+      --btn-acessar-h: clamp(29px, 3.5vh, 35px);
+      --btn-detalhes-h: clamp(27px, 3.3vh, 33px);
+
+      /* Ciclo de animação luminosa das bordas dos cards (mesma mecânica do dashboard.html) */
+      --card-turn: 3.2s;
+      --card-count: 5;
+      --cycle-total: calc(var(--card-turn) * var(--card-count));
     }
 
-    * {
+    /* Propriedade animável para o feixe cônico nas bordas dos cards */
+    @property --sweep-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes borderSweepContinuous {
+      from { --sweep-angle: 0deg; }
+      to { --sweep-angle: 360deg; }
+    }
+
+    /* Destaque sequencial (revezamento) de brilho entre os cards na paleta Gerencial (Ouro / Âmbar / Ciano) */
+    @keyframes cardGlowRelay {
+      0%, 100% {
+        opacity: 0.78;
+        background: linear-gradient(160deg, rgba(28, 25, 16, 0.56) 0%, rgba(11, 17, 32, 0.68) 100%);
+        border-color: rgba(250, 204, 21, 0.22);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(254, 240, 138, 0.12);
+      }
+      3%, 13% {
+        opacity: 1;
+        background: linear-gradient(160deg, rgba(56, 42, 14, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
+        border-color: rgba(250, 204, 21, 0.82);
+        box-shadow:
+          0 20px 44px rgba(0, 0, 0, 0.70),
+          0 0 32px rgba(250, 204, 21, 0.34),
+          0 0 14px rgba(253, 224, 71, 0.25),
+          inset 0 1px 0 rgba(254, 249, 195, 0.32);
+      }
+      18% {
+        opacity: 0.78;
+        background: linear-gradient(160deg, rgba(28, 25, 16, 0.56) 0%, rgba(11, 17, 32, 0.68) 100%);
+        border-color: rgba(250, 204, 21, 0.22);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(254, 240, 138, 0.12);
+      }
+    }
+
+    @keyframes borderBeamRelay {
+      0%, 100% { opacity: 0; }
+      2.5%, 13.5% { opacity: 1; }
+      17.5% { opacity: 0; }
+    }
+
+    /* Alternância periódica das cores do feixe luminoso mantendo identidade executiva dourada + acentos */
+    @keyframes paletteCycle360 {
+      0%, 24.99% { --edge-a: #facc15; --edge-b: #d97706; --edge-c: #fef08a; }
+      25%, 49.99% { --edge-a: #fde047; --edge-b: #ca8a04; --edge-c: #fef9c3; }
+      50%, 74.99% { --edge-a: #38bdf8; --edge-b: #eab308; --edge-c: #bae6fd; }
+      75%, 100% { --edge-a: #fbbf24; --edge-b: #0284c7; --edge-c: #fde68a; }
+    }
+
+    /* Pulso do indicador de status online */
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    @keyframes card3dTurnIn {
+      0% { transform: translate3d(0, 6px, 0) scale(0.95); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    /* ==========================================================================
+       2. RESET E FUNDO GLOBAL (ESTRUTURA DASHBOARD + CORES GERENCIAL)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
+
+    html, body { min-height: 100%; }
 
     body {
+      background-color: #050811;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 15% 4%, rgba(250, 204, 21, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 48% at 88% 12%, rgba(56, 189, 248, 0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 50% at 50% 55%, rgba(217, 119, 6, 0.09) 0%, transparent 70%),
+        radial-gradient(ellipse 75% 50% at 50% 98%, rgba(250, 204, 21, 0.11) 0%, transparent 65%);
+      color: #f8fafc;
       min-height: 100vh;
       min-height: 100dvh;
-      background-color: var(--bg-primary);
-      background-image:
-        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.13), transparent 42%),
-        radial-gradient(circle at 86% 10%, rgba(250, 204, 21, 0.09), transparent 36%),
-        radial-gradient(circle at 50% 95%, rgba(14, 165, 233, 0.10), transparent 50%),
-        linear-gradient(180deg, #060b16 0%, #091224 55%, #050913 100%);
-      color: var(--text-main);
-      overflow-x: hidden;
+      padding:
+        calc(var(--page-pad-y) + env(safe-area-inset-top, 0px))
+        calc(var(--page-pad-x) + env(safe-area-inset-right, 0px))
+        calc(var(--page-pad-y) + env(safe-area-inset-bottom, 0px))
+        calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
       display: flex;
       flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
-      background-size: 46px 46px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
-    .ellipsis-single {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .ellipsis-multi {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      word-break: break-word;
-    }
-
+    /* ==========================================================================
+       3. SISTEMA DE ÍCONES SVG BOLD
+       ========================================================================== */
     .ico-svg {
-      width: 1em;
-      height: 1em;
+      width: 1.08em;
+      height: 1.08em;
       display: inline-block;
-      vertical-align: -0.15em;
-      fill: none;
+      vertical-align: -0.16em;
+      flex-shrink: 0;
       stroke: currentColor;
-      stroke-width: 2.1;
+      fill: none;
+      stroke-width: 2.45;
       stroke-linecap: round;
       stroke-linejoin: round;
-      flex-shrink: 0;
+      shape-rendering: geometricPrecision;
+      overflow: visible;
     }
 
-    .portal-container {
-      position: relative;
-      z-index: 1;
+    .hero-icon-box .ico-svg,
+    .hero-btn .ico-svg,
+    .cat-btn .ico-svg,
+    .btn-primary-card .ico-svg,
+    .btn-info-aba .ico-svg,
+    .carousel-arrow .ico-svg,
+    .carousel-status-label .ico-svg,
+    .btn-back-circle .ico-svg {
+      stroke-width: 2.65;
+    }
+
+    .hero-icon-box .ico-svg {
+      width: clamp(18px, 2vw, 24px);
+      height: clamp(18px, 2vw, 24px);
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.45));
+    }
+
+    .kpi-pill-item .ico-svg,
+    .btn-fav-card .ico-svg,
+    .hero-greeting-pill .ico-svg,
+    .card-badge-tag .ico-svg,
+    .top-nav-link .ico-svg {
+      stroke-width: 2.25;
+    }
+
+    .kpi-pill-item .ico-svg {
+      color: #facc15;
+      filter: drop-shadow(0 0 4px rgba(250, 204, 21, 0.35));
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: rgba(250, 204, 21, 0.38); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(250, 204, 21, 0.65); }
+
+    .page-container {
+      max-width: var(--page-max-w);
       width: 100%;
-      max-width: 1460px;
+      min-height: calc(100dvh - (var(--page-pad-y) * 2));
       margin: 0 auto;
-      padding: 12px 24px 16px;
-      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      gap: var(--page-gap);
     }
 
-    .top-header-wrap {
-      overflow: hidden;
-      max-height: 92px;
+    /* ==========================================================================
+       4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
+       ========================================================================== */
+    .top-navbar-collapse {
+      max-height: clamp(64px, 16vh, 130px);
       opacity: 1;
-      transition: max-height 0.35s ease, opacity 0.25s ease, margin 0.35s ease;
+      transform: translateY(0);
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
     }
 
-    body.menu-hidden .top-header-wrap {
+    body.menu-hidden .top-navbar-collapse {
       max-height: 0;
       opacity: 0;
-      margin: 0;
+      transform: translateY(-10px);
       pointer-events: none;
+      margin-bottom: -10px;
     }
 
-    .top-header {
-      min-height: 64px;
-      background: rgba(11, 19, 36, 0.85);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 8px 18px;
+    .top-navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.8vw, 10px);
+      padding: clamp(1px, 0.25vh, 3px) 2px;
+      width: 100%;
     }
 
-    .brand-left {
+    .nav-brand-side {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: clamp(5px, 0.8vw, 10px);
       flex-shrink: 0;
       min-width: 0;
     }
 
-    .user-avatar-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(56, 189, 248, 0.24));
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      color: #fef08a;
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.2);
-      flex-shrink: 0;
-      user-select: none;
-    }
-
-    .brand-logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand-logo-wrap img {
-      height: 32px;
-      width: auto;
-      display: block;
-      object-fit: contain;
-      filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.3));
-    }
-
-    .brand-titles {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.1;
-    }
-
-    .brand-titles strong {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      color: #fff;
-    }
-
-    .brand-titles span {
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .top-nav::-webkit-scrollbar {
-      display: none;
-    }
-
-    .top-nav-link {
-      text-decoration: none;
-      color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.75px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.03);
+    .brand-logo {
       display: inline-flex;
+      align-items: center;
+      gap: clamp(5px, 0.7vw, 8px);
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(14px, 1.5vw, 18px);
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: clamp(22px, 2.8vw, 32px);
+      width: auto;
+      max-width: clamp(92px, 14vw, 140px);
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
       align-items: center;
       gap: 6px;
+      font-weight: 800;
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: #facc15;
+    }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.5vw, 6px);
+      padding: clamp(2.5px, 0.4vh, 4.5px) clamp(6px, 0.85vw, 11px);
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.13);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fde047;
+      font-size: clamp(7.5px, 0.8vw, 9.5px);
+      font-weight: 800;
+      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
+      text-transform: uppercase;
       white-space: nowrap;
-      transition: all 0.22s ease;
     }
 
-    .top-nav-link:hover {
-      color: #fff;
-      border-color: rgba(56, 189, 248, 0.5);
-      background: rgba(56, 189, 248, 0.12);
-    }
-
-    .top-nav-link.active {
-      color: #fff;
-      border-color: rgba(250, 204, 21, 0.65);
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(56, 189, 248, 0.15));
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.18);
-    }
-
-    .btn-back-circle {
-      width: 34px;
-      height: 34px;
+    .module-pill .dot {
+      width: clamp(4.5px, 0.5vw, 6px);
+      height: clamp(4.5px, 0.5vw, 6px);
       border-radius: 50%;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulseDot 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-ring {
+      width: clamp(24px, 2.5vw, 30px);
+      height: clamp(24px, 2.5vw, 30px);
+      border-radius: 50%;
+      border: 1.5px solid #facc15;
+      background: rgba(15, 23, 42, 0.85);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.32);
+      color: #fef08a;
+      font-size: clamp(8.5px, 0.9vw, 10.5px);
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
-      cursor: pointer;
       flex-shrink: 0;
-      transition: all 0.2s ease;
-    }
-
-    .btn-back-circle:hover {
-      background: rgba(56, 189, 248, 0.25);
-      color: #fff;
-      transform: translateX(-2px);
     }
 
     .mobile-menu-actions {
       display: none;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      margin-left: auto;
     }
 
-    .btn-mobile-menu {
-      border-radius: 11px;
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      background: rgba(250, 204, 21, 0.12);
+    .btn-mobile-dropdown {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.32), rgba(15, 23, 42, 0.92));
       color: #fef08a;
-      padding: 8px 12px;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.7px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.22);
+      transition: all 0.2s ease;
     }
 
+    .btn-mobile-dropdown.open {
+      background: linear-gradient(90deg, #eab308, #facc15);
+      border-color: #fef9c3;
+      color: #090e1a;
+    }
+
+    .nav-links-side {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(2px, 0.4vw, 5px);
+    }
+
+    .top-nav-link {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: clamp(8px, 0.84vw, 10px);
+      font-weight: 700;
+      letter-spacing: clamp(0.1px, 0.03vw, 0.3px);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(3px, 0.4vw, 5px);
+      padding: clamp(3px, 0.45vh, 5px) clamp(5px, 0.65vw, 8px);
+      border: 1px solid transparent;
+      border-radius: clamp(5px, 0.6vw, 8px);
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .top-nav-link:hover {
+      color: #fde047;
+      background: rgba(250, 204, 21, 0.14);
+    }
+
+    .top-nav-link.active {
+      color: #fef08a !important;
+      background: linear-gradient(90deg, rgba(250, 204, 21, 0.26), rgba(56, 189, 248, 0.12)) !important;
+      border: 1px solid rgba(250, 204, 21, 0.65) !important;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.25), inset 0 1px 0 rgba(254, 249, 195, 0.28) !important;
+    }
+
+    .top-nav-link.active .ico-svg {
+      color: #facc15 !important;
+      filter: drop-shadow(0 0 5px rgba(250, 204, 21, 0.45));
+    }
+
+    /* Botão circular de voltar com efeito shimmer do dashboard.html e cor dourada do gerencial */
+    .btn-back-circle {
+      position: relative;
+      overflow: hidden;
+      width: clamp(24px, 2.6vw, 32px);
+      height: clamp(24px, 2.6vw, 32px);
+      border-radius: 50%;
+      border: 1px solid rgba(250, 204, 21, 0.72);
+      background: linear-gradient(145deg, rgba(217, 119, 6, 0.28), rgba(15, 23, 42, 0.94));
+      color: #fde047;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.22), inset 0 1px 0 rgba(254, 249, 195, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: clamp(9px, 0.95vw, 11px);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
+    }
+
+    .btn-back-circle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(254, 249, 195, 0.45) 50%, transparent 80%);
+      transform: translateX(-140%);
+      transition: transform 0.52s ease;
+      pointer-events: none;
+    }
+
+    .btn-back-circle:hover:not(:disabled) {
+      transform: translateX(-2px) scale(1.06);
+      border-color: #fef9c3;
+      background: linear-gradient(135deg, #d97706, #facc15);
+      color: #090e1a;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.62), 0 6px 18px rgba(217, 119, 6, 0.38);
+    }
+
+    .btn-back-circle:hover:not(:disabled)::before { transform: translateX(140%); }
+    .btn-back-circle:active:not(:disabled) { transform: translateX(-1px) scale(0.95); }
+
+    /* ==========================================================================
+       4B. PAINEL SUSPENSO MOBILE
+       ========================================================================== */
     .mobile-dropdown-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.75);
+      z-index: 9970;
+      background: rgba(2, 6, 15, 0.65);
       backdrop-filter: blur(4px);
-      z-index: 90;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      -webkit-backdrop-filter: blur(4px);
     }
 
-    .mobile-dropdown-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .mobile-dropdown-backdrop.open { display: block; }
 
     .mobile-dropdown-panel {
+      display: none;
       position: fixed;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      background: rgba(11, 19, 36, 0.97);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 18px;
-      padding: 16px;
-      z-index: 95;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      transform: translateY(-16px) scale(0.98);
+      top: calc(48px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 10px;
+      z-index: 9980;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(22, 24, 38, 0.98) 0%, rgba(8, 12, 22, 0.99) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(254, 249, 195, 0.16);
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateY(-10px);
       opacity: 0;
       pointer-events: none;
-      transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
     .mobile-dropdown-panel.open {
-      transform: translateY(0) scale(1);
+      transform: translateY(0);
       opacity: 1;
       pointer-events: auto;
     }
 
-    .mobile-dropdown-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 11px;
+    .mobile-dd-section-title {
+      font-size: 9px;
       font-weight: 800;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      letter-spacing: 1px;
       color: #fde047;
+      padding-left: 2px;
     }
 
-    .mobile-nav-grid {
+    .mobile-dd-nav-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .mobile-nav-item {
-      text-decoration: none;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .mobile-nav-item.active {
-      border-color: rgba(250, 204, 21, 0.65);
-      background: rgba(250, 204, 21, 0.16);
-      color: #fef08a;
-    }
-
-    .mobile-controls-title {
-      font-size: 10px;
-      font-weight: 800;
-      color: #94a3b8;
-      text-transform: uppercase;
-      letter-spacing: 0.9px;
-      margin-bottom: 8px;
-    }
-
-    .mobile-controls-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-
-    .mobile-ctrl-btn {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      color: #cbd5e1;
-      padding: 9px 10px;
-      font-size: 10.5px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       gap: 6px;
-      cursor: pointer;
     }
 
-    .mobile-ctrl-btn.active {
-      border-color: rgba(56, 189, 248, 0.6);
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
+    .mobile-dd-nav-grid .top-nav-link {
+      justify-content: flex-start;
+      padding: 8px 10px;
+      font-size: 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(250, 204, 21, 0.18);
     }
 
-    /* ============================================================
-       HERO BANNER PREMIUM COM PULSAÇÃO LEVE E LINHA DOURADA
-       ============================================================ */
+    .mobile-dd-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-controls-grid .hero-btn {
+      width: 100%;
+      justify-content: center;
+      height: 31px;
+      font-size: 9px;
+    }
+
+    /* ==========================================================================
+       5. HERO BANNER (ESTRUTURA DASHBOARD + CORES GERENCIAL)
+       ========================================================================== */
     .hero-banner {
       position: relative;
-      border-radius: 20px;
-      padding: 16px 20px;
+      min-height: clamp(132px, 19vh, 184px);
+      border-radius: clamp(10px, 1.3vw, 16px);
+      padding: clamp(14px, 2.2vh, 24px) clamp(14px, 1.9vw, 26px);
       background:
-        radial-gradient(circle at 14% 18%, rgba(56, 189, 248, 0.13), transparent 44%),
-        radial-gradient(circle at 86% 22%, rgba(250, 204, 21, 0.16), transparent 46%),
-        radial-gradient(circle at 50% 115%, rgba(217, 119, 6, 0.10), transparent 55%),
-        linear-gradient(135deg, #080d1a 0%, #111a2e 52%, #090e1c 100%);
-      border: 1px solid rgba(250, 204, 21, 0.28);
+        linear-gradient(135deg, rgba(28, 25, 16, 0.86) 0%, rgba(10, 16, 30, 0.90) 55%, rgba(18, 26, 46, 0.84) 100%),
+        url('img/Card_gerencial.jpg') center/cover no-repeat;
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(250, 204, 21, 0.34);
       box-shadow:
-        0 16px 38px rgba(0, 0, 0, 0.56),
-        0 0 24px rgba(250, 204, 21, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 14px 32px rgba(0, 0, 0, 0.55),
+        0 0 22px rgba(250, 204, 21, 0.08),
+        inset 0 1px 0 rgba(254, 249, 195, 0.16);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      justify-content: space-between;
+      gap: clamp(10px, 1.5vh, 16px);
       overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: clamp(160px, 22vw, 280px);
+      height: clamp(120px, 16vw, 200px);
+      background: radial-gradient(circle, rgba(250, 204, 21, 0.18) 0%, rgba(56, 189, 248, 0.12) 45%, transparent 72%);
+      pointer-events: none;
     }
 
     .hero-top-split {
-      position: relative;
-      z-index: 3;
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 16px;
       flex-wrap: wrap;
+      gap: clamp(8px, 1.3vw, 18px);
+      position: relative;
+      z-index: 2;
     }
 
     .hero-title-row {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      flex: 1;
-      min-width: 280px;
+      align-items: center;
+      gap: clamp(9px, 1.2vw, 16px);
+      max-width: clamp(260px, 72vw, 1180px);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .hero-title-col {
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
     .hero-icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(217, 119, 6, 0.14));
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      width: clamp(36px, 3.8vw, 48px);
+      height: clamp(36px, 3.8vw, 48px);
+      border-radius: clamp(9px, 1.1vw, 14px);
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.28), rgba(217, 119, 6, 0.18));
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.18), inset 0 1px 0 rgba(254, 249, 195, 0.25);
       color: #fde047;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.18);
+      font-size: clamp(15px, 1.6vw, 20px);
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
     .hero-greeting-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      font-size: 11px;
+      flex-wrap: nowrap;
+      gap: clamp(4px, 0.65vw, 9px);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      min-height: clamp(24px, 3.2vh, 32px);
+      font-size: clamp(8.5px, 0.98vw, 11.5px);
       font-weight: 700;
-      color: #e2e8f0;
-      margin-bottom: 6px;
-      flex-wrap: wrap;
+      letter-spacing: 0.08px;
+      color: #fef08a;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: clamp(3.5px, 0.55vh, 6.5px) clamp(8px, 1.2vw, 15px);
+      border-radius: 999px;
+      margin-bottom: clamp(4px, 0.65vh, 8px);
     }
 
-    .pill-item {
+    .hero-greeting-pill::-webkit-scrollbar { display: none; }
+
+    #execGreetingText {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      flex-wrap: nowrap;
+      gap: inherit;
+      white-space: nowrap;
     }
 
-    .pill-sep {
-      color: #64748b;
-    }
-
-    .pill-temp {
-      color: #fde047;
-      font-weight: 800;
-    }
-
-    .pill-clock {
-      color: #38bdf8;
-      font-weight: 800;
-    }
+    .hero-greeting-pill .pill-sep { opacity: 0.55; color: #cbd5e1; margin: 0; flex-shrink: 0; }
+    .hero-greeting-pill .pill-item { display: inline-flex; align-items: center; gap: clamp(2px, 0.3vw, 4px); flex-shrink: 0; }
+    .hero-greeting-pill .pill-temp { color: #7dd3fc; }
+    .hero-greeting-pill .pill-clock { color: #6ee7b7; }
 
     .hero-main-title {
-      font-size: 23px;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      line-height: 1.15;
+      font-size: clamp(13px, 1.42vw, 17.5px);
+      font-weight: 800;
+      letter-spacing: 0.25px;
       color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.15;
     }
 
-    .hero-main-title span {
-      color: #facc15;
-      text-shadow: 0 0 18px rgba(250, 204, 21, 0.28);
-    }
+    .hero-main-title span { color: #facc15; }
 
     .hero-subtitle {
-      font-size: 12px;
+      font-size: clamp(9.5px, 1vw, 12px);
       color: #cbd5e1;
-      line-height: 1.45;
-      margin-top: 4px;
-      max-width: 680px;
+      margin-top: 3px;
+      line-height: 1.35;
     }
 
     .hero-right-stats {
       display: flex;
       align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: clamp(5px, 0.85vw, 11px);
     }
 
     .quick-stat-pill {
-      background: rgba(10, 16, 30, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 13px;
-      padding: 8px 14px;
-      min-width: 118px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+      padding: clamp(6px, 0.95vh, 10px) clamp(9px, 1.25vw, 16px);
+      border-radius: clamp(8px, 1vw, 12px);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      min-width: clamp(78px, 9.5vw, 120px);
     }
 
     .quick-stat-pill small {
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
+      display: block;
+      font-size: clamp(7.2px, 0.78vw, 9px);
+      font-weight: 700;
       text-transform: uppercase;
-      color: #94a3b8;
+      letter-spacing: 0.4px;
+      color: #cbd5e1;
     }
 
     .quick-stat-pill strong {
-      font-size: 13.5px;
-      font-weight: 900;
+      display: block;
+      font-size: clamp(8.8px, 0.92vw, 11px);
+      font-weight: 800;
       color: #ffffff;
-    }
-
-    .exec-ai-strip {
-      position: relative;
-      z-index: 3;
-      background: rgba(9, 15, 28, 0.78);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      border-radius: 13px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .exec-ai-msg-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .exec-ai-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.38);
-      color: #7dd3fc;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 0.75px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .exec-ai-text {
-      font-size: 12px;
-      color: #e2e8f0;
-      line-height: 1.4;
-      transition: opacity 0.2s ease;
-    }
-
-    .exec-ai-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-ai-next {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
-      color: #cbd5e1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-ai-next:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #fff;
-      background: rgba(56, 189, 248, 0.15);
-    }
-
-    .btn-ai-trigger {
-      padding: 6px 12px;
-      border-radius: 9px;
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.2), rgba(217, 119, 6, 0.14));
-      color: #fef08a;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.65px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-ai-trigger:hover {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.32), rgba(217, 119, 6, 0.22));
-      color: #fff;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.25);
+      margin-top: 2px;
     }
 
     .hero-actions-row {
-      position: relative;
-      z-index: 3;
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: clamp(4px, 0.65vw, 8px);
+      padding-top: clamp(7px, 1vh, 11px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 2;
     }
 
     .live-badge {
+      height: clamp(25px, 3.1vh, 30px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #34d399;
+      font-size: clamp(8.5px, 0.88vw, 10.5px);
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 9px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.35);
-      color: #6ee7b7;
-      font-size: 11px;
-      font-weight: 800;
+      gap: clamp(4px, 0.45vw, 6px);
     }
 
     .hero-btn {
-      padding: 7px 12px;
-      border-radius: 9px;
-      font-size: 10.5px;
+      height: clamp(25px, 3.1vh, 30px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      font-size: clamp(8px, 0.86vw, 10px);
       font-weight: 800;
-      letter-spacing: 0.65px;
+      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
+      text-transform: uppercase;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      cursor: pointer;
+      gap: clamp(3.5px, 0.45vw, 6px);
+      text-decoration: none;
       transition: all 0.2s ease;
-      white-space: nowrap;
     }
 
     .hero-btn-blue {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #cbd5e1;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+      color: #fde68a;
     }
 
-    .hero-btn-blue:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #fff;
+    .hero-btn-blue:hover,
+    .hero-btn-blue.active {
+      background: linear-gradient(90deg, #d97706, #facc15);
+      border-color: #fef08a;
+      color: #090e1a;
     }
 
     .hero-btn-cyan {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-    }
-
-    .hero-btn-cyan.active {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(14, 165, 233, 0.16));
-      border-color: rgba(56, 189, 248, 0.72);
-      color: #ffffff;
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.22);
-    }
-
-    .hero-btn-gold {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      color: #fde047;
-    }
-
-    .hero-btn-gold.active {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.26), rgba(217, 119, 6, 0.18));
-      border-color: rgba(250, 204, 21, 0.75);
-      color: #ffffff;
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.22);
-    }
-
-    .hero-btn-menu-toggle {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-    }
-
-    .hero-btn-menu-toggle:hover {
-      border-color: rgba(250, 204, 21, 0.5);
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.45);
       color: #fef08a;
     }
 
+    .hero-btn-cyan:hover,
+    .hero-btn-cyan.active {
+      background: linear-gradient(90deg, #d97706, #facc15);
+      border-color: #fef08a;
+      color: #090e1a;
+    }
+
+    .hero-btn-gold {
+      background: rgba(234, 179, 8, 0.16);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      color: #fde047;
+    }
+
+    .hero-btn-gold:hover,
+    .hero-btn-gold.active {
+      background: linear-gradient(90deg, #ca8a04, #fde047);
+      border-color: #fef9c3;
+      color: #090e1a;
+    }
+
+    .hero-btn-menu-toggle {
+      background: #facc15;
+      border: 1px solid #fef08a;
+      color: #090e1a;
+      box-shadow: 0 4px 14px rgba(250, 204, 21, 0.28);
+      margin-left: auto;
+    }
+
+    body.menu-hidden .hero-btn-menu-toggle {
+      background: rgba(217, 119, 6, 0.32);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      color: #fef08a;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       6. BARRA DE FILTROS E PESQUISA
+       ========================================================================== */
     .filter-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       flex-wrap: wrap;
+      gap: clamp(5px, 0.9vw, 10px);
+      padding: clamp(5px, 0.85vh, 8px) clamp(8px, 1.2vw, 16px);
+      border-radius: clamp(8px, 1.1vw, 13px);
+      background: rgba(13, 19, 34, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.14);
+      backdrop-filter: blur(16px);
+      flex-shrink: 0;
     }
 
     .category-pills {
       display: flex;
       align-items: center;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: clamp(3.5px, 0.55vw, 6px);
     }
 
     .cat-btn {
-      padding: 7px 13px;
-      border-radius: 10px;
-      background: rgba(14, 24, 46, 0.75);
-      border: 1px solid var(--border-subtle);
-      color: #cbd5e1;
-      font-size: 11px;
-      font-weight: 800;
+      height: clamp(23px, 2.9vh, 28px);
+      padding: 0 clamp(7px, 0.95vw, 11px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(6, 10, 20, 0.72);
+      color: #94a3b8;
+      font-size: clamp(8.5px, 0.9vw, 10.5px);
+      font-weight: 700;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      cursor: pointer;
+      gap: clamp(4px, 0.45vw, 6px);
       transition: all 0.2s ease;
     }
 
-    .cat-btn:hover {
-      border-color: rgba(56, 189, 248, 0.45);
-      color: #fff;
-    }
-
+    .cat-btn:hover { color: #fef08a; border-color: rgba(250, 204, 21, 0.38); }
     .cat-btn.active {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.22), rgba(56, 189, 248, 0.16));
-      border-color: rgba(250, 204, 21, 0.65);
-      color: #fef08a;
-      box-shadow: 0 0 15px rgba(250, 204, 21, 0.16);
+      background: linear-gradient(90deg, #d97706, #facc15);
+      border-color: #fef08a;
+      color: #090e1a;
+      font-weight: 800;
     }
 
     .search-box-wrap {
       position: relative;
-      width: 290px;
-      max-width: 100%;
+      min-width: clamp(160px, 22vw, 240px);
+      flex: 0 1 clamp(220px, 28vw, 340px);
     }
 
     .search-box-wrap .search-ico {
       position: absolute;
-      left: 12px;
+      left: clamp(8px, 0.95vw, 11px);
       top: 50%;
       transform: translateY(-50%);
-      color: #94a3b8;
-      font-size: 14px;
+      color: #facc15;
+      font-size: clamp(10.5px, 1.05vw, 12.5px);
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
-      padding: 8px 12px 8px 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(11, 19, 36, 0.85);
-      color: #fff;
-      font-size: 12px;
+      height: clamp(25px, 3.1vh, 31px);
+      padding: 0 clamp(8px, 1vw, 12px) 0 clamp(24px, 2.6vw, 32px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      background: rgba(5, 10, 22, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.30);
+      color: #f8fafc;
+      font-size: clamp(10px, 0.98vw, 12px);
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
     .search-input:focus {
-      border-color: rgba(56, 189, 248, 0.6);
+      border-color: #facc15;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.18);
     }
 
+    /* ==========================================================================
+       7. CONTAINER DO CARROSSEL, GRADE E CARDS (EFEITOS DO DASHBOARD + CORES GERENCIAL)
+       ========================================================================== */
     .carousel-shell {
+      position: relative;
+      border-radius: clamp(10px, 1.3vw, 16px);
+      background: rgba(10, 16, 30, 0.68);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      padding: clamp(8px, 1.2vh, 13px) clamp(9px, 1.5vw, 20px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      flex: 1 1 auto;
+      min-height: clamp(304px, 41vh, 390px);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      flex: 1;
+      justify-content: space-between;
+      gap: clamp(6px, 0.9vh, 10px);
     }
 
     .carousel-header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.7vw, 8px);
+      flex-shrink: 0;
     }
 
     .carousel-status-label {
-      font-size: 11px;
+      font-size: clamp(8.5px, 0.92vw, 11px);
       font-weight: 800;
-      letter-spacing: 0.75px;
-      color: #94a3b8;
+      letter-spacing: clamp(0.2px, 0.04vw, 0.5px);
+      text-transform: uppercase;
+      color: #fde047;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: clamp(4px, 0.6vw, 8px);
     }
 
-    .carousel-status-label svg {
-      color: #facc15;
+    .kbd-hint {
+      font-size: clamp(8px, 0.8vw, 9.5px);
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: none;
+      letter-spacing: 0.2px;
+      padding: 2px clamp(5px, 0.65vw, 8px);
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .carousel-nav-controls {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-    }
-
-    .kbd-hint {
-      font-size: 10.5px;
-      color: #64748b;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-right: 4px;
+      gap: clamp(4px, 0.55vw, 7px);
     }
 
     .carousel-arrow {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(14, 24, 46, 0.85);
-      color: #e2e8f0;
+      width: clamp(24px, 2.5vw, 30px);
+      height: clamp(24px, 2.5vw, 30px);
+      border-radius: clamp(6px, 0.75vw, 9px);
+      border: 1px solid rgba(250, 204, 21, 0.38);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fef08a;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .carousel-arrow:hover {
-      border-color: rgba(250, 204, 21, 0.6);
-      color: #fde047;
-      background: rgba(250, 204, 21, 0.12);
+      background: #eab308;
+      border-color: #fef9c3;
+      color: #090e1a;
     }
 
     .cards-track {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      perspective: 1200px;
+      grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 20px);
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+      flex: 1 1 auto;
+      width: 100%;
+      padding: 2px 0;
+      touch-action: pan-y;
     }
+
+    .cards-track .card-3d-wrap {
+      width: 100%;
+      min-width: 0;
+      max-width: var(--card-w);
+      height: var(--card-h);
+      min-height: var(--card-h);
+      max-height: var(--card-h);
+      perspective: 1400px;
+      margin: 0 auto;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cards-track .card-img-banner { height: var(--card-img-h); }
 
     .cards-track.grid-mode {
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      display: grid;
+      grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 20px);
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+      padding: 4px 2px 8px;
     }
 
+    @media (max-width: 1180px) {
+      .cards-track.grid-mode {
+        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
+      }
+    }
+
+    /* Modo Carrossel 3D (mesma dinâmica do dashboard.html) */
     .cards-track.mode-3d {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       position: relative;
-      height: 365px;
-      margin: 4px 0;
-    }
-
-    .card-3d-wrap {
-      position: relative;
-      border-radius: 18px;
-      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      min-height: clamp(304px, 41vh, 390px);
+      overflow: hidden;
+      padding: clamp(6px, 1vh, 12px) 0;
+      touch-action: pan-y;
     }
 
     .cards-track.mode-3d .card-3d-wrap {
       position: absolute;
-      top: 0;
-      left: 50%;
-      width: 330px;
-      max-width: 88vw;
-      height: 100%;
+      width: var(--card-3d-w);
+      min-width: var(--card-3d-w);
+      max-width: var(--card-3d-w);
+      height: var(--card-3d-h);
+      min-height: var(--card-3d-h);
+      max-height: var(--card-3d-h);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, z-index 0.2s ease;
     }
 
+    .cards-track.mode-3d .card-img-banner { height: var(--card-img-h); }
+
     .cards-track.mode-3d .card-3d-wrap.slot-center {
-      transform: translateX(-50%) scale(1) rotateY(0deg);
-      z-index: 5;
+      transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
+      filter: blur(0px);
+      z-index: 5;
+      pointer-events: auto;
+      animation: card3dTurnIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .cards-track.mode-3d .card-3d-wrap.slot-left {
-      transform: translateX(-138%) scale(0.86) rotateY(16deg);
-      z-index: 3;
-      opacity: 0.65;
+      transform: translate3d(-86%, 0, 0) scale(0.86);
+      opacity: 0.48;
+      z-index: 2;
+      pointer-events: auto;
       cursor: pointer;
     }
 
     .cards-track.mode-3d .card-3d-wrap.slot-right {
-      transform: translateX(38%) scale(0.86) rotateY(-16deg);
-      z-index: 3;
-      opacity: 0.65;
+      transform: translate3d(86%, 0, 0) scale(0.86);
+      opacity: 0.48;
+      z-index: 2;
+      pointer-events: auto;
       cursor: pointer;
     }
 
-    .cards-track.mode-3d .card-3d-wrap.slot-hidden {
-      transform: translateX(-50%) scale(0.7);
-      opacity: 0;
-      pointer-events: none;
-      z-index: 1;
+    .cards-track.mode-3d .card-3d-wrap.slot-left:hover,
+    .cards-track.mode-3d .card-3d-wrap.slot-right:hover { opacity: 0.68; }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-left .card-surface,
+    .cards-track.mode-3d .card-3d-wrap.slot-right .card-surface {
+      animation: none !important;
+      opacity: 1;
+      background: linear-gradient(155deg, rgba(254, 240, 138, 0.14) 0%, rgba(250, 204, 21, 0.08) 50%, rgba(15, 23, 42, 0.26) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-color: rgba(254, 240, 138, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    @property --gold-border-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
-    @keyframes goldBorder360 {
-      0% {
-        --gold-border-angle: 0deg;
-      }
-      100% {
-        --gold-border-angle: 360deg;
-      }
-    }
-
-    .card-surface {
-      --gold-border-angle: 0deg;
-      position: relative;
-      height: 100%;
-      border-radius: 18px;
-      background: linear-gradient(165deg, rgba(16, 27, 52, 0.92), rgba(9, 16, 32, 0.96));
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-      overflow: hidden;
-    }
-
-    @media (min-width: 761px) {
-      body:not(.effects-disabled):not(.glow-paused) .card-3d-wrap:not(.sem-acesso).gold-border-active .card-surface {
-        border-color: rgba(250, 204, 21, 0.28);
-        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 22px rgba(250, 204, 21, 0.16);
-      }
-
-      body:not(.effects-disabled):not(.glow-paused) .card-3d-wrap:not(.sem-acesso).gold-border-active .card-surface::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        padding: 1.5px;
-        background: conic-gradient(
-          from var(--gold-border-angle),
-          transparent 0deg,
-          transparent 265deg,
-          rgba(250, 204, 21, 0.25) 295deg,
-          rgba(253, 224, 71, 0.92) 332deg,
-          #facc15 352deg,
-          rgba(250, 204, 21, 0.35) 360deg
-        );
-        -webkit-mask:
-          linear-gradient(#fff 0 0) content-box,
-          linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        pointer-events: none;
-        z-index: 5;
-        animation: goldBorder360 var(--card-turn, 4.2s) linear 1 forwards;
-      }
-    }
-
-    body.effects-disabled .card-3d-wrap .card-surface::before,
-    body.glow-paused .card-3d-wrap .card-surface::before {
+    .cards-track.mode-3d .card-3d-wrap.slot-left .card-surface::before,
+    .cards-track.mode-3d .card-3d-wrap.slot-right .card-surface::before {
       animation: none !important;
       opacity: 0 !important;
     }
 
-    .card-3d-wrap:not(.sem-acesso):hover .card-surface {
-      border-color: rgba(250, 204, 21, 0.45);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(250, 204, 21, 0.12);
+    .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface {
+      animation: paletteCycle360 48s steps(1, end) infinite;
+      opacity: 1;
+      background: linear-gradient(160deg, rgba(56, 42, 14, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
+      border-color: rgba(250, 204, 21, 0.80);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(250, 204, 21, 0.34),
+        0 0 12px rgba(253, 224, 71, 0.26),
+        inset 0 1px 0 rgba(254, 249, 195, 0.32);
     }
 
+    .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface::before {
+      opacity: 1;
+      animation: borderSweepContinuous var(--card-turn) linear infinite;
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-hidden {
+      transform: translate3d(0, 8px, 0) scale(0.72);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .card-3d-wrap.sem-acesso .card-surface {
+      opacity: 0.30 !important;
+      filter: saturate(0.28) brightness(0.72);
+      border-color: rgba(148, 163, 184, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-3d-wrap.sem-acesso .card-surface::before { opacity: 0.10 !important; }
+
+    .card-3d-wrap.sem-acesso .btn-primary-card,
+    .card-3d-wrap.sem-acesso .btn-info-aba {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+      border-color: rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.45);
+      color: #94a3b8;
+      box-shadow: none;
+    }
+
+    /* Superfície de cada card com efeito de borda cônica animada e revezamento do dashboard.html */
+    .card-surface {
+      --sweep-angle: 0deg;
+      --edge-a: #facc15;
+      --edge-b: #d97706;
+      --edge-c: #fef08a;
+      --relay-delay: 0s;
+      position: relative;
+      border-radius: clamp(11px, 1.3vw, 16px);
+      background: linear-gradient(160deg, rgba(28, 25, 16, 0.56) 0%, rgba(11, 17, 32, 0.68) 100%);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(254, 240, 138, 0.12);
+      opacity: 0.78;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.35s ease-out, background 0.35s ease, opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      animation:
+        paletteCycle360 48s steps(1, end) infinite,
+        cardGlowRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+    }
+
+    .card-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: clamp(11px, 1.3vw, 16px);
+      padding: 2.5px;
+      background: conic-gradient(
+        from var(--sweep-angle),
+        transparent 0deg,
+        transparent 195deg,
+        var(--edge-b) 258deg,
+        var(--edge-a) 315deg,
+        var(--edge-c) 352deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      animation:
+        borderSweepContinuous var(--card-turn) linear infinite,
+        borderBeamRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+    }
+
+    .card-surface:hover {
+      opacity: 1 !important;
+      background: linear-gradient(160deg, rgba(56, 42, 14, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%) !important;
+      border-color: rgba(250, 204, 21, 0.85) !important;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(250, 204, 21, 0.38),
+        0 0 12px rgba(253, 224, 71, 0.28),
+        inset 0 1px 0 rgba(254, 249, 195, 0.34) !important;
+    }
+
+    .card-surface:hover::before { opacity: 1 !important; }
+
+    body.glow-paused .card-surface,
+    body.glow-paused .card-surface::before { animation-play-state: paused !important; }
+
     .card-body {
-      padding: 13px;
+      position: relative;
+      z-index: 2;
+      padding: clamp(8px, 1.1vw, 13px) clamp(10px, 1.3vw, 15px) clamp(9px, 1.2vw, 14px);
+      border-radius: clamp(10px, 1.2vw, 15px);
+      height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
-      height: 100%;
+      gap: clamp(4px, 0.6vh, 7px);
     }
 
     .card-img-banner {
       position: relative;
-      height: 112px;
-      border-radius: 12px;
+      width: 100%;
+      height: var(--card-img-h);
+      border-radius: clamp(7px, 0.85vw, 10px);
       background-size: cover;
       background-position: center;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       overflow: hidden;
-    }
-
-    .card-img-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(6, 11, 22, 0.18) 0%, rgba(6, 11, 22, 0.72) 100%);
+      flex-shrink: 0;
     }
 
     .card-badge-tag {
       position: absolute;
-      top: 9px;
-      left: 9px;
+      top: 6px;
+      left: 6px;
       z-index: 2;
-      padding: 4px 9px;
-      border-radius: 8px;
-      background: rgba(11, 19, 36, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      color: #7dd3fc;
-      font-size: 9.5px;
-      font-weight: 900;
-      letter-spacing: 0.7px;
+      padding: 2px clamp(5px, 0.75vw, 8px);
+      border-radius: 5px;
+      font-size: clamp(7px, 0.74vw, 8.5px);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 3px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.65);
+      color: #7dd3fc;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
     }
 
     .card-badge-tag.gold {
-      border-color: rgba(250, 204, 21, 0.6);
-      color: #fde047;
+      background: rgba(234, 179, 8, 0.92);
+      border-color: rgba(254, 240, 138, 0.75);
+      color: #1c1402;
     }
 
     .card-badge-tag.locked {
-      border-color: rgba(248, 113, 113, 0.55);
-      color: #fca5a5;
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #cbd5e1;
     }
 
     .btn-fav-card {
       position: absolute;
-      top: 8px;
-      right: 8px;
+      top: 6px;
+      right: 6px;
       z-index: 2;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: rgba(11, 19, 36, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #94a3b8;
+      width: clamp(22px, 2.3vw, 26px);
+      height: clamp(22px, 2.3vw, 26px);
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(5, 10, 22, 0.72);
+      color: #cbd5e1;
+      font-size: clamp(9.5px, 0.95vw, 11px);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      cursor: pointer;
       transition: all 0.2s ease;
     }
 
-    .btn-fav-card:hover,
+    .btn-fav-card:hover { border-color: #facc15; color: #fde047; }
     .btn-fav-card.favorited {
-      color: #facc15;
-      border-color: rgba(250, 204, 21, 0.6);
-      background: rgba(250, 204, 21, 0.16);
+      background: rgba(234, 179, 8, 0.92);
+      border-color: #fef08a;
+      color: #1c1402;
+    }
+
+    .card-copy-block {
+      margin-top: var(--card-img-gap);
     }
 
     .card-title-txt {
-      font-size: 14.5px;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      color: #fff;
-      margin-bottom: 4px;
+      font-size: clamp(10.5px, 1.05vw, 12px);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
     }
 
     .card-desc-txt {
-      font-size: 11.5px;
-      color: #94a3b8;
-      line-height: 1.42;
+      font-size: clamp(8.8px, 0.85vw, 10px);
+      line-height: 1.3;
+      color: #cbd5e1;
+      margin-top: 2px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1088,123 +1274,140 @@
     .kpi-pills-row {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: clamp(4px, 0.5vw, 6px);
       flex-wrap: wrap;
     }
 
     .kpi-pill-item {
-      padding: 4px 9px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #cbd5e1;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: clamp(3px, 0.4vw, 5px);
+      padding: 2px clamp(5px, 0.65vw, 8px);
+      border-radius: 5px;
+      background: rgba(6, 16, 36, 0.68);
+      border: 1px solid rgba(250, 204, 21, 0.24);
+      font-size: clamp(8px, 0.82vw, 9.5px);
+      font-weight: 700;
+      color: #e2e8f0;
     }
 
-    .kpi-success {
-      color: #34d399;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .kpi-success { color: #34d399 !important; border-color: rgba(52, 211, 153, 0.35) !important; }
+    .kpi-success .ico-svg { color: #34d399 !important; filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.35)); }
 
     .card-actions-stack {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: clamp(4px, 0.5vh, 6px);
       margin-top: auto;
     }
 
     .acessar-line {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: clamp(4px, 0.55vw, 6px);
+      width: 100%;
+      height: var(--btn-acessar-h);
     }
 
     .btn-primary-card {
-      flex: 1;
-      text-decoration: none;
-      padding: 8px 12px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.24), rgba(217, 119, 6, 0.18));
-      border: 1px solid rgba(250, 204, 21, 0.55);
+      flex: 1 1 auto;
+      width: 100%;
+      height: var(--btn-acessar-h);
+      min-height: var(--btn-acessar-h);
+      max-height: var(--btn-acessar-h);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      border: 1px solid rgba(250, 204, 21, 0.58);
+      background: linear-gradient(180deg, rgba(250, 204, 21, 0.28) 0%, rgba(217, 119, 6, 0.18) 100%);
       color: #fef08a;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 0.7px;
+      font-size: clamp(8px, 0.86vw, 10px);
+      font-weight: 800;
+      letter-spacing: clamp(0.25px, 0.04vw, 0.5px);
+      text-transform: uppercase;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: clamp(4px, 0.45vw, 6px);
       transition: all 0.2s ease;
     }
 
     .btn-primary-card:hover {
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.36), rgba(217, 119, 6, 0.26));
-      color: #fff;
-    }
-
-    .card-3d-wrap.sem-acesso .btn-primary-card {
-      background: rgba(248, 113, 113, 0.12);
-      border-color: rgba(248, 113, 113, 0.4);
-      color: #fca5a5;
-      cursor: not-allowed;
-    }
-
-    .btn-info-aba {
-      width: 34px;
-      height: 33px;
-      border-radius: 9px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(56, 189, 248, 0.12);
-      color: #7dd3fc;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-info-aba:hover:not(:disabled) {
-      background: rgba(56, 189, 248, 0.25);
-      color: #fff;
+      background: linear-gradient(90deg, #d97706, #facc15);
+      border-color: #fef9c3;
+      color: #090e1a;
+      box-shadow: 0 4px 16px rgba(250, 204, 21, 0.35);
     }
 
     .btn-glass-card {
+      flex: 0 0 var(--btn-detalhes-h);
       width: 100%;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.03);
-      color: #94a3b8;
-      font-size: 10px;
+      height: var(--btn-detalhes-h);
+      min-height: var(--btn-detalhes-h);
+      max-height: var(--btn-detalhes-h);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      border: 1px solid rgba(250, 204, 21, 0.25);
+      background: rgba(15, 23, 42, 0.56);
+      color: #e2e8f0;
+      font-size: clamp(7.8px, 0.82vw, 9.5px);
       font-weight: 800;
-      letter-spacing: 0.8px;
+      letter-spacing: clamp(0.25px, 0.04vw, 0.5px);
+      text-transform: uppercase;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
       transition: all 0.2s ease;
     }
 
     .btn-glass-card:hover {
-      border-color: rgba(56, 189, 248, 0.4);
-      color: #e2e8f0;
-      background: rgba(56, 189, 248, 0.08);
+      border-color: #facc15;
+      color: #fef08a;
+      background: rgba(250, 204, 21, 0.14);
     }
+
+    .btn-info-aba {
+      width: var(--btn-acessar-h);
+      height: var(--btn-acessar-h);
+      min-height: var(--btn-acessar-h);
+      max-height: var(--btn-acessar-h);
+      flex-shrink: 0;
+      background: rgba(6, 18, 42, 0.78);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      color: #fde047;
+      font-size: clamp(11px, 1.1vw, 13px);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-info-aba:hover:not(:disabled) {
+      background: #facc15;
+      border-color: #ffffff;
+      color: #090e1a;
+    }
+
+    .btn-info-aba:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .pagination-dots {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 4px 0;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.55vw, 6px);
+      margin-top: 1px;
+      flex-shrink: 0;
     }
 
     .p-dot {
-      width: 8px;
-      height: 8px;
+      width: clamp(5.5px, 0.65vw, 7px);
+      height: clamp(5.5px, 0.65vw, 7px);
       border-radius: 999px;
       border: none;
       background: rgba(148, 163, 184, 0.35);
@@ -1213,580 +1416,407 @@
     }
 
     .p-dot.active {
-      width: 24px;
-      background: linear-gradient(90deg, #facc15, #38bdf8);
+      width: clamp(16px, 2vw, 24px);
+      background: #facc15;
+      box-shadow: 0 0 10px #facc15;
     }
 
-    .ellca-official-footer {
-      margin-top: auto;
-      background: rgba(11, 19, 36, 0.82);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 10px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      font-size: 11.5px;
-      color: #94a3b8;
-    }
-
-    .footer-system-text,
-    .footer-right-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-footer-support,
-    .btn-footer-sair {
-      padding: 5px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.04);
-      color: #e2e8f0;
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-footer-support:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #fff;
-    }
-
-    .btn-footer-sair:hover {
-      border-color: rgba(248, 113, 113, 0.55);
-      background: rgba(248, 113, 113, 0.14);
-      color: #fca5a5;
-    }
-
+    /* ==========================================================================
+       8. DRAWER LATERAL DE DETALHES DO MÓDULO
+       ========================================================================== */
     .details-drawer-backdrop {
+      display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.72);
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
+      z-index: 9990;
+      background: rgba(2, 6, 15, 0.72);
+      backdrop-filter: blur(6px);
     }
 
-    .details-drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .details-drawer-backdrop.open { display: block; }
 
     .details-drawer {
       position: fixed;
-      top: 14px;
-      right: 14px;
-      bottom: 14px;
-      width: 400px;
-      max-width: calc(100vw - 28px);
-      background: rgba(11, 19, 36, 0.97);
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      border-radius: 20px;
-      padding: 20px;
-      z-index: 110;
-      box-shadow: -18px 0 50px rgba(0, 0, 0, 0.75);
-      transform: translateX(110%);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      top: 0;
+      right: -105%;
+      width: 100%;
+      max-width: clamp(280px, 90vw, 410px);
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9995;
+      background: linear-gradient(170deg, rgba(20, 22, 36, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
+      border-left: 1px solid rgba(250, 204, 21, 0.42);
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.75);
+      padding: clamp(12px, 2vw, 22px);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: clamp(8px, 1.3vh, 14px);
+      transition: right 0.3s ease;
       overflow-y: auto;
     }
 
-    .details-drawer.open {
-      transform: translateX(0);
-    }
+    .details-drawer.open { right: 0; }
 
     .details-drawer-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      padding-bottom: clamp(8px, 1.2vh, 12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .details-drawer-top h3 {
-      font-size: 16px;
-      font-weight: 900;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .details-drawer-top h3 { font-size: clamp(13.5px, 1.45vw, 16.5px); font-weight: 800; color: #ffffff; }
 
     .details-drawer-close {
-      width: 30px;
-      height: 30px;
+      width: clamp(26px, 2.8vw, 32px);
+      height: clamp(26px, 2.8vw, 32px);
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      color: #cbd5e1;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
     }
 
-    .details-meta-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
+    .details-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 0.9vw, 10px); }
 
     .details-meta-box {
-      background: rgba(255, 255, 255, 0.03);
+      padding: clamp(6px, 0.95vh, 10px) clamp(8px, 1.1vw, 12px);
+      border-radius: 9px;
+      background: rgba(5, 10, 22, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 11px;
-      padding: 9px 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
     }
 
     .details-meta-box small {
-      font-size: 9.5px;
-      font-weight: 800;
+      display: block;
+      font-size: clamp(7.5px, 0.8vw, 9.5px);
       color: #94a3b8;
       text-transform: uppercase;
+      font-weight: 700;
     }
 
-    .details-meta-box strong {
-      font-size: 12.5px;
-      color: #fff;
-    }
+    .details-meta-box strong { display: block; font-size: clamp(10px, 1.05vw, 12px); color: #f8fafc; margin-top: 2px; }
 
     .details-sublist {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: clamp(5px, 0.8vh, 8px);
+      overflow-y: auto;
+      max-height: 44vh;
     }
 
     .details-sublist li {
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      font-size: 12px;
-      color: #e2e8f0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      padding: clamp(6px, 0.95vh, 10px) clamp(8px, 1.1vw, 12px);
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+      font-size: clamp(9.5px, 0.95vw, 11.5px);
+      font-weight: 600;
+      color: #e2e8f0;
     }
 
-    .btn-drawer-blue {
-      margin-top: auto;
-      text-decoration: none;
-      padding: 11px 14px;
-      border-radius: 11px;
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(14, 165, 233, 0.16));
-      color: #fff;
-      font-size: 11.5px;
-      font-weight: 900;
-      letter-spacing: 0.7px;
+    /* ==========================================================================
+       9. RODAPÉ OFICIAL
+       ========================================================================== */
+    .ellca-official-footer {
+      padding: 2px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(5px, 0.85vw, 10px);
+      font-size: clamp(8.8px, 0.95vw, 11.5px);
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .footer-system-text { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); color: #94a3b8; }
+    .footer-system-text strong { color: #f8fafc; font-weight: 700; }
+    .footer-right-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); }
+
+    .btn-footer-support {
+      height: clamp(22px, 2.8vh, 28px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: clamp(8.5px, 0.9vw, 11px);
+      font-weight: 600;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-    }
-
-    .ai-briefing-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 13px;
-      padding: 14px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-      line-height: 1.55;
-    }
-
-    .ai-prompt-chips {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .ai-chip-btn {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.04);
-      color: #f8fafc;
-      font-size: 11.5px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
+      gap: clamp(4px, 0.45vw, 6px);
       transition: all 0.2s ease;
     }
 
-    .ai-chip-btn:hover {
-      border-color: rgba(250, 204, 21, 0.5);
-      background: rgba(250, 204, 21, 0.1);
+    .btn-footer-support:hover { border-color: #facc15; color: #ffffff; background: rgba(250, 204, 21, 0.14); }
+
+    .btn-footer-sair {
+      height: clamp(22px, 2.8vh, 28px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      font-size: clamp(8.5px, 0.9vw, 11px);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.45vw, 6px);
+      transition: all 0.2s ease;
     }
 
+    .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
+
+    /* ==========================================================================
+       10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
+       ========================================================================== */
     @media (max-width: 1180px) {
       .cards-track {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
       }
-      .top-header {
-        flex-wrap: wrap;
-      }
+    }
+
+    @media (max-width: 900px) {
+      .top-navbar { gap: clamp(3px, 0.6vw, 6px); }
+      .nav-brand-side { gap: clamp(4px, 0.7vw, 6px); }
+      .nav-links-side { gap: clamp(2px, 0.35vw, 3px); }
+      .top-nav-link { padding: 3px clamp(4px, 0.8vw, 6px); font-size: clamp(7.5px, 1.45vw, 9px); }
+      .kbd-hint { display: none; }
     }
 
     @media (max-width: 760px) {
-      .top-header-wrap {
-        max-height: none;
-        overflow: visible;
+      .cards-track.mode-3d .card-3d-wrap {
+        width: clamp(190px, 66vw, 270px);
+        min-width: clamp(190px, 66vw, 270px);
+        max-width: clamp(190px, 66vw, 270px);
       }
+      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-66%, 0, 0) scale(0.76); }
+      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
+    }
 
-      body.menu-hidden .top-header-wrap {
-        max-height: none;
+    @media (max-width: 640px) {
+      body.menu-hidden .top-navbar-collapse {
+        max-height: 60px;
         opacity: 1;
         transform: none;
         pointer-events: auto;
         margin-bottom: 0;
       }
 
-      .top-nav,
-      #btnToggleMenu,
-      .kbd-hint,
-      .hero-subtitle,
-      .exec-ai-strip,
-      .live-badge,
-      #btnAutoPlay,
-      #btnToggleEfeitos,
-      .btn-info-aba {
-        display: none !important;
-      }
+      .nav-links-side { display: none; }
+      .mobile-menu-actions { display: inline-flex; }
+      .mobile-dropdown-panel { display: flex; }
 
-      .mobile-menu-actions {
-        display: flex;
-      }
-
-      .top-header {
-        flex-wrap: nowrap;
-        justify-content: space-between;
-        padding: 7px 12px;
-        min-height: 54px;
-        border-radius: 14px;
-      }
-
-      .user-avatar-circle {
-        width: 32px;
-        height: 32px;
-        font-size: 11px;
+      .module-pill {
+        max-width: 145px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 7.5px;
+        padding: 3px 8px;
       }
 
       .hero-banner {
-        padding: 12px 14px;
+        min-height: auto;
+        padding: 10px 12px;
         gap: 8px;
-        border-radius: 16px;
       }
 
-      .hero-icon-box {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-      }
+      .hero-icon-box { display: none; }
+      .hero-subtitle { display: none; }
 
       .hero-greeting-pill {
-        font-size: 10.5px;
-        padding: 4px 10px;
-        gap: 5px;
-      }
-
-      .hero-right-stats {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: flex;
         width: 100%;
-        gap: 6px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 4px;
+        padding: 3px 8px;
+        font-size: clamp(7px, 1.95vw, 8.6px);
+        margin-bottom: 5px;
       }
 
+      .hero-main-title { font-size: 14px; }
+
+      .hero-top-split { align-items: flex-start; gap: 6px; }
+      .hero-right-stats { width: 100%; gap: 5px; }
       .quick-stat-pill {
+        flex: 1 1 0;
         min-width: 0;
-        padding: 6px 8px;
-        border-radius: 10px;
+        padding: 5px 7px;
       }
+      .quick-stat-pill strong { font-size: clamp(9.5px, 2.5vw, 11.5px); }
 
-      .quick-stat-pill small {
-        font-size: 8px;
-      }
-
-      .quick-stat-pill strong {
-        font-size: 11px;
-      }
-
-      .hero-actions-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 6px;
-      }
-
-      .hero-actions-row .hero-btn {
-        width: 100%;
-        height: 32px;
-        font-size: 9.5px;
-        padding: 0 8px;
-        justify-content: center;
-      }
-
-      #btnFiltroFavoritos {
-        grid-column: 1 / -1;
-      }
+      .hero-actions-row { padding-top: 6px; gap: 6px; }
+      .hero-actions-row .desktop-only-control { display: none !important; }
+      .hero-actions-row #btnFiltroFavoritos { margin-left: auto; }
 
       .filter-toolbar {
-        padding: 6px 2px;
-        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 7px 9px;
+        gap: 6px;
       }
 
       .category-pills {
         flex-wrap: nowrap;
         overflow-x: auto;
-        width: 100%;
-        padding-bottom: 2px;
-        -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 1px;
       }
-
-      .category-pills::-webkit-scrollbar {
-        display: none;
-      }
-
-      .cat-btn {
-        height: 31px;
-        flex-shrink: 0;
-      }
+      .category-pills::-webkit-scrollbar { display: none; }
+      .cat-btn { flex-shrink: 0; }
 
       .search-box-wrap {
+        width: 100%;
+        flex: 1 1 auto;
         min-width: 0;
-        width: 100%;
-        flex: 1 1 100%;
       }
 
-      .search-input {
-        height: 34px;
-        font-size: 12.5px;
-      }
-
-      .carousel-shell {
-        padding: 4px 0;
-        min-height: 340px;
+      .cards-track {
+        grid-template-columns: minmax(clamp(200px, 76vw, 290px), 1fr);
+        padding: 4px clamp(20px, 7vw, 36px);
         gap: 8px;
       }
 
-      .carousel-arrow {
-        width: 32px;
-        height: 32px;
-      }
-
-      .cards-track.mode-3d {
-        height: 346px;
-        min-height: 346px;
-      }
-
-      .cards-track.mode-3d .card-3d-wrap {
-        width: 274px;
-        min-width: 274px;
-        max-width: 274px;
-        height: 336px;
-        min-height: 336px;
-        max-height: 336px;
-      }
-
-      .cards-track.mode-3d .card-3d-wrap.slot-left {
-        transform: translate3d(-65%, 0, 0) scale(0.78);
-      }
-
-      .cards-track.mode-3d .card-3d-wrap.slot-right {
-        transform: translate3d(65%, 0, 0) scale(0.78);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .portal-container {
-        padding: 10px 12px 14px;
-        gap: 8px;
-      }
-
-      .brand-logo-wrap img {
-        height: 26px;
-      }
-
-      .brand-titles strong {
-        font-size: 12.5px;
-      }
-
-      .brand-titles span {
-        font-size: 8px;
-      }
-
-      .hero-main-title {
-        font-size: 19px;
-      }
-
-      .cards-track,
       .cards-track.grid-mode {
-        grid-template-columns: 1fr;
-      }
-
-      .cards-track:not(.mode-3d) .card-3d-wrap {
-        max-width: 100%;
-        height: 332px;
-        min-height: 332px;
-        max-height: 332px;
-      }
-
-      .cards-track.mode-3d {
-        height: 346px;
-        min-height: 346px;
-      }
-
-      .cards-track.mode-3d .card-3d-wrap {
-        width: min(84vw, 292px);
-        min-width: min(84vw, 292px);
-        max-width: min(84vw, 292px);
-        height: 336px;
-        min-height: 336px;
-        max-height: 336px;
-      }
-
-      .cards-track.mode-3d .card-3d-wrap.slot-left,
-      .cards-track.mode-3d .card-3d-wrap.slot-right {
-        opacity: 0.16;
-      }
-
-      .btn-primary-card {
-        height: 33px;
-        min-height: 33px;
-        max-height: 33px;
-      }
-
-      .btn-glass-card {
-        height: 30px;
-        min-height: 30px;
-        max-height: 30px;
-      }
-
-      .p-dot {
-        width: 9px;
-        height: 9px;
-      }
-
-      .p-dot.active {
-        width: 26px;
-      }
-
-      .ellca-official-footer {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: repeat(2, minmax(clamp(126px, 42vw, 178px), 1fr));
+        padding: 4px 2px 8px;
         gap: 8px;
-        padding: 10px 12px;
-        border-radius: 12px;
       }
 
-      .footer-right-actions {
-        width: 100%;
-        justify-content: space-between;
+      .cards-track .card-3d-wrap {
+        max-width: clamp(220px, 80vw, 304px);
+        height: clamp(276px, 38vh, 314px);
+        min-height: clamp(276px, 38vh, 314px);
+        max-height: clamp(276px, 38vh, 314px);
+      }
+
+      .cards-track.grid-mode .card-3d-wrap {
+        max-width: clamp(148px, 44vw, 178px);
+        height: clamp(256px, 35vh, 290px);
+        min-height: clamp(256px, 35vh, 290px);
+        max-height: clamp(256px, 35vh, 290px);
+      }
+
+      .card-img-banner { height: clamp(86px, 11vh, 108px); }
+      .ellca-official-footer { font-size: clamp(8px, 2vw, 9.5px); }
+      .btn-footer-support, .btn-footer-sair {
+        height: 23px;
+        padding: 0 9px;
+        font-size: 8.5px;
       }
     }
 
-</style>
+    @media (max-width: 400px) {
+      .module-pill { display: none; }
+      .hero-greeting-pill { font-size: clamp(6.5px, 1.85vw, 7.6px); padding: 2.5px 6px; }
+      .cards-track {
+        grid-template-columns: minmax(clamp(185px, 75vw, 256px), 1fr);
+        padding: 4px clamp(16px, 6vw, 26px);
+      }
+      .cards-track .card-3d-wrap {
+        max-width: clamp(196px, 78vw, 260px);
+        height: clamp(264px, 36vh, 296px);
+        min-height: clamp(264px, 36vh, 296px);
+        max-height: clamp(264px, 36vh, 296px);
+      }
+    }
+  </style>
 </head>
-<body>
-  <div class="portal-container">
 
-    <div class="top-header-wrap">
-      <header class="top-header">
-        <div class="brand-left">
-          <div class="user-avatar-circle" id="userAvatarInitials" title="Usuário Conectado">RL</div>
-          <a href="home.html" class="brand-logo-wrap">
-            <img src="img/Logo_guia.png" alt="Logo ELLCA" onerror="this.style.display='none'" />
-            <div class="brand-titles">
-              <strong>PORTAL ELLCA</strong>
-              <span>GERÊNCIA EXECUTIVA</span>
-            </div>
+<body>
+  <div class="page-container">
+
+    <!-- ========================================================================
+         BLOCO 1: BARRA SUPERIOR DE NAVEGAÇÃO (DESKTOP + BOTÃO SUSPENSO MOBILE)
+         ======================================================================== -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
+        <div class="nav-brand-side">
+          <a href="home.html" class="brand-logo" title="ELLCA">
+            <img src="img/logo_ellca.png" alt="Logo ELLCA"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
           </a>
+
+          <span class="module-pill">
+            <span class="dot"></span>
+            REDES ONLINE • 12ms · GERÊNCIA
+          </span>
+
+          <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
         </div>
 
-        <nav class="top-nav" aria-label="Navegação Principal">
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
+            <span id="iconMobileMenuBtn"></span>
+            <span>Menu</span>
+          </button>
+        </div>
+
+        <nav class="nav-links-side" aria-label="Menu do Portal">
           <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
           <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
           <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
           <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
           <a href="gerencial.html" class="top-nav-link active" data-svg="crown">GERÊNCIA</a>
           <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
-          <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-back-circle" id="btnVoltarGerencial" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
         </nav>
-
-        <div class="mobile-menu-actions">
-          <button type="button" class="btn-back-circle" id="btnVoltarHomeMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
-          <button type="button" class="btn-mobile-menu" id="btnMobileMenuToggle" aria-expanded="false" aria-controls="mobileDropdownPanel">
-            <span id="mobileMenuIcoWrap"></span>
-            <span>MENU</span>
-          </button>
-        </div>
       </header>
     </div>
 
+    <!-- ========================================================================
+         BLOCO 1B: MENU SUSPENSO MOBILE
+         ======================================================================== -->
     <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
     <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
-      <div class="mobile-dropdown-header">
-        <span>Navegação do Portal</span>
-        <button type="button" class="details-drawer-close" id="btnCloseMobileMenu" aria-label="Fechar Menu"></button>
+      <div class="mobile-dd-section-title">Navegação do Portal</div>
+      <div class="mobile-dd-nav-grid">
+        <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="top-nav-link active" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
       </div>
-      <nav class="mobile-nav-grid" aria-label="Menu Mobile">
-        <a href="home.html" class="mobile-nav-item" data-svg="home">HOME</a>
-        <a href="dashboard.html" class="mobile-nav-item" data-svg="pie">DASHBOARD</a>
-        <a href="planilha.html" class="mobile-nav-item" data-svg="sheet">PLANILHAS</a>
-        <a href="supervisor.html" class="mobile-nav-item" data-svg="shieldUser">SUPERVISÃO</a>
-        <a href="gerencial.html" class="mobile-nav-item active" data-svg="crown">GERÊNCIA</a>
-        <a href="organograma.html" class="mobile-nav-item" data-svg="sitemap">ORGANOGRAMA</a>
-      </nav>
-      <div class="mobile-controls-section">
-        <div class="mobile-controls-title">Modo de Exibição &amp; Filtros</div>
-        <div class="mobile-controls-grid">
-          <button type="button" class="mobile-ctrl-btn active" id="mobBtnCarrossel" data-svg="sliders">CARROSSEL</button>
-          <button type="button" class="mobile-ctrl-btn" id="mobBtnCarrossel3D" data-svg="cube">CARROSSEL 3D</button>
-          <button type="button" class="mobile-ctrl-btn" id="mobBtnGrade" data-svg="grid">MODO GRADE</button>
-          <button type="button" class="mobile-ctrl-btn" id="mobBtnFavoritos">
-            <span id="mobFavStarIcon"></span> FAVORITOS (<span id="mobFavCountTxt">0</span>)
-          </button>
-          <button type="button" class="mobile-ctrl-btn" id="mobBtnAutoPlay">
-            <span id="mobIconAutoPlayWrap"></span> <span id="mobTxtAutoPlay">AUTOPLAY: ON</span>
-          </button>
-          <button type="button" class="mobile-ctrl-btn active" id="mobBtnEfeitos">
-            <span id="mobIconEfeitosWrap"></span> <span id="mobTxtEfeitos">EFEITOS: ON</span>
-          </button>
-        </div>
+
+      <div class="mobile-dd-section-title">Modo de Exibição</div>
+      <div class="mobile-dd-controls-grid">
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrosselMob" data-svg="sliders">CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3DMob" data-svg="cube">CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGradeMob" data-svg="grid">MODO GRADE</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
+          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
+        </button>
       </div>
     </div>
 
-    <section class="hero-banner">
+    <!-- ========================================================================
+         BLOCO 2: HERO BANNER (ESTRUTURA DO DASHBOARD + CORES DO GERENCIAL)
+         ======================================================================== -->
+    <section class="hero-banner" id="heroBanner">
       <div class="hero-top-split">
         <div class="hero-title-row">
           <div class="hero-icon-box" id="heroMainIconBox"></div>
-          <div>
+          <div class="hero-title-col">
             <div class="hero-greeting-pill tabular" id="execGreetingPill">
               <span id="execGreetingIconWrap"></span>
-              <span id="execGreetingText">Olá, Bom dia, Rodrigo Lopes • Carregando local e clima...</span>
+              <span id="execGreetingText">Olá, Rodrigo Lopes • Carregando local e clima...</span>
             </div>
-            <h1 class="hero-main-title">GERÊNCIA <span>EXECUTIVA</span></h1>
+            <h1 class="hero-main-title">GERÊNCIA <span>EXECUTIVA ELLCA</span></h1>
             <p class="hero-subtitle">
               Indicadores estratégicos e operacionais para uma visão integrada dos resultados da empresa com acesso restrito a perfis autorizados.
             </p>
@@ -1809,55 +1839,34 @@
         </div>
       </div>
 
-      <div class="exec-ai-strip">
-        <div class="exec-ai-msg-wrap">
-          <span class="exec-ai-badge" id="execAiBadgeEl">
-            ELLCA IA • INSIGHT
-          </span>
-          <span class="exec-ai-text" id="execAiTickerTxt">
-            Consolidado geral operando em 92% de aderência às metas mensais, sem desvios críticos em campo.
-          </span>
-        </div>
-
-        <div class="exec-ai-actions">
-          <button type="button" class="btn-ai-next" id="btnNextAiInsight" title="Próximo insight estratégico da IA" aria-label="Próximo insight"></button>
-          <button type="button" class="btn-ai-trigger" id="btnAbrirCopilotoIA" title="Abrir Briefing Executivo com Inteligência Artificial">
-            BRIEFING IA
-          </button>
-        </div>
-      </div>
-
       <div class="hero-actions-row">
         <span class="live-badge tabular" id="liveBadgeEl"></span>
 
-        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrossel" data-svg="sliders">MODO CARROSSEL</button>
-
-        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3D" data-svg="cube">MODO CARROSSEL 3D</button>
-
-        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGrade" data-svg="grid">MODO GRADE</button>
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnModoCarrossel" data-svg="sliders">MODO CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoCarrossel3D" data-svg="cube">MODO CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoGrade" data-svg="grid">MODO GRADE</button>
 
         <button type="button" class="hero-btn hero-btn-gold" id="btnFiltroFavoritos">
           <span id="favStarIcon"></span> FAVORITOS (<span id="favCountTxt">0</span>)
         </button>
 
-        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlay">
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
           <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
         </button>
 
-        <button type="button" class="hero-btn hero-btn-cyan active" id="btnToggleEfeitos" title="Ativar ou desativar efeitos visuais nos cards e painel">
-          <span id="iconEfeitosWrap"></span> <span id="txtEfeitos">EFEITOS: ON</span>
-        </button>
-
-        <button type="button" class="hero-btn hero-btn-menu-toggle" id="btnToggleMenu" style="margin-left:auto;">
+        <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu">
           <span id="iconToggleMenuWrap"></span>
           <span id="txtToggleMenu">OCULTAR MENU</span>
         </button>
       </div>
     </section>
 
+    <!-- ========================================================================
+         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTANTÂNEA
+         ======================================================================== -->
     <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
-        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (10)</button>
+        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">10</span>)</button>
         <button type="button" class="cat-btn" data-cat="OPERACAO" data-svg="hardHat">Operação</button>
         <button type="button" class="cat-btn" data-cat="RESULTADOS" data-svg="pie">Resultados</button>
         <button type="button" class="cat-btn" data-cat="GOVERNANCA" data-svg="shield">Governança</button>
@@ -1868,9 +1877,12 @@
       </div>
     </div>
 
+    <!-- ========================================================================
+         BLOCO 4: ÁREA DOS CARDS (CARROSSEL / CARROSSEL 3D / GRADE)
+         ======================================================================== -->
     <section class="carousel-shell">
       <div class="carousel-header-bar">
-        <span class="carousel-status-label ellipsis-single" id="carouselStatusLabel"></span>
+        <span class="carousel-status-label" id="carouselStatusLabel"></span>
 
         <div class="carousel-nav-controls" id="carouselNavControls">
           <span class="kbd-hint" id="kbdHintEl" title="Use as setas do teclado para navegar e Espaço para pausar">
@@ -1885,6 +1897,9 @@
       <div class="pagination-dots" id="paginationDots"></div>
     </section>
 
+    <!-- ========================================================================
+         BLOCO 5: RODAPÉ DO SISTEMA
+         ======================================================================== -->
     <footer class="ellca-official-footer">
       <div class="footer-system-text" id="footerSysText">
         <span>Sistema ELLCA <strong>v2.5.0</strong></span>
@@ -1901,82 +1916,43 @@
 
   </div>
 
+  <!-- ==========================================================================
+       BLOCO 6: GAVETA LATERAL (DRAWER) DE DETALHES DO MÓDULO
+       ========================================================================== -->
   <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
-
   <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
     <div class="details-drawer-top">
       <h3 id="drawerModTitulo">Módulo Gerencial</h3>
       <button type="button" class="details-drawer-close" id="btnFecharDrawer" title="Fechar Detalhes" aria-label="Fechar Detalhes"></button>
     </div>
-    <p id="drawerModDesc" class="ellipsis-multi" style="font-size:12px; color:#cbd5e1; line-height:1.55; -webkit-line-clamp: 4;"></p>
+    <p id="drawerModDesc" style="font-size:12px; color:#cbd5e1; line-height:1.55;"></p>
     <div class="details-meta-grid">
-      <div class="details-meta-box">
-        <small>Categoria</small>
-        <strong id="drawerModCat">RESULTADOS</strong>
-      </div>
-      <div class="details-meta-box">
-        <small>Indicador</small>
-        <strong id="drawerModKpi">Consolidado</strong>
-      </div>
-      <div class="details-meta-box">
-        <small>Abrangência</small>
-        <strong id="drawerModRota">Corporativo</strong>
-      </div>
-      <div class="details-meta-box">
-        <small>Permissão</small>
-        <strong id="drawerModPerm">AUTORIZADO</strong>
-      </div>
+      <div class="details-meta-box"><small>Categoria</small><strong id="drawerModCat">RESULTADOS</strong></div>
+      <div class="details-meta-box"><small>Indicador</small><strong id="drawerModKpi">Consolidado</strong></div>
+      <div class="details-meta-box"><small>Abrangência</small><strong id="drawerModRota">Corporativo</strong></div>
+      <div class="details-meta-box"><small>Permissão</small><strong id="drawerModPerm">AUTORIZADO</strong></div>
     </div>
-    <div style="font-size:10px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">
+    <div style="font-size:10px; font-weight:800; color:#facc15; text-transform:uppercase; letter-spacing:1px;">
       Pontos Executivos
     </div>
     <ul class="details-sublist" id="drawerModRecursos"></ul>
-    <a href="#" class="btn-drawer-blue" id="btnDrawerAcessar"></a>
+    <button type="button" class="btn-primary-card" id="btnDrawerAcessar" style="margin-top:auto; height:38px; min-height:38px; max-height:38px;"></button>
   </aside>
 
-  <aside class="details-drawer" id="aiCopilotDrawer" aria-hidden="true">
-    <div class="details-drawer-top">
-      <h3 id="aiDrawerTitle"><span id="aiDrawerTitleIco" style="color:#38bdf8;"></span> ELLCA IA • COPILOTO EXECUTIVO</h3>
-      <button type="button" class="details-drawer-close" id="btnFecharAiDrawer" title="Fechar Assistente IA" aria-label="Fechar Assistente IA"></button>
-    </div>
-
-    <div class="ai-briefing-card" id="aiBriefingOutput">
-      Carregando diagnóstico executivo...
-    </div>
-
-    <div style="font-size:10px; font-weight:800; color:#fde047; text-transform:uppercase; letter-spacing:1px;">
-      Análises Rápidas para Diretoria
-    </div>
-
-    <div class="ai-prompt-chips">
-      <button type="button" class="ai-chip-btn" data-ai-topic="resumo" data-chip-ico="chartLine" data-chip-color="#38bdf8" data-chip-label="Resumo Executivo do Turno">
-        <span>Resumo Executivo do Turno</span>
-      </button>
-      <button type="button" class="ai-chip-btn" data-ai-topic="gargalos" data-chip-ico="alertTriangle" data-chip-color="#facc15" data-chip-label="Radar de Desvios & Gargalos">
-        <span>Radar de Desvios &amp; Gargalos</span>
-      </button>
-      <button type="button" class="ai-chip-btn" data-ai-topic="governanca" data-chip-ico="shield" data-chip-color="#34d399" data-chip-label="Auditoria de Governança & Acessos">
-        <span>Auditoria de Governança &amp; Acessos</span>
-      </button>
-      <button type="button" class="ai-chip-btn" data-ai-topic="pauta" data-chip-ico="listCheck" data-chip-color="#a78bfa" data-chip-label="Gerar Pauta de Reunião Gerencial">
-        <span>Gerar Pauta de Reunião Gerencial</span>
-      </button>
-    </div>
-
-    <button type="button" class="btn-drawer-blue" id="btnCopiarBriefingIA"></button>
-  </aside>
-
+  <!-- ==========================================================================
+       7. LÓGICA JAVASCRIPT (MESMA MECÂNICA DO DASHBOARD + MÓDULOS DO GERENCIAL)
+       ========================================================================== -->
   <script>
-    (function iniciarGerenciaExecutiva() {
-      let modoVisualizacao = "carrossel";
+    (function iniciarGerenciaPortal() {
+      let modoVisualizacao = "carrossel"; // "carrossel" | "3d" | "grade"
       let categoriaAtiva = "TODOS";
       let somenteFavoritos = false;
       let indiceCarrossel = 0;
-      let indiceInsightIA = 0;
       let autoPlayAtivo = true;
       let timerCarrossel = null;
+      let itemAtualDrawer = null;
       let assinaturaDomAtual = "";
-      const pilhaHistoricoAbas = ["home.html"];
+      const pilhaHistoricoAbas = ["gerencial.html"];
 
       let modoIconeAtivo = "nativo";
       const cacheIconesSite = {};
@@ -2010,7 +1986,6 @@
         users: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
         userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
         clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
-        listCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
         home: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
         sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="4.8" rx="1.1"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.1"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.1"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
         sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><line x1="1.8" y1="14" x2="7.2" y2="14"/><line x1="9.3" y1="8" x2="14.7" y2="8"/><line x1="16.8" y1="16" x2="22.2" y2="16"/></svg>',
@@ -2039,78 +2014,28 @@
         chartLine: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>',
         gauge: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
         bullseye: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8"/></svg>',
-        plugCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>',
-        sparkles: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
-        robot: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2.5"/><path d="M12 2v6"/><circle cx="12" cy="2" r="1"/><path d="M9 14h.01M15 14h.01"/></svg>',
-        rotate: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>',
-        alertTriangle: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-        copy: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'
+        plugCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>'
       };
 
       const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
       const LUCIDE_NAME_MAP = {
-        info: "info",
-        star: "star",
-        starFilled: "star",
-        pin: "map-pin",
-        sun: "sun",
-        moon: "moon",
-        cloudSun: "cloud-sun",
-        cloud: "cloud",
-        rain: "cloud-rain",
-        bolt: "zap",
-        checkCircle: "circle-check",
-        check: "check",
-        arrowRight: "arrow-right",
-        arrowLeft: "arrow-left",
-        arrowUp: "arrow-up",
-        lock: "lock",
-        layers: "layers",
-        pie: "chart-pie",
-        calendar: "calendar",
-        calendarCheck: "calendar-check",
-        sheet: "file-spreadsheet",
-        crown: "crown",
-        shield: "shield",
-        shieldUser: "shield-check",
-        users: "users",
-        userCheck: "user-check",
-        clipboardCheck: "clipboard-check",
-        listCheck: "list-checks",
-        home: "home",
-        sitemap: "network",
-        sliders: "sliders-horizontal",
-        cube: "box",
-        grid: "layout-grid",
-        pause: "pause",
-        play: "play",
-        eyeOff: "eye-off",
-        menu: "menu",
-        search: "search",
-        chevronLeft: "chevron-left",
-        chevronRight: "chevron-right",
-        keyboard: "keyboard",
-        close: "x",
-        headset: "headphones",
-        logout: "log-out",
-        route: "route",
-        hardHat: "hard-hat",
-        building: "building-2",
-        invoiceDollar: "receipt",
-        ruler: "ruler",
-        fileContract: "file-check",
-        truck: "truck",
-        clock: "clock",
-        factory: "factory",
-        chartLine: "chart-line",
-        gauge: "gauge",
-        bullseye: "target",
-        plugCheck: "plug-zap",
-        sparkles: "sparkles",
-        robot: "bot",
-        rotate: "rotate-cw",
-        alertTriangle: "triangle-alert",
-        copy: "copy"
+        info: "info", star: "star", starFilled: "star", pin: "map-pin",
+        sun: "sun", moon: "moon", cloudSun: "cloud-sun", cloud: "cloud",
+        rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
+        arrowRight: "arrow-right", arrowLeft: "arrow-left", arrowUp: "arrow-up",
+        lock: "lock", layers: "layers", pie: "chart-pie", calendar: "calendar",
+        calendarCheck: "calendar-check", sheet: "file-spreadsheet", crown: "crown",
+        shield: "shield", shieldUser: "shield-check", users: "users",
+        userCheck: "user-check", clipboardCheck: "clipboard-check", home: "home",
+        sitemap: "network", sliders: "sliders-horizontal", cube: "box",
+        grid: "layout-grid", pause: "pause", play: "play", eyeOff: "eye-off",
+        menu: "menu", search: "search", chevronLeft: "chevron-left",
+        chevronRight: "chevron-right", keyboard: "keyboard", close: "x",
+        headset: "headphones", logout: "log-out", route: "route",
+        hardHat: "hard-hat", building: "building-2", invoiceDollar: "receipt",
+        ruler: "ruler", fileContract: "file-check", truck: "truck",
+        clock: "clock", factory: "factory", chartLine: "chart-line",
+        gauge: "gauge", bullseye: "target", plugCheck: "plug-zap"
       };
 
       function svg(name) {
@@ -2132,25 +2057,19 @@
       async function tentarAtivarIconesDoSite() {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 6000);
-
         try {
-          const probeUrl = `${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`;
-          const probeResp = await fetch(probeUrl, { signal: controller.signal, cache: "force-cache" });
+          const probeResp = await fetch(`${SITE_ICON_CDN}${LUCIDE_NAME_MAP.crown}.svg`, { signal: controller.signal, cache: "force-cache" });
           if (!probeResp.ok) throw new Error("HTTP " + probeResp.status);
-
-          const probeText = await probeResp.text();
-          const parsedProbe = normalizarSvgExterno(probeText, "layers");
+          const parsedProbe = normalizarSvgExterno(await probeResp.text(), "crown");
           if (!parsedProbe) throw new Error("SVG inválido");
 
-          cacheIconesSite["layers"] = parsedProbe;
-
-          const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "layers");
+          cacheIconesSite["crown"] = parsedProbe;
+          const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "crown");
           await Promise.allSettled(
             entries.map(async ([key, slug]) => {
               const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, { signal: controller.signal, cache: "force-cache" });
               if (!r.ok) return;
-              const txt = await r.text();
-              const clean = normalizarSvgExterno(txt, key);
+              const clean = normalizarSvgExterno(await r.text(), key);
               if (clean) cacheIconesSite[key] = clean;
             })
           );
@@ -2158,65 +2077,7 @@
           clearTimeout(timer);
           siteCdnDisponivel = true;
           modoIconeAtivo = "site";
-          let goldRelayTimer = null;
-      let goldRelayCardIdx = 0;
-
-      function pararRevezamentoBordaDourada() {
-        if (goldRelayTimer) {
-          clearTimeout(goldRelayTimer);
-          goldRelayTimer = null;
-        }
-        cardsWrapper.querySelectorAll(".card-3d-wrap.gold-border-active").forEach(el => {
-          el.classList.remove("gold-border-active");
-        });
-      }
-
-      function iniciarRevezamentoBordaDourada(reiniciarDoZero = false) {
-        pararRevezamentoBordaDourada();
-        if (window.innerWidth <= 760) return;
-        if (!efeitosAtivos || document.body.classList.contains("effects-disabled") || document.body.classList.contains("glow-paused")) return;
-
-        const elegiveis = Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap:not(.sem-acesso)")).filter(card => {
-          if (modoVisualizacao === "3d") return card.classList.contains("slot-center");
-          return true;
-        });
-
-        if (!elegiveis.length) return;
-        if (reiniciarDoZero || goldRelayCardIdx >= elegiveis.length) {
-          goldRelayCardIdx = 0;
-        }
-
-        const duracaoMs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--card-turn")) * 1000 || 4200;
-
-        const dispararProximo = () => {
-          cardsWrapper.querySelectorAll(".card-3d-wrap.gold-border-active").forEach(el => {
-            el.classList.remove("gold-border-active");
-          });
-
-          const atuais = Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap:not(.sem-acesso)")).filter(card => {
-            if (modoVisualizacao === "3d") return card.classList.contains("slot-center");
-            return true;
-          });
-
-          if (!atuais.length || !efeitosAtivos || document.body.classList.contains("effects-disabled") || document.body.classList.contains("glow-paused") || window.innerWidth <= 760) {
-            return;
-          }
-
-          const idx = goldRelayCardIdx % atuais.length;
-          const alvo = atuais[idx];
-
-          // Force clean restart of the 360-degree border animation on this card
-          void alvo.offsetWidth;
-          alvo.classList.add("gold-border-active");
-
-          goldRelayCardIdx = (idx + 1) % atuais.length;
-          goldRelayTimer = setTimeout(dispararProximo, duracaoMs);
-        };
-
-        dispararProximo();
-      }
-
-      reaplicarTodosOsIcones();
+          reaplicarTodosOsIcones();
           renderizarCards(true);
         } catch {
           clearTimeout(timer);
@@ -2454,13 +2315,6 @@
         }
       ];
 
-      const INSIGHTS_IA_EXECUTIVOS = [
-        "Consolidado geral operando em 92% de aderência às metas mensais, sem desvios críticos em campo.",
-        "Programação diária e mobilização mantêm ritmo estável com 95% de prontidão operacional.",
-        "Inspeção de campo e acompanhamento de medição apontam boa consistência nos ciclos atuais.",
-        "Recomendação IA: cruzar Produção, Medição e Faturamento antes do fechamento executivo."
-      ];
-
       function capitalizarPrimeira(texto) {
         const limpo = String(texto || "").trim();
         if (!limpo) return "";
@@ -2468,13 +2322,16 @@
       }
 
       function formatarNomeSobrenome(nomeCompleto) {
-        const partes = String(nomeCompleto || "Rodrigo Lopes")
-          .trim()
-          .split(/\s+/)
-          .filter(Boolean);
+        const partes = String(nomeCompleto || "Rodrigo Lopes").trim().split(/\s+/).filter(Boolean);
         if (partes.length === 0) return "Rodrigo Lopes";
         if (partes.length === 1) return capitalizarPrimeira(partes[0]);
         return `${capitalizarPrimeira(partes[0])} ${capitalizarPrimeira(partes[partes.length - 1])}`;
+      }
+
+      function obterIniciais(nome) {
+        const partes = String(nome || "RL").trim().split(/\s+/);
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
       }
 
       const usuarioAtual = sessionStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
@@ -2490,202 +2347,9 @@
       const paginationDots = document.getElementById("paginationDots");
       const detailsBackdrop = document.getElementById("detailsBackdrop");
       const detailsDrawer = document.getElementById("detailsDrawer");
-      const aiCopilotDrawer = document.getElementById("aiCopilotDrawer");
-
-      const mobileDropdownPanel = document.getElementById("mobileDropdownPanel");
-      const mobileDropdownBackdrop = document.getElementById("mobileDropdownBackdrop");
-      const btnMobileMenuToggle = document.getElementById("btnMobileMenuToggle");
-
-      function obterIniciais(nome) {
-        const partes = String(nome || "RL").trim().split(/\s+/);
-        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
-        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
-      }
-
-      const estadoClima = {
-        cidade: "Ananindeua - PA",
-        temperatura: "--°C",
-        icone: "cloudSun"
-      };
-
-      function obterSaudacaoPorHorario(hora) {
-        if (hora >= 5 && hora < 12) return "Bom dia";
-        if (hora >= 12 && hora < 18) return "Boa tarde";
-        return "Boa noite";
-      }
-
-      function obterContextoTurno(hora) {
-        if (hora >= 5 && hora < 12) return "Abertura Executiva · Planejamento e Metas do Dia";
-        if (hora >= 12 && hora < 18) return "Acompanhamento de Turno · Consolidado Operacional";
-        return "Fechamento Executivo · Síntese e Governança";
-      }
-
-      function mapearIconeClima(weatherCode, isDay) {
-        if (weatherCode === 0) return isDay ? "sun" : "moon";
-        if ([1, 2, 3].includes(weatherCode)) return isDay ? "cloudSun" : "moon";
-        if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) return "rain";
-        if ([95, 96, 99].includes(weatherCode)) return "bolt";
-        return "cloud";
-      }
-
-      function renderizarSaudacaoEHorario() {
-        const now = new Date();
-        const h = now.getHours();
-        const hh = String(h).padStart(2, "0");
-        const mm = String(now.getMinutes()).padStart(2, "0");
-        const ss = String(now.getSeconds()).padStart(2, "0");
-        const saudacao = obterSaudacaoPorHorario(h);
-
-        const iconWrap = document.getElementById("execGreetingIconWrap");
-        const textEl = document.getElementById("execGreetingText");
-        const clockEl = document.getElementById("liveClockTxt");
-
-        if (iconWrap) iconWrap.innerHTML = svg(estadoClima.icone);
-        if (textEl) {
-          textEl.innerHTML = `
-            <span class="pill-item">Olá, ${saudacao}, ${nomeExibicao}</span>
-            <span class="pill-sep">•</span>
-            <span class="pill-item">${svg("pin")}${estadoClima.cidade}</span>
-            <span class="pill-sep">•</span>
-            <span class="pill-item pill-temp">${estadoClima.temperatura}</span>
-            <span class="pill-sep">•</span>
-            <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
-          `;
-        }
-        if (clockEl) clockEl.textContent = `Painel Gerencial · ${hh}:${mm}`;
-      }
-
-      function reaplicarTodosOsIcones() {
-        try {
-          document.querySelectorAll("[data-svg]").forEach(el => {
-            const antiga = el.querySelector("svg.ico-svg");
-            if (antiga) antiga.remove();
-            el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
-          });
-          document.getElementById("btnVoltarHome").innerHTML = svg("arrowLeft");
-          document.getElementById("btnVoltarHomeMobile").innerHTML = svg("arrowLeft");
-          document.getElementById("mobileMenuIcoWrap").innerHTML = svg("menu");
-          document.getElementById("btnCloseMobileMenu").innerHTML = svg("close");
-          document.getElementById("mobFavStarIcon").innerHTML = svg("starFilled");
-          document.getElementById("mobIconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
-          document.getElementById("mobIconEfeitosWrap").innerHTML = svg("sparkles");
-
-          document.getElementById("heroMainIconBox").innerHTML = svg("crown");
-          document.getElementById("execAiBadgeEl").innerHTML = `${svg("sparkles")} ELLCA IA • INSIGHT`;
-          document.getElementById("btnNextAiInsight").innerHTML = svg("rotate");
-          document.getElementById("btnAbrirCopilotoIA").innerHTML = `${svg("robot")} BRIEFING IA`;
-          const clockEl = document.getElementById("liveClockTxt");
-          const clockText = clockEl ? clockEl.textContent : "Painel Gerencial · --:--";
-          document.getElementById("liveBadgeEl").innerHTML = `${svg("shield")}<span id="liveClockTxt">${clockText}</span>`;
-          document.getElementById("favStarIcon").innerHTML = svg("starFilled");
-          document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
-          document.getElementById("iconEfeitosWrap").innerHTML = svg("sparkles");
-          const oculto = document.body.classList.contains("menu-hidden");
-          document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
-          const oldSearch = document.querySelector("#searchBoxWrap svg.search-ico");
-          if (oldSearch) oldSearch.remove();
-          document.getElementById("searchBoxWrap").insertAdjacentHTML("afterbegin", svg("search"));
-          const oldKbd = document.querySelector("#kbdHintEl svg.ico-svg");
-          if (oldKbd) oldKbd.remove();
-          document.getElementById("kbdHintEl").insertAdjacentHTML("afterbegin", svg("keyboard"));
-          document.getElementById("btnPrevCard").innerHTML = svg("chevronLeft");
-          document.getElementById("btnNextCard").innerHTML = svg("chevronRight");
-          document.querySelectorAll("#footerSysText > span[data-footer-ico]").forEach(n => n.remove());
-          document.getElementById("footerSysText").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#64748b;">${svg("shield")}</span>`);
-          document.querySelectorAll("#btnFooterSupport > span[data-footer-ico]").forEach(n => n.remove());
-          document.getElementById("btnFooterSupport").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#38bdf8;">${svg("headset")}</span>`);
-          document.querySelectorAll("#footerUserWrap > span[data-footer-ico]").forEach(n => n.remove());
-          document.getElementById("footerUserWrap").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#34d399;">${svg("userCheck")}</span>`);
-          document.querySelectorAll("#btnSairRodape > svg.ico-svg").forEach(n => n.remove());
-          document.getElementById("btnSairRodape").insertAdjacentHTML("afterbegin", svg("logout"));
-          document.getElementById("btnFecharDrawer").innerHTML = svg("close");
-          document.getElementById("btnFecharAiDrawer").innerHTML = svg("close");
-          document.getElementById("aiDrawerTitleIco").innerHTML = svg("robot");
-          document.getElementById("btnCopiarBriefingIA").innerHTML = `COPIAR BRIEFING EXECUTIVO ${svg("copy")}`;
-
-          document.querySelectorAll(".ai-chip-btn").forEach(chip => {
-            const ico = chip.getAttribute("data-chip-ico") || "chartLine";
-            const color = chip.getAttribute("data-chip-color") || "#38bdf8";
-            const label = chip.getAttribute("data-chip-label") || "";
-            chip.innerHTML = `
-              <span><span style="color:${color};">${svg(ico)}</span> ${label}</span>
-              ${svg("chevronRight")}
-            `;
-          });
-
-          renderizarSaudacaoEHorario();
-        } catch (err) {
-          console.warn("Aviso ao aplicar ícones:", err);
-        }
-      }
-
-      async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
-        try {
-          const meteoUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
-          const meteoResp = await fetch(meteoUrl);
-          if (meteoResp.ok) {
-            const meteoData = await meteoResp.json();
-            if (meteoData.current) {
-              estadoClima.temperatura = `${Math.round(meteoData.current.temperature_2m)}°C`;
-              estadoClima.icone = mapearIconeClima(meteoData.current.weather_code, meteoData.current.is_day === 1);
-            }
-          }
-
-          if (!cidadePadrao) {
-            const geoUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`;
-            const geoResp = await fetch(geoUrl);
-            if (geoResp.ok) {
-              const geoData = await geoResp.json();
-              const cidadeRaw = geoData.city || geoData.locality || "Ananindeua";
-              const cidade = capitalizarPrimeira(cidadeRaw);
-              const uf = (geoData.principalSubdivisionCode || "BR-PA").replace("BR-", "").toUpperCase();
-              estadoClima.cidade = `${cidade} - ${uf}`;
-            }
-          } else {
-            estadoClima.cidade = cidadePadrao;
-          }
-        } catch (err) {
-          console.warn("Falha ao buscar clima/localização:", err);
-        } finally {
-          renderizarSaudacaoEHorario();
-        }
-      }
-
-      function iniciarLocalizacaoClima() {
-        const defaultLat = -1.3656;
-        const defaultLon = -48.3722;
-        if ("geolocation" in navigator) {
-          navigator.geolocation.getCurrentPosition(
-            (pos) => buscarClimaELocalizacao(pos.coords.latitude, pos.coords.longitude),
-            () => buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA"),
-            { timeout: 6000, maximumAge: 600000 }
-          );
-        } else {
-          buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA");
-        }
-      }
-
-      function obterSetoresPermitidosUsuario() {
-        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
-          return setoresSessao.map(s => String(s).toLowerCase());
-        }
-        const lista = PERMISSOES_POR_USUARIO[usuarioAtual] || [];
-        return lista.map(s => String(s).toLowerCase());
-      }
-
-      function usuarioTemAcesso(item) {
-        const permitidos = obterSetoresPermitidosUsuario();
-        if (permitidos.includes("todos") || permitidos.includes("*")) return true;
-        if (!item.setor) return true;
-        return permitidos.includes(String(item.setor).toLowerCase());
-      }
 
       document.getElementById("statQtdModulos").textContent = `${MODULOS_GERENCIA.length} Módulos`;
-      const btnTodos = document.querySelector('#categoryPills .cat-btn[data-cat="TODOS"]');
-      if (btnTodos) {
-        btnTodos.innerHTML = `${svg("layers")} Todos (${MODULOS_GERENCIA.length})`;
-      }
-
+      document.getElementById("catTodosCount").textContent = MODULOS_GERENCIA.length;
       document.getElementById("footerUserName").textContent = usuarioAtual;
       document.getElementById("userAvatarInitials").textContent = obterIniciais(usuarioAtual);
       document.getElementById("userAvatarInitials").title = usuarioAtual;
@@ -2694,8 +2358,28 @@
         alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
       });
 
-      const btnVoltarPortal = document.getElementById("btnVoltarHome");
-      const btnVoltarPortalMobile = document.getElementById("btnVoltarHomeMobile");
+      const btnToggleMobileDropdown = document.getElementById("btnToggleMobileDropdown");
+      const mobileDropdownPanel = document.getElementById("mobileDropdownPanel");
+      const mobileDropdownBackdrop = document.getElementById("mobileDropdownBackdrop");
+
+      function alternarMenuSuspensoMobile(forcarEstado = null) {
+        const abrir = forcarEstado !== null
+          ? forcarEstado
+          : !mobileDropdownPanel.classList.contains("open");
+
+        mobileDropdownPanel.classList.toggle("open", abrir);
+        mobileDropdownBackdrop.classList.toggle("open", abrir);
+        btnToggleMobileDropdown.classList.toggle("open", abrir);
+        btnToggleMobileDropdown.setAttribute("aria-expanded", String(abrir));
+        mobileDropdownPanel.setAttribute("aria-hidden", String(!abrir));
+        document.getElementById("iconMobileMenuBtn").innerHTML = svg(abrir ? "close" : "menu");
+      }
+
+      btnToggleMobileDropdown.addEventListener("click", () => alternarMenuSuspensoMobile());
+      mobileDropdownBackdrop.addEventListener("click", () => alternarMenuSuspensoMobile(false));
+
+      const btnVoltarPortal = document.getElementById("btnVoltarGerencial");
+      const btnVoltarMobile = document.getElementById("btnVoltarMobile");
 
       function obterAbaAtual() {
         const path = window.location.pathname || "";
@@ -2714,94 +2398,70 @@
         if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
           pilhaHistoricoAbas.push(atual);
         }
-        try {
-          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
-        } catch {}
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
       }
 
       function registrarVisitaAba(destinoHref) {
         if (!destinoHref || destinoHref === "#" || destinoHref.startsWith("#") || destinoHref.startsWith("javascript:")) return;
         const destino = destinoHref.split("/").pop();
         const atual = obterAbaAtual();
-        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
-          pilhaHistoricoAbas.push(atual);
-        }
-        if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) {
-          pilhaHistoricoAbas.push(destino);
-        }
-        try {
-          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
-        } catch {}
+        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) pilhaHistoricoAbas.push(atual);
+        if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) pilhaHistoricoAbas.push(destino);
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
       }
 
       function descobrirAbaAnterior() {
         const atual = obterAbaAtual();
         for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
-          if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) {
-            return pilhaHistoricoAbas[i];
-          }
+          if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) return pilhaHistoricoAbas[i];
         }
         return "home.html";
       }
 
+      function sincronizarLinkAtivoMenu() {
+        const atual = obterAbaAtual().toLowerCase();
+        document.querySelectorAll(".top-nav-link").forEach(link => {
+          const destino = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
+          link.classList.toggle("active", destino === atual || (atual.includes("gerencial") && link.textContent.trim().includes("GERÊNCIA")));
+        });
+      }
+
       function atualizarVisualBotaoVoltar() {
         const abaAnterior = descobrirAbaAnterior();
-        const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
-        [btnVoltarPortal, btnVoltarPortalMobile].forEach(btn => {
+        const labelAnterior = abaAnterior === "#" ? "ANTERIOR" : abaAnterior.replace(".html", "").toUpperCase();
+        [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
           if (!btn) return;
           btn.dataset.prevTab = abaAnterior;
           btn.title = `Voltar para a aba anterior (${labelAnterior})`;
           btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
         });
+        sincronizarLinkAtivoMenu();
       }
 
-      function executarVoltarPortal() {
+      function executarVoltarAba() {
         const atual = obterAbaAtual();
         while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
           pilhaHistoricoAbas.pop();
         }
         const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "home.html";
-        try {
-          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
-        } catch {}
-        window.location.href = abaAnterior;
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+        if (abaAnterior && abaAnterior !== "#") {
+          window.location.href = abaAnterior;
+        }
       }
 
       sincronizarHistoricoAbas();
       atualizarVisualBotaoVoltar();
 
-      document.querySelectorAll(".top-nav-link, .mobile-nav-item").forEach(link => {
+      document.querySelectorAll(".top-nav-link").forEach(link => {
         link.addEventListener("click", () => {
+          alternarMenuSuspensoMobile(false);
           registrarVisitaAba(link.getAttribute("href"));
         });
       });
 
-      btnVoltarPortal.addEventListener("click", executarVoltarPortal);
-      if (btnVoltarPortalMobile) btnVoltarPortalMobile.addEventListener("click", executarVoltarPortal);
-
-      function abrirMenuMobile() {
-        mobileDropdownPanel.classList.add("open");
-        mobileDropdownBackdrop.classList.add("open");
-        btnMobileMenuToggle.classList.add("open");
-        btnMobileMenuToggle.setAttribute("aria-expanded", "true");
-        mobileDropdownPanel.setAttribute("aria-hidden", "false");
-      }
-
-      function fecharMenuMobile() {
-        mobileDropdownPanel.classList.remove("open");
-        mobileDropdownBackdrop.classList.remove("open");
-        btnMobileMenuToggle.classList.remove("open");
-        btnMobileMenuToggle.setAttribute("aria-expanded", "false");
-        mobileDropdownPanel.setAttribute("aria-hidden", "true");
-      }
-
-      btnMobileMenuToggle.addEventListener("click", () => {
-        if (mobileDropdownPanel.classList.contains("open")) fecharMenuMobile();
-        else abrirMenuMobile();
-      });
-
-      document.getElementById("btnCloseMobileMenu").addEventListener("click", fecharMenuMobile);
-      mobileDropdownBackdrop.addEventListener("click", fecharMenuMobile);
+      btnVoltarPortal.addEventListener("click", executarVoltarAba);
+      btnVoltarMobile.addEventListener("click", executarVoltarAba);
 
       document.getElementById("btnSairRodape").addEventListener("click", () => {
         sessionStorage.removeItem("ellca_auth");
@@ -2810,79 +2470,150 @@
         window.location.href = "login.html";
       });
 
-      function mostrarInsightIA(novoIdx) {
-        indiceInsightIA = (novoIdx + INSIGHTS_IA_EXECUTIVOS.length) % INSIGHTS_IA_EXECUTIVOS.length;
-        const el = document.getElementById("execAiTickerTxt");
-        el.style.opacity = "0.25";
-        setTimeout(() => {
-          el.textContent = INSIGHTS_IA_EXECUTIVOS[indiceInsightIA];
-          el.style.opacity = "1";
-        }, 160);
+      const estadoClima = { cidade: "Ananindeua - PA", temperatura: "--°C", icone: "cloudSun" };
+
+      function obterSaudacaoPorHorario(hora) {
+        if (hora >= 5 && hora < 12) return "Bom dia";
+        if (hora >= 12 && hora < 18) return "Boa tarde";
+        return "Boa noite";
       }
 
-      document.getElementById("btnNextAiInsight").addEventListener("click", () => {
-        mostrarInsightIA(indiceInsightIA + 1);
-      });
-
-      setInterval(() => {
-        if (autoPlayAtivo) mostrarInsightIA(indiceInsightIA + 1);
-      }, 9000);
-
-      function gerarTextoBriefingIA(topico) {
-        const hora = new Date().getHours();
-        const saudacao = obterSaudacaoPorHorario(hora);
-        const contexto = obterContextoTurno(hora);
-        const cabecalho = `<strong>Olá, ${saudacao}, ${nomeExibicao}!</strong><br/><br/>`;
-
-        if (topico === "gargalos") {
-          return `${cabecalho}<strong>Radar de Desvios &amp; Gargalos:</strong><br/>• Aderência global mantida em <strong>92%</strong> dentro da faixa esperada.<br/>• Atenção preventiva às frentes externas em horário de pico de deslocamento.<br/>• <strong>Ação sugerida:</strong> validar reprogramações do dia com a Supervisão de Produção.`;
-        }
-        if (topico === "governanca") {
-          return `${cabecalho}<strong>Auditoria de Governança &amp; Acessos:</strong><br/>• Controle setorial ativo com segregação por perfil operacional.<br/>• Perfis executivos com acesso integral auditado (<strong>${usuarioAtual}</strong>).<br/>• <strong>Ação sugerida:</strong> revisar periodicamente os módulos de Base, Estrutura e Inspeção de Campo.`;
-        }
-        if (topico === "pauta") {
-          return `${cabecalho}<strong>Sugestão de Pauta Executiva:</strong><br/>1. Mobilização Diária, Programação e Base.<br/>2. Produção, Produtividade e Instalação de Clientes.<br/>3. Inspeção de Campo e conformidade operacional.<br/>4. Medição e Faturamento do ciclo.`;
-        }
-        return `${cabecalho}<strong>Resumo Executivo do Turno (${contexto}):</strong><br/>• Os <strong>${MODULOS_GERENCIA.length} módulos gerenciais</strong> estão disponíveis para consulta.<br/>• Indicador consolidado de aderência em <strong>92%</strong> com estabilidade operacional.<br/>• Use os cards ao lado para aprofundar operação, resultados ou governança.`;
+      function mapearIconeClima(weatherCode, isDay) {
+        if (weatherCode === 0) return isDay ? "sun" : "moon";
+        if ([1, 2, 3].includes(weatherCode)) return isDay ? "cloudSun" : "moon";
+        if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) return "rain";
+        if ([95, 96, 99].includes(weatherCode)) return "bolt";
+        return "cloud";
       }
 
-      function abrirCopilotoIA(topico = "resumo") {
-        fecharDrawerDetalhes();
-        fecharMenuMobile();
-        document.getElementById("aiBriefingOutput").innerHTML = gerarTextoBriefingIA(topico);
-        detailsBackdrop.classList.add("open");
-        aiCopilotDrawer.classList.add("open");
+      function renderizarSaudacaoEHorario() {
+        const now = new Date();
+        const h = now.getHours();
+        const hh = String(h).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        const saudacao = obterSaudacaoPorHorario(h);
+
+        document.getElementById("execGreetingIconWrap").innerHTML = svg(estadoClima.icone);
+        document.getElementById("execGreetingText").innerHTML = `
+          <span class="pill-item">Olá, ${saudacao}, ${nomeExibicao}</span>
+          <span class="pill-sep">•</span>
+          <span class="pill-item">${svg("pin")}${estadoClima.cidade}</span>
+          <span class="pill-sep">•</span>
+          <span class="pill-item pill-temp">${estadoClima.temperatura}</span>
+          <span class="pill-sep">•</span>
+          <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
+        `;
+        const liveClockTxt = document.getElementById("liveClockTxt");
+        if (liveClockTxt) liveClockTxt.textContent = `Gerência ativa · ${hh}:${mm}`;
       }
 
-      function fecharCopilotoIA() {
-        aiCopilotDrawer.classList.remove("open");
-        if (!detailsDrawer.classList.contains("open")) {
-          detailsBackdrop.classList.remove("open");
-        }
-      }
-
-      document.getElementById("btnAbrirCopilotoIA").addEventListener("click", () => abrirCopilotoIA("resumo"));
-      document.getElementById("btnFecharAiDrawer").addEventListener("click", fecharCopilotoIA);
-
-      document.querySelectorAll(".ai-chip-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const topico = btn.getAttribute("data-ai-topic") || "resumo";
-          document.getElementById("aiBriefingOutput").innerHTML = gerarTextoBriefingIA(topico);
-        });
-      });
-
-      document.getElementById("btnCopiarBriefingIA").addEventListener("click", () => {
-        const textoLimpo = document.getElementById("aiBriefingOutput").innerText.trim();
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(textoLimpo).then(() => {
-            const btn = document.getElementById("btnCopiarBriefingIA");
-            btn.innerHTML = `BRIEFING COPIADO! ${svg("check")}`;
-            setTimeout(() => {
-              btn.innerHTML = `COPIAR BRIEFING EXECUTIVO ${svg("copy")}`;
-            }, 2200);
+      function reaplicarTodosOsIcones() {
+        try {
+          document.querySelectorAll("[data-svg]").forEach(el => {
+            const antiga = el.querySelector("svg.ico-svg");
+            if (antiga) antiga.remove();
+            el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
           });
+          document.getElementById("btnVoltarGerencial").innerHTML = svg("arrowLeft");
+          document.getElementById("btnVoltarMobile").innerHTML = svg("arrowLeft");
+          document.getElementById("iconMobileMenuBtn").innerHTML = svg(mobileDropdownPanel.classList.contains("open") ? "close" : "menu");
+          document.getElementById("heroMainIconBox").innerHTML = svg("crown");
+          const clockEl = document.getElementById("liveClockTxt");
+          const clockText = clockEl ? clockEl.textContent : "Gerência ativa · --:--";
+          document.getElementById("liveBadgeEl").innerHTML = `${svg("checkCircle")}<span id="liveClockTxt">${clockText}</span>`;
+          document.getElementById("favStarIcon").innerHTML = svg("starFilled");
+          document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          document.getElementById("iconAutoPlayWrapMob").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          const oculto = document.body.classList.contains("menu-hidden");
+          document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
+          const oldSearch = document.querySelector("#searchBoxWrap svg.search-ico");
+          if (oldSearch) oldSearch.remove();
+          document.getElementById("searchBoxWrap").insertAdjacentHTML("afterbegin", svg("search"));
+          const oldKbd = document.querySelector("#kbdHintEl svg.ico-svg");
+          if (oldKbd) oldKbd.remove();
+          document.getElementById("kbdHintEl").insertAdjacentHTML("afterbegin", svg("keyboard"));
+          document.getElementById("btnPrevCard").innerHTML = svg("chevronLeft");
+          document.getElementById("btnNextCard").innerHTML = svg("chevronRight");
+          document.querySelectorAll("#footerSysText > span[data-footer-ico]").forEach(n => n.remove());
+          document.getElementById("footerSysText").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#64748b;">${svg("shield")}</span>`);
+          document.querySelectorAll("#btnFooterSupport > span[data-footer-ico]").forEach(n => n.remove());
+          document.getElementById("btnFooterSupport").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#facc15;">${svg("headset")}</span>`);
+          document.querySelectorAll("#footerUserWrap > span[data-footer-ico]").forEach(n => n.remove());
+          document.getElementById("footerUserWrap").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#34d399;">${svg("userCheck")}</span>`);
+          document.querySelectorAll("#btnSairRodape > svg.ico-svg").forEach(n => n.remove());
+          document.getElementById("btnSairRodape").insertAdjacentHTML("afterbegin", svg("logout"));
+          document.getElementById("btnFecharDrawer").innerHTML = svg("close");
+          renderizarSaudacaoEHorario();
+        } catch (err) {
+          console.warn("Aviso ao aplicar ícones:", err);
         }
-      });
+      }
+
+      async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
+        try {
+          const meteoResp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+          if (meteoResp.ok) {
+            const meteoData = await meteoResp.json();
+            if (meteoData.current) {
+              estadoClima.temperatura = `${Math.round(meteoData.current.temperature_2m)}°C`;
+              estadoClima.icone = mapearIconeClima(meteoData.current.weather_code, meteoData.current.is_day === 1);
+            }
+          }
+          if (!cidadePadrao) {
+            const geoResp = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
+            if (geoResp.ok) {
+              const geoData = await geoResp.json();
+              const cidade = capitalizarPrimeira(geoData.city || geoData.locality || "Ananindeua");
+              const uf = (geoData.principalSubdivisionCode || "BR-PA").replace("BR-", "").toUpperCase();
+              estadoClima.cidade = `${cidade} - ${uf}`;
+            }
+          } else {
+            estadoClima.cidade = cidadePadrao;
+          }
+        } catch (err) {
+          console.warn("Falha ao buscar clima/localização:", err);
+        } finally {
+          renderizarSaudacaoEHorario();
+        }
+      }
+
+      function iniciarLocalizacaoClima() {
+        const defaultLat = -1.3656, defaultLon = -48.3722;
+        if ("geolocation" in navigator) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => buscarClimaELocalizacao(pos.coords.latitude, pos.coords.longitude),
+            () => buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA"),
+            { timeout: 6000, maximumAge: 600000 }
+          );
+        } else {
+          buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA");
+        }
+      }
+
+      function obterSetoresPermitidosUsuario() {
+        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
+          return setoresSessao.map(s => String(s).toLowerCase());
+        }
+        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).toLowerCase());
+      }
+
+      function usuarioTemAcesso(item) {
+        if (!item.setor) return true;
+        const permitidos = obterSetoresPermitidosUsuario();
+        return permitidos.includes("todos") || permitidos.includes("*") || permitidos.includes(String(item.setor).toLowerCase());
+      }
+
+      function rotaTravada(url) {
+        const destino = String(url || "").trim();
+        return !destino || destino === "#";
+      }
+
+      function navegarParaModulo(mod) {
+        if (!mod || !usuarioTemAcesso(mod) || rotaTravada(mod.url)) return;
+        registrarVisitaAba(mod.url);
+        window.location.href = mod.url;
+      }
 
       function obterFavoritos() {
         try { return JSON.parse(localStorage.getItem("ellca_gerencia_favs") || "[]"); }
@@ -2892,15 +2623,12 @@
       function salvarFavoritos(lista) {
         localStorage.setItem("ellca_gerencia_favs", JSON.stringify(lista));
         document.getElementById("favCountTxt").textContent = lista.length;
-        const mobFavCount = document.getElementById("mobFavCountTxt");
-        if (mobFavCount) mobFavCount.textContent = lista.length;
       }
-      salvarFavoritos(obterFavoritos());
+      document.getElementById("favCountTxt").textContent = obterFavoritos().length;
 
       function obterItensFiltrados() {
         const termo = document.getElementById("moduleSearch").value.trim().toLowerCase();
         const favs = obterFavoritos();
-
         return MODULOS_GERENCIA
           .map((mod, idx) => ({ ...mod, origIdx: idx }))
           .filter(mod => {
@@ -2912,26 +2640,25 @@
           .sort((a, b) => {
             const aFav = favs.includes(a.key) ? 0 : 1;
             const bFav = favs.includes(b.key) ? 0 : 1;
-            if (aFav !== bFav) return aFav - bFav;
-            return a.origIdx - b.origIdx;
+            return aFav !== bFav ? aFav - bFav : a.origIdx - b.origIdx;
           });
       }
 
       function obterQtdVisivelCarrossel() {
-        const w = window.innerWidth;
-        if (w <= 640) return 1;
-        if (w <= 1024) return 2;
+        if (window.innerWidth <= 640) return 1;
+        if (window.innerWidth <= 1180) return 2;
         return 4;
       }
 
       function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "") {
         const permitido = usuarioTemAcesso(mod);
+        const travado = rotaTravada(mod.url);
         const isFav = favs.includes(mod.key);
-        const hrefDestino = permitido ? (mod.url || "#") : "#";
+        const relayDelay = `${(slotIdx * 3.2).toFixed(1)}s`;
 
         return `
           <div class="card-3d-wrap ${slotClass} ${permitido ? "" : "sem-acesso"}" data-slot-idx="${slotIdx}" data-mod-key="${mod.key}">
-            <div class="card-surface">
+            <div class="card-surface" style="--relay-delay: ${relayDelay};">
               <div class="card-body">
                 <div class="card-img-banner" style="background-image: url('${mod.imagem}');">
                   <span class="card-badge-tag ${!permitido ? "locked" : (mod.badgeGold ? "gold" : "")}">
@@ -2942,9 +2669,9 @@
                   </button>
                 </div>
 
-                <div style="min-width:0;">
-                  <h3 class="card-title-txt" title="${mod.titulo}">${mod.titulo}</h3>
-                  <p class="card-desc-txt" title="${mod.desc}">${mod.desc}</p>
+                <div class="card-copy-block">
+                  <h3 class="card-title-txt">${mod.titulo}</h3>
+                  <p class="card-desc-txt">${mod.desc}</p>
                 </div>
 
                 <div class="kpi-pills-row">
@@ -2954,10 +2681,10 @@
 
                 <div class="card-actions-stack">
                   <div class="acessar-line">
-                    <a href="${hrefDestino}" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido ? "" : 'aria-disabled="true" tabindex="-1"'}>
-                      ${permitido ? `ABRIR ${svg("crown")}` : `${svg("lock")} BLOQUEADO`}
-                    </a>
-                    <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral" ${permitido ? "" : "disabled"}>
+                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${travado ? "Link pendente (#)" : "Acessar módulo"}">
+                      ${permitido ? `ACESSAR ${svg("arrowRight")}` : `${svg("lock")} BLOQUEADO`}
+                    </button>
+                    <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
                       ${svg("info")}
                     </button>
                   </div>
@@ -2975,6 +2702,7 @@
         const itens = obterItensFiltrados();
         const total = itens.length;
 
+        document.documentElement.style.setProperty("--card-count", Math.max(1, total));
         cardsWrapper.classList.toggle("grid-mode", modoVisualizacao === "grade");
         cardsWrapper.classList.toggle("mode-3d", modoVisualizacao === "3d");
 
@@ -3030,6 +2758,7 @@
               return criarHtmlCard(item, favs, idx, slotClass);
             }).join("");
             vincularEventosCards();
+            aplicarTilt3D();
           }
         } else if (modoVisualizacao === "grade") {
           const novaAssinatura = `grade|${modoIconeAtivo}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
@@ -3037,25 +2766,24 @@
             assinaturaDomAtual = novaAssinatura;
             cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
             vincularEventosCards();
+            aplicarTilt3D();
           }
         } else {
           const listaExibida = [];
-          for (let i = 0; i < qtdVisivel; i++) {
-            listaExibida.push(itens[(indiceCarrossel + i) % total]);
-          }
+          for (let i = 0; i < qtdVisivel; i++) listaExibida.push(itens[(indiceCarrossel + i) % total]);
+          document.documentElement.style.setProperty("--card-count", Math.max(1, listaExibida.length));
           const novaAssinatura = `carrossel|${modoIconeAtivo}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
           if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
             assinaturaDomAtual = novaAssinatura;
             cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
             vincularEventosCards();
+            aplicarTilt3D();
           }
-          iniciarRevezamentoBordaDourada(true);
         }
 
-        if (total > 1 && modoVisualizacao !== "grade") {
-          paginationDots.style.display = "flex";
-          paginationDots.innerHTML = itens.map((item, idx) => `
-            <button type="button" class="p-dot ${idx === indiceCarrossel ? "active" : ""}" data-dot-idx="${idx}" title="${item.titulo}" aria-label="${item.titulo} (${idx + 1} de ${total})"></button>
+        if (mostraSetas) {
+          paginationDots.innerHTML = itens.map((_, idx) => `
+            <button type="button" class="p-dot ${idx === indiceCarrossel ? "active" : ""}" data-dot-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
           `).join("");
 
           paginationDots.querySelectorAll(".p-dot").forEach(dot => {
@@ -3064,23 +2792,15 @@
               renderizarCards(false);
             });
           });
-        } else if (modoVisualizacao === "grade") {
-          paginationDots.style.display = "none";
-          paginationDots.innerHTML = "";
         }
       }
 
       function vincularEventosCards() {
-        cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(link => {
-          link.addEventListener("click", (e) => {
+        cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
+          btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const mod = MODULOS_GERENCIA.find(m => m.key === link.getAttribute("data-key"));
-            const href = link.getAttribute("href") || "#";
-            if (!mod || !usuarioTemAcesso(mod) || href === "#" || href.startsWith("#")) {
-              e.preventDefault();
-            } else {
-              registrarVisitaAba(href);
-            }
+            const mod = MODULOS_GERENCIA.find(m => m.key === btn.getAttribute("data-key"));
+            navegarParaModulo(mod);
           });
         });
 
@@ -3115,15 +2835,34 @@
         });
       }
 
+      function aplicarTilt3D() {
+        document.querySelectorAll(".card-3d-wrap:not(.sem-acesso):not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
+          const surface = wrap.querySelector(".card-surface");
+          if (!surface || wrap.dataset.tiltBound) return;
+          wrap.dataset.tiltBound = "1";
+          wrap.addEventListener("mousemove", (e) => {
+            if (modoVisualizacao === "3d") return;
+            const rect = wrap.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
+            surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+          });
+          wrap.addEventListener("mouseleave", () => {
+            surface.style.setProperty("--ry", "0deg");
+            surface.style.setProperty("--rx", "0deg");
+          });
+        });
+      }
+
       function abrirDrawerDetalhes(key) {
-        fecharCopilotoIA();
-        fecharMenuMobile();
         const mod = MODULOS_GERENCIA.find(m => m.key === key);
         if (!mod) return;
+        itemAtualDrawer = mod;
         const permitido = usuarioTemAcesso(mod);
+        const travado = rotaTravada(mod.url);
 
         document.getElementById("drawerModTitulo").textContent = mod.titulo;
-        document.getElementById("drawerModTitulo").title = mod.titulo;
         document.getElementById("drawerModDesc").textContent = mod.desc;
         document.getElementById("drawerModCat").textContent = mod.categoria;
         document.getElementById("drawerModKpi").textContent = mod.kpiResumo;
@@ -3132,19 +2871,17 @@
         document.getElementById("drawerModPerm").style.color = permitido ? "#34d399" : "#f87171";
 
         document.getElementById("drawerModRecursos").innerHTML = (mod.recursos || []).map(rec => `
-          <li>
-            <span title="${rec}">${rec}</span>
-            <span style="color:#38bdf8; flex-shrink:0;">${svg("check")}</span>
-          </li>
+          <li><span>${rec}</span><span style="color:#facc15;">${svg("check")}</span></li>
         `).join("");
 
         const btnDrawer = document.getElementById("btnDrawerAcessar");
-        btnDrawer.setAttribute("href", permitido ? (mod.url || "#") : "#");
-        btnDrawer.style.opacity = permitido ? "1" : "0.45";
-        btnDrawer.style.pointerEvents = permitido ? "auto" : "none";
-        btnDrawer.innerHTML = permitido
-          ? `ABRIR VISÃO GERENCIAL ${svg("crown")}`
-          : `${svg("lock")} ACESSO BLOQUEADO`;
+        const podeClicar = permitido && !travado;
+        btnDrawer.disabled = !podeClicar;
+        btnDrawer.style.opacity = podeClicar ? "1" : "0.45";
+        btnDrawer.style.pointerEvents = podeClicar ? "auto" : "none";
+        btnDrawer.innerHTML = !permitido
+          ? `${svg("lock")} ACESSO BLOQUEADO`
+          : (travado ? `${svg("lock")} LINK PENDENTE` : `ACESSAR MÓDULO ${svg("arrowRight")}`);
 
         detailsBackdrop.classList.add("open");
         detailsDrawer.classList.add("open");
@@ -3152,25 +2889,12 @@
 
       function fecharDrawerDetalhes() {
         detailsDrawer.classList.remove("open");
-        if (!aiCopilotDrawer.classList.contains("open")) {
-          detailsBackdrop.classList.remove("open");
-        }
+        detailsBackdrop.classList.remove("open");
       }
 
       document.getElementById("btnFecharDrawer").addEventListener("click", fecharDrawerDetalhes);
-      detailsBackdrop.addEventListener("click", () => {
-        fecharDrawerDetalhes();
-        fecharCopilotoIA();
-      });
-
-      document.getElementById("btnDrawerAcessar").addEventListener("click", (e) => {
-        const href = document.getElementById("btnDrawerAcessar").getAttribute("href") || "#";
-        if (href === "#" || href.startsWith("#")) {
-          e.preventDefault();
-        } else {
-          registrarVisitaAba(href);
-        }
-      });
+      detailsBackdrop.addEventListener("click", fecharDrawerDetalhes);
+      document.getElementById("btnDrawerAcessar").addEventListener("click", () => navegarParaModulo(itemAtualDrawer));
 
       function avancarCarrossel(passo) {
         const total = obterItensFiltrados().length;
@@ -3185,106 +2909,99 @@
       let touchStartX = 0;
       let touchStartY = 0;
       cardsWrapper.addEventListener("touchstart", (e) => {
-        if (!e.touches || !e.touches.length) return;
+        if (!e.touches || !e.touches[0]) return;
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
       }, { passive: true });
 
       cardsWrapper.addEventListener("touchend", (e) => {
-        if (!e.changedTouches || !e.changedTouches.length || modoVisualizacao === "grade") return;
+        if (modoVisualizacao === "grade" || !e.changedTouches || !e.changedTouches[0]) return;
         const dx = e.changedTouches[0].clientX - touchStartX;
         const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
           avancarCarrossel(dx < 0 ? 1 : -1);
         }
       }, { passive: true });
 
       function iniciarAutoPlay() {
         clearInterval(timerCarrossel);
-        document.body.classList.toggle("glow-paused", false);
-        iniciarRevezamentoBordaDourada(false);
-        if (!autoPlayAtivo || modoVisualizacao === "grade") return;
-        const intervalo = modoVisualizacao === "3d" ? 5000 : 5500;
-        timerCarrossel = setInterval(() => avancarCarrossel(1), intervalo);
+        document.body.classList.toggle("glow-paused", !autoPlayAtivo);
+        if (!autoPlayAtivo) return;
+        if (modoVisualizacao === "3d") {
+          timerCarrossel = setInterval(() => avancarCarrossel(1), 5000);
+        }
       }
 
       function alternarAutoPlay() {
         autoPlayAtivo = !autoPlayAtivo;
-        document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
-        document.getElementById("txtAutoPlay").textContent = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
-        const mobIcon = document.getElementById("mobIconAutoPlayWrap");
-        const mobTxt = document.getElementById("mobTxtAutoPlay");
-        if (mobIcon) mobIcon.innerHTML = svg(autoPlayAtivo ? "pause" : "play");
-        if (mobTxt) mobTxt.textContent = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+        const icone = autoPlayAtivo ? svg("pause") : svg("play");
+        const texto = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+        document.getElementById("iconAutoPlayWrap").innerHTML = icone;
+        document.getElementById("txtAutoPlay").textContent = texto;
+        document.getElementById("iconAutoPlayWrapMob").innerHTML = icone;
+        document.getElementById("txtAutoPlayMob").textContent = texto;
         iniciarAutoPlay();
       }
 
       document.getElementById("btnAutoPlay").addEventListener("click", alternarAutoPlay);
-      document.getElementById("mobBtnAutoPlay").addEventListener("click", alternarAutoPlay);
+      document.getElementById("btnAutoPlayMob").addEventListener("click", () => {
+        alternarAutoPlay();
+        alternarMenuSuspensoMobile(false);
+      });
 
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-        if (mobileDropdownPanel.classList.contains("open")) {
-          if (e.key === "Escape") fecharMenuMobile();
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+        if (e.key === "Escape") {
+          if (mobileDropdownPanel.classList.contains("open")) alternarMenuSuspensoMobile(false);
+          if (detailsDrawer.classList.contains("open")) fecharDrawerDetalhes();
           return;
         }
-        if (detailsDrawer.classList.contains("open") || aiCopilotDrawer.classList.contains("open")) {
-          if (e.key === "Escape") {
-            fecharDrawerDetalhes();
-            fecharCopilotoIA();
-          }
-          return;
-        }
-
-        if (e.key === "ArrowRight") {
-          e.preventDefault();
-          avancarCarrossel(1);
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          avancarCarrossel(-1);
-        } else if (e.code === "Space" || e.key === " ") {
-          e.preventDefault();
-          alternarAutoPlay();
-        }
+        if (e.key === "ArrowRight") { e.preventDefault(); avancarCarrossel(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); avancarCarrossel(-1); }
+        else if (e.code === "Space" || e.key === " ") { e.preventDefault(); alternarAutoPlay(); }
       });
-
-      const btnModoCarrossel = document.getElementById("btnModoCarrossel");
-      const btnModoCarrossel3D = document.getElementById("btnModoCarrossel3D");
-      const btnModoGrade = document.getElementById("btnModoGrade");
-      const mobBtnCarrossel = document.getElementById("mobBtnCarrossel");
-      const mobBtnCarrossel3D = document.getElementById("mobBtnCarrossel3D");
-      const mobBtnGrade = document.getElementById("mobBtnGrade");
 
       function atualizarBotoesModo(novoModo) {
         modoVisualizacao = novoModo;
-        btnModoCarrossel.className = novoModo === "carrossel" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
-        btnModoCarrossel3D.className = novoModo === "3d" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
-        btnModoGrade.className = novoModo === "grade" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
-        mobBtnCarrossel.classList.toggle("active", novoModo === "carrossel");
-        mobBtnCarrossel3D.classList.toggle("active", novoModo === "3d");
-        mobBtnGrade.classList.toggle("active", novoModo === "grade");
+        const pares = [
+          ["carrossel", "btnModoCarrossel", "btnModoCarrosselMob"],
+          ["3d", "btnModoCarrossel3D", "btnModoCarrossel3DMob"],
+          ["grade", "btnModoGrade", "btnModoGradeMob"]
+        ];
+        pares.forEach(([modo, idDesk, idMob]) => {
+          const ativo = novoModo === modo;
+          const cls = ativo ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+          document.getElementById(idDesk).className = `${cls} desktop-only-control`;
+          document.getElementById(idMob).className = cls;
+        });
         renderizarCards(true);
         iniciarAutoPlay();
       }
 
-      btnModoCarrossel.addEventListener("click", () => atualizarBotoesModo("carrossel"));
-      btnModoCarrossel3D.addEventListener("click", () => atualizarBotoesModo("3d"));
-      btnModoGrade.addEventListener("click", () => atualizarBotoesModo("grade"));
-      mobBtnCarrossel.addEventListener("click", () => { atualizarBotoesModo("carrossel"); fecharMenuMobile(); });
-      mobBtnCarrossel3D.addEventListener("click", () => { atualizarBotoesModo("3d"); fecharMenuMobile(); });
-      mobBtnGrade.addEventListener("click", () => { atualizarBotoesModo("grade"); fecharMenuMobile(); });
+      document.getElementById("btnModoCarrossel").addEventListener("click", () => atualizarBotoesModo("carrossel"));
+      document.getElementById("btnModoCarrossel3D").addEventListener("click", () => atualizarBotoesModo("3d"));
+      document.getElementById("btnModoGrade").addEventListener("click", () => atualizarBotoesModo("grade"));
 
-      function alternarFiltroFavoritos() {
+      document.getElementById("btnModoCarrosselMob").addEventListener("click", () => {
+        atualizarBotoesModo("carrossel");
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById("btnModoCarrossel3DMob").addEventListener("click", () => {
+        atualizarBotoesModo("3d");
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById("btnModoGradeMob").addEventListener("click", () => {
+        atualizarBotoesModo("grade");
+        alternarMenuSuspensoMobile(false);
+      });
+
+      document.getElementById("btnFiltroFavoritos").addEventListener("click", () => {
         somenteFavoritos = !somenteFavoritos;
         document.getElementById("btnFiltroFavoritos").classList.toggle("active", somenteFavoritos);
-        document.getElementById("mobBtnFavoritos").classList.toggle("active", somenteFavoritos);
         indiceCarrossel = 0;
         renderizarCards(true);
-      }
-
-      document.getElementById("btnFiltroFavoritos").addEventListener("click", alternarFiltroFavoritos);
-      document.getElementById("mobBtnFavoritos").addEventListener("click", () => { alternarFiltroFavoritos(); fecharMenuMobile(); });
+      });
 
       document.querySelectorAll("#categoryPills .cat-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -3301,41 +3018,6 @@
         renderizarCards(true);
       });
 
-      let efeitosAtivos = true;
-      function alternarEfeitos() {
-        efeitosAtivos = !efeitosAtivos;
-        document.body.classList.toggle("effects-disabled", !efeitosAtivos);
-
-        const btnDesk = document.getElementById("btnToggleEfeitos");
-        const txtDesk = document.getElementById("txtEfeitos");
-        if (btnDesk) {
-          btnDesk.className = efeitosAtivos ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
-        }
-        if (txtDesk) {
-          txtDesk.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
-        }
-
-        const btnMob = document.getElementById("mobBtnEfeitos");
-        const txtMob = document.getElementById("mobTxtEfeitos");
-        if (btnMob) {
-          btnMob.classList.toggle("active", efeitosAtivos);
-        }
-        if (txtMob) {
-          txtMob.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
-        }
-        if (efeitosAtivos) iniciarRevezamentoBordaDourada(true);
-        else pararRevezamentoBordaDourada();
-      }
-
-      document.getElementById("btnToggleEfeitos").addEventListener("click", alternarEfeitos);
-      const mobBtnEffEl = document.getElementById("mobBtnEfeitos");
-      if (mobBtnEffEl) {
-        mobBtnEffEl.addEventListener("click", () => {
-          alternarEfeitos();
-          fecharMenuMobile();
-        });
-      }
-
       document.getElementById("btnToggleMenu").addEventListener("click", () => {
         const oculto = document.body.classList.toggle("menu-hidden");
         document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
@@ -3343,11 +3025,10 @@
       });
 
       window.addEventListener("resize", () => {
-        if (window.innerWidth > 760 && mobileDropdownPanel.classList.contains("open")) {
-          fecharMenuMobile();
+        if (window.innerWidth > 640 && mobileDropdownPanel.classList.contains("open")) {
+          alternarMenuSuspensoMobile(false);
         }
         if (modoVisualizacao === "carrossel") renderizarCards(true);
-        iniciarRevezamentoBordaDourada(false);
       });
 
       reaplicarTodosOsIcones();
@@ -3356,9 +3037,9 @@
       setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
       renderizarCards(true);
       iniciarAutoPlay();
-      iniciarRevezamentoBordaDourada(true);
       tentarAtivarIconesDoSite();
     })();
   </script>
 </body>
+
 </html>
