@@ -18,16 +18,16 @@
 
   <style>
     :root {
-      --page-max-w: clamp(320px, 96vw, 1560px);
-      --page-pad-y: clamp(8px, 1.4vh, 16px);
-      --page-pad-x: clamp(10px, 2vw, 24px);
-      --page-gap: clamp(8px, 1.2vh, 11px);
+      --page-max-w: clamp(300px, 97vw, 1560px);
+      --page-pad-y: clamp(6px, 1.3vh, 16px);
+      --page-pad-x: clamp(8px, 1.8vw, 24px);
+      --page-gap: clamp(6px, 1.1vh, 11px);
 
-      --card-w: clamp(256px, 19.5vw, 316px);
-      --card-h: clamp(304px, 39vh, 354px);
-      --card-img-h: clamp(110px, 12.1vh, 145px);
-      --card-3d-w: clamp(252px, 23vw, 332px);
-      --card-3d-h: clamp(318px, 41vh, 362px);
+      --card-w: clamp(236px, 19.5vw, 316px);
+      --card-h: clamp(282px, 39vh, 354px);
+      --card-img-h: clamp(92px, 12.1vh, 145px);
+      --card-3d-w: clamp(236px, 23vw, 332px);
+      --card-3d-h: clamp(296px, 41vh, 362px);
 
       --card-turn: 3.2s;
       --card-count: 5;
@@ -151,8 +151,8 @@
     }
 
     .hero-icon-box .ico-svg {
-      width: clamp(18px, 1.8vw, 21px);
-      height: clamp(18px, 1.8vw, 21px);
+      width: clamp(16px, 1.8vw, 21px);
+      height: clamp(16px, 1.8vw, 21px);
       filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.45));
     }
 
@@ -189,7 +189,7 @@
 
     /* ================= BARRA SUPERIOR RECOLHÍVEL ================= */
     .top-navbar-collapse {
-      max-height: clamp(72px, 18vh, 140px);
+      max-height: clamp(64px, 16vh, 130px);
       opacity: 1;
       transform: translateY(0);
       overflow: hidden;
@@ -209,15 +209,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: clamp(6px, 1vw, 10px);
-      padding: clamp(1px, 0.3vh, 3px) 2px;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.8vw, 10px);
+      padding: clamp(1px, 0.25vh, 3px) 2px;
       width: 100%;
     }
 
     .nav-brand-side {
       display: flex;
       align-items: center;
-      gap: clamp(6px, 0.9vw, 10px);
+      gap: clamp(5px, 0.8vw, 10px);
       flex-shrink: 0;
       min-width: 0;
     }
@@ -225,18 +226,18 @@
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: clamp(6px, 0.8vw, 8px);
+      gap: clamp(5px, 0.7vw, 8px);
       text-decoration: none;
       color: #ffffff;
       font-weight: 800;
-      font-size: clamp(15px, 1.5vw, 18px);
+      font-size: clamp(14px, 1.5vw, 18px);
       flex-shrink: 0;
     }
 
     .brand-logo img {
-      height: clamp(26px, 2.8vw, 32px);
+      height: clamp(22px, 2.8vw, 32px);
       width: auto;
-      max-width: clamp(110px, 14vw, 140px);
+      max-width: clamp(92px, 14vw, 140px);
       object-fit: contain;
       display: block;
     }
@@ -244,31 +245,31 @@
     .brand-fallback {
       display: none;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       font-weight: 800;
-      font-size: clamp(15px, 1.5vw, 18px);
+      font-size: clamp(14px, 1.5vw, 18px);
       color: #60a5fa;
     }
 
     .module-pill {
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.6vw, 6px);
-      padding: clamp(3.5px, 0.45vh, 4.5px) clamp(8px, 0.9vw, 11px);
+      gap: clamp(4px, 0.5vw, 6px);
+      padding: clamp(2.5px, 0.4vh, 4.5px) clamp(6px, 0.85vw, 11px);
       border-radius: 999px;
       background: rgba(14, 165, 233, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.38);
       color: #38bdf8;
-      font-size: clamp(8px, 0.82vw, 9.5px);
+      font-size: clamp(7.5px, 0.8vw, 9.5px);
       font-weight: 800;
-      letter-spacing: clamp(0.25px, 0.04vw, 0.4px);
+      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
       text-transform: uppercase;
       white-space: nowrap;
     }
 
     .module-pill .dot {
-      width: clamp(5px, 0.5vw, 6px);
-      height: clamp(5px, 0.5vw, 6px);
+      width: clamp(4.5px, 0.5vw, 6px);
+      height: clamp(4.5px, 0.5vw, 6px);
       border-radius: 50%;
       background: #34d399;
       box-shadow: 0 0 8px #34d399;
@@ -277,14 +278,14 @@
     }
 
     .user-avatar-ring {
-      width: clamp(26px, 2.5vw, 30px);
-      height: clamp(26px, 2.5vw, 30px);
+      width: clamp(24px, 2.5vw, 30px);
+      height: clamp(24px, 2.5vw, 30px);
       border-radius: 50%;
       border: 1.5px solid #38bdf8;
       background: rgba(15, 23, 42, 0.85);
       box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
       color: #7dd3fc;
-      font-size: clamp(9.5px, 0.9vw, 10.5px);
+      font-size: clamp(8.5px, 0.9vw, 10.5px);
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -295,23 +296,23 @@
     .nav-links-side {
       display: flex;
       align-items: center;
-      flex-wrap: nowrap;
-      gap: clamp(3px, 0.45vw, 5px);
+      flex-wrap: wrap;
+      gap: clamp(2px, 0.4vw, 5px);
     }
 
     .top-nav-link {
       text-decoration: none;
       color: #cbd5e1;
-      font-size: clamp(9px, 0.85vw, 10px);
+      font-size: clamp(8px, 0.84vw, 10px);
       font-weight: 700;
-      letter-spacing: clamp(0.2px, 0.03vw, 0.3px);
+      letter-spacing: clamp(0.1px, 0.03vw, 0.3px);
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: clamp(4px, 0.45vw, 5px);
-      padding: clamp(4px, 0.5vh, 5px) clamp(6px, 0.7vw, 8px);
+      gap: clamp(3px, 0.4vw, 5px);
+      padding: clamp(3px, 0.45vh, 5px) clamp(5px, 0.65vw, 8px);
       border: 1px solid transparent;
-      border-radius: clamp(6px, 0.7vw, 8px);
+      border-radius: clamp(5px, 0.6vw, 8px);
       white-space: nowrap;
       transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
@@ -336,8 +337,8 @@
     .btn-back-circle {
       position: relative;
       overflow: hidden;
-      width: clamp(28px, 2.6vw, 32px);
-      height: clamp(28px, 2.6vw, 32px);
+      width: clamp(24px, 2.6vw, 32px);
+      height: clamp(24px, 2.6vw, 32px);
       border-radius: 50%;
       border: 1px solid rgba(56, 189, 248, 0.72);
       background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.94));
@@ -347,7 +348,7 @@
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      font-size: clamp(10px, 0.95vw, 11px);
+      font-size: clamp(9px, 0.95vw, 11px);
       cursor: pointer;
       flex-shrink: 0;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
@@ -387,8 +388,8 @@
     /* ================= HERO BANNER ================= */
     .hero-banner {
       position: relative;
-      border-radius: clamp(12px, 1.4vw, 16px);
-      padding: clamp(11px, 1.5vh, 15px) clamp(13px, 1.8vw, 22px);
+      border-radius: clamp(10px, 1.3vw, 16px);
+      padding: clamp(8px, 1.4vh, 15px) clamp(10px, 1.7vw, 22px);
       background:
         linear-gradient(135deg, rgba(14, 32, 66, 0.82) 0%, rgba(9, 17, 36, 0.86) 55%, rgba(15, 32, 64, 0.80) 100%),
         url('img/Card_dashboard.jpg') center/cover no-repeat;
@@ -400,7 +401,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
-      gap: clamp(8px, 1.1vh, 10px);
+      gap: clamp(6px, 1vh, 10px);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -410,8 +411,8 @@
       position: absolute;
       top: -60px;
       right: -40px;
-      width: clamp(180px, 22vw, 280px);
-      height: clamp(130px, 16vw, 200px);
+      width: clamp(160px, 22vw, 280px);
+      height: clamp(120px, 16vw, 200px);
       background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(37, 99, 235, 0.16) 45%, transparent 72%);
       pointer-events: none;
     }
@@ -421,7 +422,7 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: clamp(10px, 1.4vw, 16px);
+      gap: clamp(6px, 1.2vw, 16px);
       position: relative;
       z-index: 2;
     }
@@ -429,14 +430,15 @@
     .hero-title-row {
       display: flex;
       align-items: flex-start;
-      gap: clamp(10px, 1.2vw, 14px);
-      max-width: clamp(280px, 68vw, 1040px);
+      gap: clamp(7px, 1.1vw, 14px);
+      max-width: clamp(260px, 68vw, 1040px);
+      flex: 1 1 auto;
     }
 
     .hero-icon-box {
-      width: clamp(34px, 3.4vw, 42px);
-      height: clamp(34px, 3.4vw, 42px);
-      border-radius: clamp(9px, 1vw, 12px);
+      width: clamp(30px, 3.4vw, 42px);
+      height: clamp(30px, 3.4vw, 42px);
+      border-radius: clamp(8px, 1vw, 12px);
       background: linear-gradient(145deg, rgba(37, 99, 235, 0.32), rgba(14, 165, 233, 0.22));
       border: 1px solid rgba(125, 211, 252, 0.45);
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -444,7 +446,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(15px, 1.5vw, 18px);
+      font-size: clamp(14px, 1.5vw, 18px);
       flex-shrink: 0;
     }
 
@@ -452,116 +454,117 @@
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: clamp(6px, 0.8vw, 10px);
-      min-height: clamp(26px, 3.2vh, 30px);
-      font-size: clamp(10px, 1vw, 11.5px);
+      gap: clamp(4px, 0.7vw, 10px);
+      min-height: clamp(22px, 3vh, 30px);
+      font-size: clamp(8.5px, 0.98vw, 11.5px);
       font-weight: 700;
-      letter-spacing: 0.15px;
+      letter-spacing: 0.1px;
       color: #fef08a;
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(14px) saturate(150%);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      padding: clamp(4px, 0.6vh, 6px) clamp(10px, 1.3vw, 15px);
-      border-radius: clamp(12px, 2vw, 999px);
-      margin-bottom: clamp(4px, 0.6vh, 6px);
+      padding: clamp(3px, 0.5vh, 6px) clamp(7px, 1.2vw, 15px);
+      border-radius: clamp(8px, 2vw, 999px);
+      margin-bottom: clamp(3px, 0.5vh, 6px);
     }
 
     .hero-greeting-pill .pill-sep { opacity: 0.5; color: #cbd5e1; margin: 0 1px; }
-    .hero-greeting-pill .pill-item { display: inline-flex; align-items: center; gap: clamp(4px, 0.4vw, 5px); }
+    .hero-greeting-pill .pill-item { display: inline-flex; align-items: center; gap: clamp(3px, 0.35vw, 5px); }
     .hero-greeting-pill .pill-temp { color: #7dd3fc; }
     .hero-greeting-pill .pill-clock { color: #6ee7b7; }
 
     .hero-main-title {
-      font-size: clamp(14.5px, 1.5vw, 18px);
+      font-size: clamp(13px, 1.5vw, 18px);
       font-weight: 800;
       letter-spacing: 0.2px;
       color: #ffffff;
       text-transform: uppercase;
+      line-height: 1.15;
     }
 
     .hero-main-title span { color: #38bdf8; }
 
     .hero-subtitle {
-      font-size: clamp(10.5px, 1vw, 11.5px);
+      font-size: clamp(9.2px, 0.98vw, 11.5px);
       color: #cbd5e1;
       margin-top: 2px;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .hero-right-stats {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: clamp(6px, 0.9vw, 10px);
+      gap: clamp(4px, 0.8vw, 10px);
     }
 
     .quick-stat-pill {
-      padding: clamp(6px, 0.9vh, 8px) clamp(10px, 1.2vw, 14px);
-      border-radius: clamp(9px, 1vw, 12px);
+      padding: clamp(4px, 0.75vh, 8px) clamp(7px, 1.15vw, 14px);
+      border-radius: clamp(7px, 1vw, 12px);
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(14px) saturate(150%);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      min-width: clamp(92px, 9.5vw, 114px);
+      min-width: clamp(72px, 9vw, 114px);
     }
 
     .quick-stat-pill small {
       display: block;
-      font-size: clamp(8px, 0.78vw, 9px);
+      font-size: clamp(7px, 0.75vw, 9px);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       color: #cbd5e1;
     }
 
     .quick-stat-pill strong {
       display: block;
-      font-size: clamp(11px, 1.1vw, 12.5px);
+      font-size: clamp(9.5px, 1.05vw, 12.5px);
       font-weight: 800;
       color: #ffffff;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .hero-actions-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: clamp(6px, 0.7vw, 8px);
-      padding-top: clamp(6px, 0.9vh, 8px);
+      gap: clamp(4px, 0.65vw, 8px);
+      padding-top: clamp(5px, 0.8vh, 8px);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
       z-index: 2;
     }
 
     .live-badge {
-      height: clamp(27px, 3.2vh, 29px);
-      padding: 0 clamp(9px, 1vw, 12px);
-      border-radius: clamp(7px, 0.7vw, 8px);
+      height: clamp(24px, 3vh, 29px);
+      padding: 0 clamp(7px, 0.95vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.38);
       color: #34d399;
-      font-size: clamp(9.5px, 0.9vw, 10.5px);
+      font-size: clamp(8.5px, 0.88vw, 10.5px);
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.5vw, 6px);
+      gap: clamp(4px, 0.45vw, 6px);
     }
 
     .hero-btn {
-      height: clamp(27px, 3.2vh, 29px);
-      padding: 0 clamp(9px, 1vw, 12px);
-      border-radius: clamp(7px, 0.7vw, 8px);
-      font-size: clamp(9px, 0.88vw, 10px);
+      height: clamp(24px, 3vh, 29px);
+      padding: 0 clamp(7px, 0.95vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      font-size: clamp(8px, 0.86vw, 10px);
       font-weight: 800;
-      letter-spacing: clamp(0.25px, 0.04vw, 0.4px);
+      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.5vw, 6px);
+      gap: clamp(3.5px, 0.45vw, 6px);
       text-decoration: none;
       transition: all 0.2s ease;
     }
@@ -625,9 +628,9 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: clamp(8px, 1vw, 10px);
-      padding: clamp(7px, 1vh, 8px) clamp(10px, 1.3vw, 14px);
-      border-radius: clamp(10px, 1.2vw, 13px);
+      gap: clamp(5px, 0.9vw, 10px);
+      padding: clamp(5px, 0.85vh, 8px) clamp(8px, 1.2vw, 14px);
+      border-radius: clamp(8px, 1.1vw, 13px);
       background: rgba(13, 19, 34, 0.76);
       border: 1px solid rgba(255, 255, 255, 0.09);
       backdrop-filter: blur(16px);
@@ -638,22 +641,22 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: clamp(5px, 0.6vw, 6px);
+      gap: clamp(3.5px, 0.55vw, 6px);
     }
 
     .cat-btn {
-      height: clamp(26px, 3.2vh, 28px);
-      padding: 0 clamp(9px, 1vw, 11px);
-      border-radius: clamp(7px, 0.7vw, 8px);
+      height: clamp(23px, 2.9vh, 28px);
+      padding: 0 clamp(7px, 0.95vw, 11px);
+      border-radius: clamp(6px, 0.7vw, 8px);
       border: 1px solid rgba(255, 255, 255, 0.10);
       background: rgba(6, 10, 20, 0.72);
       color: #94a3b8;
-      font-size: clamp(9.5px, 0.92vw, 10.5px);
+      font-size: clamp(8.5px, 0.9vw, 10.5px);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.5vw, 6px);
+      gap: clamp(4px, 0.45vw, 6px);
       transition: all 0.2s ease;
     }
 
@@ -667,29 +670,29 @@
 
     .search-box-wrap {
       position: relative;
-      min-width: clamp(200px, 24vw, 240px);
-      flex: 0 1 clamp(260px, 28vw, 340px);
+      min-width: clamp(160px, 22vw, 240px);
+      flex: 0 1 clamp(220px, 28vw, 340px);
     }
 
     .search-box-wrap .search-ico {
       position: absolute;
-      left: clamp(9px, 1vw, 11px);
+      left: clamp(8px, 0.95vw, 11px);
       top: 50%;
       transform: translateY(-50%);
       color: #38bdf8;
-      font-size: clamp(11.5px, 1.1vw, 12.5px);
+      font-size: clamp(10.5px, 1.05vw, 12.5px);
       pointer-events: none;
     }
 
     .search-input {
       width: 100%;
-      height: clamp(28px, 3.4vh, 31px);
-      padding: 0 clamp(10px, 1vw, 12px) 0 clamp(28px, 2.8vw, 32px);
-      border-radius: clamp(7px, 0.7vw, 8px);
+      height: clamp(25px, 3.1vh, 31px);
+      padding: 0 clamp(8px, 1vw, 12px) 0 clamp(24px, 2.6vw, 32px);
+      border-radius: clamp(6px, 0.7vw, 8px);
       background: rgba(5, 10, 22, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.30);
       color: #f8fafc;
-      font-size: clamp(11px, 1vw, 12px);
+      font-size: clamp(10px, 0.98vw, 12px);
       outline: none;
     }
 
@@ -701,18 +704,18 @@
     /* ================= CARROSSEL / GRADE ================= */
     .carousel-shell {
       position: relative;
-      border-radius: clamp(12px, 1.4vw, 16px);
+      border-radius: clamp(10px, 1.3vw, 16px);
       background: rgba(10, 16, 30, 0.65);
       border: 1px solid rgba(56, 189, 248, 0.24);
-      padding: clamp(10px, 1.4vh, 13px) clamp(11px, 1.6vw, 18px);
+      padding: clamp(8px, 1.2vh, 13px) clamp(9px, 1.5vw, 18px);
       backdrop-filter: blur(16px);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
       flex: 1 1 auto;
-      min-height: clamp(340px, 44vh, 392px);
+      min-height: clamp(304px, 42vh, 392px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(8px, 1vh, 10px);
+      gap: clamp(6px, 0.9vh, 10px);
     }
 
     .carousel-header-bar {
@@ -720,46 +723,46 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: clamp(6px, 0.8vw, 8px);
+      gap: clamp(4px, 0.7vw, 8px);
       flex-shrink: 0;
     }
 
     .carousel-status-label {
-      font-size: clamp(9.5px, 0.95vw, 11px);
+      font-size: clamp(8.5px, 0.92vw, 11px);
       font-weight: 800;
-      letter-spacing: clamp(0.3px, 0.04vw, 0.5px);
+      letter-spacing: clamp(0.2px, 0.04vw, 0.5px);
       text-transform: uppercase;
       color: #7dd3fc;
       display: inline-flex;
       align-items: center;
-      gap: clamp(6px, 0.7vw, 8px);
+      gap: clamp(4px, 0.6vw, 8px);
     }
 
     .kbd-hint {
-      font-size: clamp(8.5px, 0.82vw, 9.5px);
+      font-size: clamp(8px, 0.8vw, 9.5px);
       font-weight: 600;
       color: #94a3b8;
       text-transform: none;
       letter-spacing: 0.2px;
-      padding: 2px clamp(6px, 0.7vw, 8px);
+      padding: 2px clamp(5px, 0.65vw, 8px);
       border-radius: 6px;
       background: rgba(15, 23, 42, 0.72);
       border: 1px solid rgba(148, 163, 184, 0.22);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .carousel-nav-controls {
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.6vw, 7px);
+      gap: clamp(4px, 0.55vw, 7px);
     }
 
     .carousel-arrow {
-      width: clamp(28px, 2.6vw, 30px);
-      height: clamp(28px, 2.6vw, 30px);
-      border-radius: clamp(7px, 0.8vw, 9px);
+      width: clamp(24px, 2.5vw, 30px);
+      height: clamp(24px, 2.5vw, 30px);
+      border-radius: clamp(6px, 0.75vw, 9px);
       border: 1px solid rgba(56, 189, 248, 0.38);
       background: rgba(15, 23, 42, 0.85);
       color: #e0f2fe;
@@ -778,8 +781,8 @@
 
     .cards-track {
       display: grid;
-      grid-template-columns: repeat(4, minmax(clamp(235px, 20vw, 272px), var(--card-w)));
-      gap: clamp(12px, 1.5vw, 18px);
+      grid-template-columns: repeat(4, minmax(clamp(220px, 20vw, 272px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 18px);
       justify-content: center;
       align-items: center;
       align-content: center;
@@ -805,14 +808,14 @@
 
     @media (max-width: 1180px) {
       .cards-track {
-        grid-template-columns: repeat(2, minmax(clamp(240px, 40vw, 300px), var(--card-w)));
+        grid-template-columns: repeat(2, minmax(clamp(225px, 40vw, 300px), var(--card-w)));
       }
     }
 
     .cards-track.grid-mode {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(clamp(245px, 26vw, 272px), var(--card-w)));
-      gap: clamp(12px, 1.5vw, 18px);
+      grid-template-columns: repeat(auto-fit, minmax(clamp(225px, 26vw, 272px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 18px);
       justify-content: center;
       align-items: stretch;
       align-content: start;
@@ -824,9 +827,9 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      min-height: clamp(336px, 44vh, 392px);
+      min-height: clamp(304px, 42vh, 392px);
       overflow: hidden;
-      padding: clamp(8px, 1.2vh, 12px) 0;
+      padding: clamp(6px, 1vh, 12px) 0;
       touch-action: pan-y;
     }
 
@@ -939,7 +942,7 @@
       --edge-c: #bae6fd;
       --relay-delay: 0s;
       position: relative;
-      border-radius: clamp(13px, 1.4vw, 16px);
+      border-radius: clamp(11px, 1.3vw, 16px);
       background: linear-gradient(160deg, rgba(17, 35, 68, 0.46) 0%, rgba(7, 15, 32, 0.58) 100%);
       backdrop-filter: blur(22px) saturate(155%);
       -webkit-backdrop-filter: blur(22px) saturate(155%);
@@ -962,7 +965,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: clamp(13px, 1.4vw, 16px);
+      border-radius: clamp(11px, 1.3vw, 16px);
       padding: 2.5px;
       background: conic-gradient(
         from var(--sweep-angle),
@@ -1003,20 +1006,20 @@
     .card-body {
       position: relative;
       z-index: 2;
-      padding: clamp(10px, 1.2vw, 13px) clamp(12px, 1.4vw, 15px) clamp(11px, 1.3vw, 14px);
-      border-radius: clamp(12px, 1.3vw, 15px);
+      padding: clamp(8px, 1.1vw, 13px) clamp(10px, 1.3vw, 15px) clamp(9px, 1.2vw, 14px);
+      border-radius: clamp(10px, 1.2vw, 15px);
       height: 100%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(5px, 0.7vh, 7px);
+      gap: clamp(4px, 0.6vh, 7px);
     }
 
     .card-img-banner {
       position: relative;
       width: 100%;
       height: var(--card-img-h);
-      border-radius: clamp(8px, 0.9vw, 10px);
+      border-radius: clamp(7px, 0.85vw, 10px);
       background-size: cover;
       background-position: center;
       border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1026,18 +1029,18 @@
 
     .card-badge-tag {
       position: absolute;
-      top: 7px;
-      left: 7px;
+      top: 6px;
+      left: 6px;
       z-index: 2;
-      padding: 2.5px clamp(6px, 0.8vw, 8px);
-      border-radius: 6px;
-      font-size: clamp(7.5px, 0.75vw, 8.5px);
+      padding: 2px clamp(5px, 0.75vw, 8px);
+      border-radius: 5px;
+      font-size: clamp(7px, 0.74vw, 8.5px);
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       background: rgba(14, 165, 233, 0.88);
       border: 1px solid rgba(186, 230, 253, 0.65);
       color: #ffffff;
@@ -1058,16 +1061,16 @@
 
     .btn-fav-card {
       position: absolute;
-      top: 7px;
-      right: 7px;
+      top: 6px;
+      right: 6px;
       z-index: 2;
-      width: clamp(24px, 2.4vw, 26px);
-      height: clamp(24px, 2.4vw, 26px);
-      border-radius: 6px;
+      width: clamp(22px, 2.3vw, 26px);
+      height: clamp(22px, 2.3vw, 26px);
+      border-radius: 5px;
       border: 1px solid rgba(255, 255, 255, 0.25);
       background: rgba(5, 10, 22, 0.72);
       color: #cbd5e1;
-      font-size: clamp(10px, 1vw, 11px);
+      font-size: clamp(9.5px, 0.95vw, 11px);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -1083,18 +1086,18 @@
     }
 
     .card-title-txt {
-      font-size: clamp(12px, 1.25vw, 13.5px);
+      font-size: clamp(11px, 1.2vw, 13.5px);
       font-weight: 800;
       color: #ffffff;
-      letter-spacing: 0.25px;
+      letter-spacing: 0.2px;
       text-transform: uppercase;
     }
 
     .card-desc-txt {
-      font-size: clamp(10px, 0.98vw, 11px);
-      line-height: 1.35;
+      font-size: clamp(9.2px, 0.95vw, 11px);
+      line-height: 1.3;
       color: #cbd5e1;
-      margin-top: 2px;
+      margin-top: 1px;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -1104,19 +1107,19 @@
     .kpi-pills-row {
       display: flex;
       align-items: center;
-      gap: clamp(5px, 0.6vw, 6px);
+      gap: clamp(4px, 0.5vw, 6px);
       flex-wrap: wrap;
     }
 
     .kpi-pill-item {
       display: inline-flex;
       align-items: center;
-      gap: clamp(4px, 0.45vw, 5px);
-      padding: 2.5px clamp(6px, 0.7vw, 8px);
-      border-radius: 6px;
+      gap: clamp(3px, 0.4vw, 5px);
+      padding: 2px clamp(5px, 0.65vw, 8px);
+      border-radius: 5px;
       background: rgba(6, 16, 36, 0.68);
       border: 1px solid rgba(56, 189, 248, 0.25);
-      font-size: clamp(8.5px, 0.85vw, 9.5px);
+      font-size: clamp(8px, 0.82vw, 9.5px);
       font-weight: 700;
       color: #e2e8f0;
     }
@@ -1127,38 +1130,38 @@
     .card-actions-stack {
       display: flex;
       flex-direction: column;
-      gap: clamp(4px, 0.5vh, 5px);
+      gap: clamp(3.5px, 0.45vh, 5px);
       margin-top: auto;
     }
 
     .acessar-line {
       display: flex;
       align-items: center;
-      gap: clamp(5px, 0.6vw, 6px);
+      gap: clamp(4px, 0.55vw, 6px);
       width: 100%;
-      height: clamp(29px, 3.4vh, 31px);
+      height: clamp(26px, 3.2vh, 31px);
     }
 
     .btn-primary-card {
       flex: 1 1 auto;
       width: 100%;
-      height: clamp(29px, 3.4vh, 31px);
-      min-height: clamp(29px, 3.4vh, 31px);
-      max-height: clamp(29px, 3.4vh, 31px);
-      padding: 0 clamp(10px, 1.1vw, 12px);
-      border-radius: clamp(7px, 0.7vw, 8px);
+      height: clamp(26px, 3.2vh, 31px);
+      min-height: clamp(26px, 3.2vh, 31px);
+      max-height: clamp(26px, 3.2vh, 31px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
       border: 1px solid rgba(56, 189, 248, 0.58);
       background: linear-gradient(180deg, rgba(14, 165, 233, 0.32) 0%, rgba(2, 132, 199, 0.20) 100%);
       color: #ffffff;
-      font-size: clamp(9px, 0.88vw, 10px);
+      font-size: clamp(8px, 0.86vw, 10px);
       font-weight: 800;
-      letter-spacing: clamp(0.35px, 0.05vw, 0.5px);
+      letter-spacing: clamp(0.25px, 0.04vw, 0.5px);
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: clamp(5px, 0.5vw, 6px);
+      gap: clamp(4px, 0.45vw, 6px);
       transition: all 0.2s ease;
     }
 
@@ -1170,25 +1173,25 @@
     }
 
     .btn-glass-card {
-      flex: 0 0 clamp(27px, 3.2vh, 29px);
+      flex: 0 0 clamp(24px, 3vh, 29px);
       width: 100%;
-      height: clamp(27px, 3.2vh, 29px);
-      min-height: clamp(27px, 3.2vh, 29px);
-      max-height: clamp(27px, 3.2vh, 29px);
-      padding: 0 clamp(10px, 1.1vw, 12px);
-      border-radius: clamp(7px, 0.7vw, 8px);
+      height: clamp(24px, 3vh, 29px);
+      min-height: clamp(24px, 3vh, 29px);
+      max-height: clamp(24px, 3vh, 29px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
       border: 1px solid rgba(147, 197, 253, 0.28);
       background: rgba(15, 29, 58, 0.52);
       color: #e2e8f0;
-      font-size: clamp(8.5px, 0.85vw, 9.5px);
+      font-size: clamp(7.8px, 0.82vw, 9.5px);
       font-weight: 800;
-      letter-spacing: clamp(0.35px, 0.05vw, 0.5px);
+      letter-spacing: clamp(0.25px, 0.04vw, 0.5px);
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.2s ease;
     }
 
@@ -1199,16 +1202,16 @@
     }
 
     .btn-info-aba {
-      width: clamp(29px, 3.4vh, 31px);
-      height: clamp(29px, 3.4vh, 31px);
-      min-height: clamp(29px, 3.4vh, 31px);
-      max-height: clamp(29px, 3.4vh, 31px);
+      width: clamp(26px, 3.2vh, 31px);
+      height: clamp(26px, 3.2vh, 31px);
+      min-height: clamp(26px, 3.2vh, 31px);
+      max-height: clamp(26px, 3.2vh, 31px);
       flex-shrink: 0;
       background: rgba(6, 18, 42, 0.78);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: clamp(7px, 0.7vw, 8px);
+      border-radius: clamp(6px, 0.7vw, 8px);
       color: #38bdf8;
-      font-size: clamp(12px, 1.15vw, 13px);
+      font-size: clamp(11px, 1.1vw, 13px);
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -1230,14 +1233,14 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: clamp(5px, 0.6vw, 6px);
-      margin-top: 2px;
+      gap: clamp(4px, 0.55vw, 6px);
+      margin-top: 1px;
       flex-shrink: 0;
     }
 
     .p-dot {
-      width: clamp(6px, 0.7vw, 7px);
-      height: clamp(6px, 0.7vw, 7px);
+      width: clamp(5.5px, 0.65vw, 7px);
+      height: clamp(5.5px, 0.65vw, 7px);
       border-radius: 999px;
       border: none;
       background: rgba(148, 163, 184, 0.35);
@@ -1246,7 +1249,7 @@
     }
 
     .p-dot.active {
-      width: clamp(20px, 2.2vw, 24px);
+      width: clamp(16px, 2vw, 24px);
       background: #38bdf8;
       box-shadow: 0 0 10px #38bdf8;
     }
@@ -1268,17 +1271,17 @@
       top: 0;
       right: -105%;
       width: 100%;
-      max-width: clamp(300px, 88vw, 410px);
+      max-width: clamp(280px, 90vw, 410px);
       height: 100vh;
       height: 100dvh;
       z-index: 9995;
       background: linear-gradient(170deg, rgba(13, 22, 42, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
       border-left: 1px solid rgba(56, 189, 248, 0.38);
       box-shadow: -16px 0 42px rgba(0, 0, 0, 0.75);
-      padding: clamp(16px, 2.4vw, 22px);
+      padding: clamp(12px, 2vw, 22px);
       display: flex;
       flex-direction: column;
-      gap: clamp(11px, 1.5vh, 14px);
+      gap: clamp(8px, 1.3vh, 14px);
       transition: right 0.3s ease;
       overflow-y: auto;
     }
@@ -1289,16 +1292,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: clamp(10px, 1.3vh, 12px);
+      padding-bottom: clamp(8px, 1.2vh, 12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .details-drawer-top h3 { font-size: clamp(14.5px, 1.5vw, 16.5px); font-weight: 800; color: #ffffff; }
+    .details-drawer-top h3 { font-size: clamp(13.5px, 1.45vw, 16.5px); font-weight: 800; color: #ffffff; }
 
     .details-drawer-close {
-      width: clamp(30px, 3vw, 32px);
-      height: clamp(30px, 3vw, 32px);
-      border-radius: 9px;
+      width: clamp(26px, 2.8vw, 32px);
+      height: clamp(26px, 2.8vw, 32px);
+      border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(15, 23, 42, 0.8);
       color: #e2e8f0;
@@ -1308,30 +1311,30 @@
       justify-content: center;
     }
 
-    .details-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 1vw, 10px); }
+    .details-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 0.9vw, 10px); }
 
     .details-meta-box {
-      padding: clamp(8px, 1.1vw, 10px) clamp(10px, 1.2vw, 12px);
-      border-radius: 10px;
+      padding: clamp(6px, 0.95vh, 10px) clamp(8px, 1.1vw, 12px);
+      border-radius: 9px;
       background: rgba(5, 10, 22, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .details-meta-box small {
       display: block;
-      font-size: clamp(8.5px, 0.85vw, 9.5px);
+      font-size: clamp(7.5px, 0.8vw, 9.5px);
       color: #94a3b8;
       text-transform: uppercase;
       font-weight: 700;
     }
 
-    .details-meta-box strong { display: block; font-size: clamp(11px, 1.1vw, 12px); color: #f8fafc; margin-top: 3px; }
+    .details-meta-box strong { display: block; font-size: clamp(10px, 1.05vw, 12px); color: #f8fafc; margin-top: 2px; }
 
     .details-sublist {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: clamp(6px, 0.9vh, 8px);
+      gap: clamp(5px, 0.8vh, 8px);
       overflow-y: auto;
       max-height: 44vh;
     }
@@ -1340,11 +1343,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: clamp(8px, 1.1vh, 10px) clamp(10px, 1.2vw, 12px);
-      border-radius: 10px;
+      padding: clamp(6px, 0.95vh, 10px) clamp(8px, 1.1vw, 12px);
+      border-radius: 9px;
       background: rgba(15, 23, 42, 0.75);
       border: 1px solid rgba(56, 189, 248, 0.22);
-      font-size: clamp(10.5px, 1vw, 11.5px);
+      font-size: clamp(9.5px, 0.95vw, 11.5px);
       font-weight: 600;
       color: #e2e8f0;
     }
@@ -1356,90 +1359,130 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: clamp(8px, 1vw, 10px);
-      font-size: clamp(10px, 1vw, 11.5px);
+      gap: clamp(5px, 0.85vw, 10px);
+      font-size: clamp(8.8px, 0.95vw, 11.5px);
       color: #94a3b8;
       flex-shrink: 0;
     }
 
-    .footer-system-text { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(6px, 0.8vw, 8px); color: #94a3b8; }
+    .footer-system-text { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); color: #94a3b8; }
     .footer-system-text strong { color: #f8fafc; font-weight: 700; }
-    .footer-right-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(6px, 0.8vw, 8px); }
+    .footer-right-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); }
 
     .btn-footer-support {
-      height: clamp(26px, 3vh, 28px);
-      padding: 0 clamp(10px, 1.1vw, 12px);
+      height: clamp(22px, 2.8vh, 28px);
+      padding: 0 clamp(8px, 1vw, 12px);
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #cbd5e1;
-      font-size: clamp(10px, 0.95vw, 11px);
+      font-size: clamp(8.5px, 0.9vw, 11px);
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.5vw, 6px);
+      gap: clamp(4px, 0.45vw, 6px);
       transition: all 0.2s ease;
     }
 
     .btn-footer-support:hover { border-color: #38bdf8; color: #ffffff; background: rgba(56, 189, 248, 0.14); }
 
     .btn-footer-sair {
-      height: clamp(26px, 3vh, 28px);
-      padding: 0 clamp(10px, 1.1vw, 12px);
+      height: clamp(22px, 2.8vh, 28px);
+      padding: 0 clamp(8px, 1vw, 12px);
       border-radius: 999px;
       background: rgba(239, 68, 68, 0.14);
       border: 1px solid rgba(248, 113, 113, 0.35);
       color: #fca5a5;
-      font-size: clamp(10px, 0.95vw, 11px);
+      font-size: clamp(8.5px, 0.9vw, 11px);
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: clamp(5px, 0.5vw, 6px);
+      gap: clamp(4px, 0.45vw, 6px);
       transition: all 0.2s ease;
     }
 
     .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
 
-    /* ================= AJUSTES RESPONSIVOS TABLET E MOBILE ================= */
+    /* ================= VERSÃO MOBILE ENXUTA (MAIS ITENS POR LINHA) ================= */
     @media (max-width: 1180px) {
-      .top-navbar { flex-wrap: wrap; }
-      .nav-links-side { flex-wrap: wrap; width: 100%; justify-content: flex-end; }
+      .cards-track {
+        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
+      }
     }
 
-    @media (max-width: 820px) {
-      .nav-brand-side { width: 100%; justify-content: space-between; }
-      .nav-links-side {
-        width: 100%;
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        padding-bottom: 2px;
-        -webkit-overflow-scrolling: touch;
-      }
-      .nav-links-side::-webkit-scrollbar { height: 3px; }
-      .search-box-wrap { min-width: 0; width: 100%; flex: 1 1 100%; }
+    @media (max-width: 900px) {
+      .top-navbar { gap: clamp(3px, 0.6vw, 6px); }
+      .nav-brand-side { gap: clamp(4px, 0.7vw, 6px); }
+      .nav-links-side { gap: clamp(2px, 0.35vw, 3px); }
+      .top-nav-link { padding: 3px clamp(4px, 0.8vw, 6px); font-size: clamp(7.5px, 1.45vw, 9px); }
       .kbd-hint { display: none; }
     }
 
     @media (max-width: 760px) {
       .cards-track.mode-3d .card-3d-wrap {
-        width: clamp(248px, 74vw, 284px);
-        min-width: clamp(248px, 74vw, 284px);
-        max-width: clamp(248px, 74vw, 284px);
+        width: clamp(228px, 68vw, 272px);
+        min-width: clamp(228px, 68vw, 272px);
+        max-width: clamp(228px, 68vw, 272px);
       }
-      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-62%, 0, 0) scale(0.78); }
-      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(62%, 0, 0) scale(0.78); }
+      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-64%, 0, 0) scale(0.76); }
+      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(64%, 0, 0) scale(0.76); }
     }
 
-    @media (max-width: 560px) {
-      .hero-btn-menu-toggle { margin-left: 0; }
-      .quick-stat-pill { min-width: 0; flex: 1 1 calc(33.33% - 8px); }
-      .cards-track, .cards-track.grid-mode { grid-template-columns: 1fr; }
-      .cards-track .card-3d-wrap { max-width: 100%; }
-      .cards-track.mode-3d .card-3d-wrap.slot-left,
-      .cards-track.mode-3d .card-3d-wrap.slot-right { opacity: 0.16; }
+    @media (max-width: 640px) {
+      .hero-top-split { align-items: flex-start; gap: clamp(5px, 1vw, 8px); }
+      .hero-right-stats { width: 100%; gap: clamp(4px, 0.9vw, 6px); }
+      .quick-stat-pill {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: clamp(3.5px, 0.6vh, 5px) clamp(5px, 1.2vw, 8px);
+      }
+      .hero-actions-row { gap: clamp(3px, 0.7vw, 5px); }
+      .hero-btn, .live-badge {
+        padding: 0 clamp(5.5px, 1.2vw, 8px);
+        font-size: clamp(7.4px, 1.8vw, 8.8px);
+        height: clamp(22px, 2.8vh, 25px);
+      }
+      .hero-btn-menu-toggle { margin-left: auto; }
+      .filter-toolbar { gap: clamp(4px, 0.8vw, 6px); }
+      .category-pills { flex: 1 1 auto; gap: clamp(3px, 0.6vw, 4px); }
+      .cat-btn {
+        padding: 0 clamp(5.5px, 1.2vw, 8px);
+        font-size: clamp(7.6px, 1.85vw, 9px);
+        height: clamp(22px, 2.8vh, 25px);
+      }
+      .search-box-wrap { flex: 1 1 clamp(130px, 34vw, 190px); min-width: clamp(120px, 30vw, 160px); }
+      .cards-track, .cards-track.grid-mode {
+        grid-template-columns: repeat(2, minmax(clamp(142px, 44vw, 220px), 1fr));
+        gap: clamp(6px, 1.4vw, 10px);
+      }
+      .cards-track .card-3d-wrap,
+      .cards-track.grid-mode .card-3d-wrap {
+        max-width: 100%;
+        height: clamp(256px, 34vh, 292px);
+        min-height: clamp(256px, 34vh, 292px);
+        max-height: clamp(256px, 34vh, 292px);
+      }
+      .card-img-banner { height: clamp(74px, 10vh, 96px); }
+      .ellca-official-footer { font-size: clamp(7.8px, 1.85vw, 9.5px); }
+      .btn-footer-support, .btn-footer-sair {
+        height: clamp(20px, 2.5vh, 24px);
+        padding: 0 clamp(6px, 1.3vw, 9px);
+        font-size: clamp(7.5px, 1.8vw, 9px);
+      }
+    }
+
+    @media (max-width: 400px) {
+      .cards-track, .cards-track.grid-mode {
+        grid-template-columns: 1fr;
+      }
+      .cards-track .card-3d-wrap,
+      .cards-track.grid-mode .card-3d-wrap {
+        height: clamp(244px, 33vh, 276px);
+        min-height: clamp(244px, 33vh, 276px);
+        max-height: clamp(244px, 33vh, 276px);
+      }
     }
   </style>
 </head>
@@ -2195,7 +2238,8 @@
       }
 
       function obterQtdVisivelCarrossel() {
-        if (window.innerWidth <= 560) return 1;
+        if (window.innerWidth <= 400) return 1;
+        if (window.innerWidth <= 640) return 2;
         if (window.innerWidth <= 1180) return 2;
         return 4;
       }
