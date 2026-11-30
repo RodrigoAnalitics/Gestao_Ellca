@@ -1123,9 +1123,7 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      animation:
-        paletteCycle360 48s steps(1, end) infinite,
-        cardGlowRelay var(--cycle-total) linear var(--relay-delay) infinite;
+      animation: paletteCycle360 48s steps(1, end) infinite;
     }
 
     .card-surface::before {
@@ -1149,9 +1147,23 @@
       opacity: 0;
       pointer-events: none;
       z-index: 4;
-      animation:
-        borderSweepContinuous var(--card-turn) linear infinite,
-        borderBeamRelay var(--cycle-total) linear var(--relay-delay) infinite;
+      animation: none;
+    }
+
+    .card-surface.beam-active {
+      opacity: 1;
+      background: linear-gradient(160deg, rgba(56, 42, 14, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
+      border-color: rgba(250, 204, 21, 0.82);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.70),
+        0 0 32px rgba(250, 204, 21, 0.34),
+        0 0 14px rgba(253, 224, 71, 0.25),
+        inset 0 1px 0 rgba(254, 249, 195, 0.32);
+    }
+
+    .card-surface.beam-active::before {
+      opacity: 1;
+      animation: borderSweepContinuous var(--card-turn) linear infinite;
     }
 
     .card-surface:hover {
@@ -2811,6 +2823,8 @@
             });
           });
         }
+
+        sincronizarFeixeExclusivo();
       }
 
       function vincularEventosCards() {
@@ -2941,10 +2955,54 @@
         }
       }, { passive: true });
 
+      let indiceFeixeAtivo = 0;
+      let timerFeixeExclusivo = null;
+
+      function obterAlvosFeixeValidos() {
+        if (modoVisualizacao === "3d") {
+          const centerSurface = cardsWrapper.querySelector(".card-3d-wrap.slot-center:not(.sem-acesso) .card-surface");
+          return centerSurface ? [centerSurface] : [];
+        }
+        return Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap:not(.sem-acesso):not(.slot-hidden) .card-surface"));
+      }
+
+      function aplicarFeixeEmApenasUmCard(idxAlvo) {
+        const todasSuperficies = Array.from(cardsWrapper.querySelectorAll(".card-surface"));
+        todasSuperficies.forEach(s => s.classList.remove("beam-active"));
+
+        const alvos = obterAlvosFeixeValidos();
+        if (alvos.length === 0) return;
+
+        const idxSeguro = ((idxAlvo % alvos.length) + alvos.length) % alvos.length;
+        indiceFeixeAtivo = idxSeguro;
+        alvos[idxSeguro].classList.add("beam-active");
+      }
+
+      function sincronizarFeixeExclusivo() {
+        clearInterval(timerFeixeExclusivo);
+        const alvos = obterAlvosFeixeValidos();
+        if (alvos.length === 0) return;
+
+        indiceFeixeAtivo = 0;
+        aplicarFeixeEmApenasUmCard(indiceFeixeAtivo);
+
+        if (alvos.length > 1 && autoPlayAtivo && !document.hidden) {
+          timerFeixeExclusivo = setInterval(() => {
+            if (!autoPlayAtivo || document.hidden) return;
+            const atuais = obterAlvosFeixeValidos();
+            if (atuais.length <= 1) return;
+            indiceFeixeAtivo = (indiceFeixeAtivo + 1) % atuais.length;
+            aplicarFeixeEmApenasUmCard(indiceFeixeAtivo);
+          }, Math.round(PASSO_LUZ_SEG * 1000));
+        }
+      }
+
       function iniciarAutoPlay() {
         clearInterval(timerCarrossel);
+        clearInterval(timerFeixeExclusivo);
         document.body.classList.toggle("glow-paused", !autoPlayAtivo);
         if (!autoPlayAtivo || document.hidden) return;
+        sincronizarFeixeExclusivo();
         if (modoVisualizacao === "carrossel" || modoVisualizacao === "3d") {
           const qtdVisivelAtual = modoVisualizacao === "3d" ? 1 : Math.max(1, obterQtdVisivelCarrossel());
           const intervaloMs = modoVisualizacao === "3d"
@@ -2980,6 +3038,7 @@
       document.addEventListener("visibilitychange", () => {
         if (document.hidden) {
           clearInterval(timerCarrossel);
+          clearInterval(timerFeixeExclusivo);
         } else if (autoPlayAtivo) {
           iniciarAutoPlay();
         }
