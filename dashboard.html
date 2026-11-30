@@ -1761,7 +1761,7 @@
       <header class="top-navbar">
         <div class="nav-brand-side">
           <!-- Logotipo principal com fallback textual caso a imagem falhe -->
-          <a href="index.html" class="brand-logo" title="ELLCA">
+          <a href="#" class="brand-logo" title="ELLCA">
             <img src="img/logo_ellca.png" alt="Logo ELLCA"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
@@ -1788,12 +1788,12 @@
 
         <!-- Menu de navegação horizontal completo para desktop -->
         <nav class="nav-links-side" aria-label="Menu do Portal">
-          <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
-          <a href="dashboard.html" class="top-nav-link active" data-svg="pie">DASHBOARD</a>
-          <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
-          <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
-          <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
-          <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+          <a href="#" class="top-nav-link" data-svg="home">HOME</a>
+          <a href="#" class="top-nav-link active" data-svg="pie">DASHBOARD</a>
+          <a href="#" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+          <a href="#" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="#" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+          <a href="#" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
           <button type="button" class="btn-back-circle" id="btnVoltarDash" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
         </nav>
       </header>
@@ -1806,12 +1806,12 @@
     <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
       <div class="mobile-dd-section-title">Navegação do Portal</div>
       <div class="mobile-dd-nav-grid">
-        <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
-        <a href="dashboard.html" class="top-nav-link active" data-svg="pie">DASHBOARD</a>
-        <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
-        <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
-        <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
-        <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+        <a href="#" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="#" class="top-nav-link active" data-svg="pie">DASHBOARD</a>
+        <a href="#" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="#" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="#" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="#" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
       </div>
 
       <div class="mobile-dd-section-title">Modo de Exibição</div>
@@ -1954,7 +1954,7 @@
     <div class="details-meta-grid">
       <div class="details-meta-box"><small>Categoria</small><strong id="drawerModCat">OPERACIONAL</strong></div>
       <div class="details-meta-box"><small>Indicador</small><strong id="drawerModKpi">Ativo</strong></div>
-      <div class="details-meta-box"><small>Rota</small><strong id="drawerModRota">painel_produtividade.html</strong></div>
+      <div class="details-meta-box"><small>Rota</small><strong id="drawerModRota">#</strong></div>
       <div class="details-meta-box"><small>Permissão</small><strong id="drawerModPerm">AUTORIZADO</strong></div>
     </div>
     <div style="font-size:10px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">
@@ -2134,7 +2134,7 @@
         "Fernanda Dantas": ["infraestrutura"]
       };
 
-      const PAINÉIS_DASHBOARD = [
+      const PAINEIS_DASHBOARD = [
         {
           key: "produtividade",
           setor: "produtividade",
@@ -2146,12 +2146,12 @@
           titulo: "PRODUTIVIDADE E METAS",
           desc: "Acompanhamento de entregas, rendimento por frente de trabalho e aderência às metas diárias.",
           kpiResumo: "+18% · Diário",
-          url: "painel_produtividade.html",
+          url: "#",
           searchTags: "produtividade metas rendimento entregas frente operacao",
           recursos: ["Rendimento por equipe e frente", "Comparativo meta vs. realizado", "Evolução diária e acumulada"]
         },
         {
-          key: "medições_faturamento",
+          key: "medicoes_faturamento",
           setor: null,
           categoria: "ESTRATEGIAS",
           badge: "FINANCEIRO",
@@ -2161,7 +2161,7 @@
           titulo: "MEDIÇÕES E FATURAMENTO",
           desc: "Visão consolidada de boletins de medição, aprovações e evolução da receita por contrato.",
           kpiResumo: "94% · Mensal",
-          url: "painel_medicoes.html",
+          url: "#",
           searchTags: "medicao faturamento boletins receita contratos indicadores",
           recursos: ["Status de boletins emitidos e aprovados", "Curva de faturamento por período", "Indicadores de glosas e pendências"]
         },
@@ -2176,7 +2176,7 @@
           titulo: "BI EXECUTIVO DIRETORIA",
           desc: "Painel estratégico com indicadores macro, margem operacional e visão consolidada da empresa.",
           kpiResumo: "Restrito · Diretoria",
-          url: "painel_executivo.html",
+          url: "#",
           searchTags: "executivo diretoria bi estrategico margem consolidado",
           recursos: ["Visão consolidada dos indicadores chave", "Análise de tendências e desvios", "Relatório executivo de resultados"]
         },
@@ -2191,7 +2191,7 @@
           titulo: "FROTA E RECURSOS",
           desc: "Monitoramento de disponibilidade de veículos, custos operacionais e alocação de recursos.",
           kpiResumo: "89% · Frota",
-          url: "painel_frota.html",
+          url: "#",
           searchTags: "frota veiculos disponibilidade custos recursos operacao",
           recursos: ["Taxa de disponibilidade da frota", "Indicadores de utilização e manutenção", "Controle de custos por unidade"]
         },
@@ -2206,7 +2206,7 @@
           titulo: "DESEMPENHO DE CAMPO",
           desc: "Indicadores de supervisão, cumprimento de programação, inspeções e ocorrências em campo.",
           kpiResumo: "93% · Turno",
-          url: "painel_supervisao.html",
+          url: "#",
           searchTags: "supervisao campo inspecoes ocorrencias programacao turno",
           recursos: ["Aderência à programação de campo", "Indicadores de inspeção e segurança", "Resumo de ocorrências por supervisor"]
         }
@@ -2216,7 +2216,7 @@
         if (qual === "kpi1") {
           const map = {
             produtividade: ["trendUp", "+18%"],
-            medições_faturamento: ["checkCircle", "94%"],
+            medicoes_faturamento: ["checkCircle", "94%"],
             executivo_bi: ["shield", "Restrito"],
             frota_infra: ["checkCircle", "89%"],
             supervisao_campo: ["bolt", "93%"]
@@ -2226,7 +2226,7 @@
         }
         const map2 = {
           produtividade: ["calendar", "Diário"],
-          medições_faturamento: ["chart", "Mensal"],
+          medicoes_faturamento: ["chart", "Mensal"],
           executivo_bi: ["crown", "Diretoria"],
           frota_infra: ["database", "Frota"],
           supervisao_campo: ["clipboardCheck", "Turno"]
@@ -2271,8 +2271,8 @@
       const detailsBackdrop = document.getElementById("detailsBackdrop");
       const detailsDrawer = document.getElementById("detailsDrawer");
 
-      document.getElementById("heroTotalPainéis").textContent = `${PAINÉIS_DASHBOARD.length} Painéis`;
-      document.getElementById("catTodosCount").textContent = PAINÉIS_DASHBOARD.length;
+      document.getElementById("heroTotalPainéis").textContent = `${PAINEIS_DASHBOARD.length} Painéis`;
+      document.getElementById("catTodosCount").textContent = PAINEIS_DASHBOARD.length;
       document.getElementById("footerUserName").textContent = usuarioAtual;
       document.getElementById("userAvatarInitials").textContent = obterIniciais(usuarioAtual);
       document.getElementById("userAvatarInitials").title = usuarioAtual;
@@ -2344,20 +2344,20 @@
         for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
           if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) return pilhaHistoricoAbas[i];
         }
-        return "home.html";
+        return "#";
       }
 
       function sincronizarLinkAtivoMenu() {
         const atual = obterAbaAtual().toLowerCase();
         document.querySelectorAll(".top-nav-link").forEach(link => {
           const destino = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
-          link.classList.toggle("active", destino === atual);
+          link.classList.toggle("active", destino === atual || (atual.includes("dashboard") && link.textContent.trim().includes("DASHBOARD")));
         });
       }
 
       function atualizarVisualBotaoVoltar() {
         const abaAnterior = descobrirAbaAnterior();
-        const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
+        const labelAnterior = abaAnterior === "#" ? "ANTERIOR" : abaAnterior.replace(".html", "").toUpperCase();
         [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
           if (!btn) return;
           btn.dataset.prevTab = abaAnterior;
@@ -2372,9 +2372,11 @@
         while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
           pilhaHistoricoAbas.pop();
         }
-        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "home.html";
+        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "#";
         try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
-        window.location.href = abaAnterior;
+        if (abaAnterior && abaAnterior !== "#") {
+          window.location.href = abaAnterior;
+        }
       }
 
       sincronizarHistoricoAbas();
@@ -2562,7 +2564,7 @@
       function obterItensFiltrados() {
         const termo = document.getElementById("dashboardSearch").value.trim().toLowerCase();
         const favs = obterFavoritos();
-        return PAINÉIS_DASHBOARD
+        return PAINEIS_DASHBOARD
           .map((mod, idx) => ({ ...mod, origIdx: idx }))
           .filter(mod => {
             const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
@@ -2649,7 +2651,7 @@
 
         const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
         document.getElementById("carouselStatusLabel").innerHTML =
-          `${svg("pie")} EXIBINDO ${total} DE ${PAINÉIS_DASHBOARD.length} PAINÉIS · USUÁRIO: ${usuarioAtual.toUpperCase()} · ${nomeModo}`;
+          `${svg("pie")} EXIBINDO ${total} DE ${PAINEIS_DASHBOARD.length} PAINÉIS · USUÁRIO: ${usuarioAtual.toUpperCase()} · ${nomeModo}`;
 
         if (total === 0) {
           assinaturaDomAtual = "vazio";
@@ -2735,7 +2737,7 @@
         cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const mod = PAINÉIS_DASHBOARD.find(m => m.key === btn.getAttribute("data-key"));
+            const mod = PAINEIS_DASHBOARD.find(m => m.key === btn.getAttribute("data-key"));
             navegarParaModulo(mod);
           });
         });
@@ -2795,7 +2797,7 @@
       // 7.11 DRAWER LATERAL DE DETALHES
       // ------------------------------------------------------------------------
       function abrirDrawerDetalhes(key) {
-        const mod = PAINÉIS_DASHBOARD.find(m => m.key === key);
+        const mod = PAINEIS_DASHBOARD.find(m => m.key === key);
         if (!mod) return;
         itemAtualDrawer = mod;
         const permitido = usuarioTemAcesso(mod);
