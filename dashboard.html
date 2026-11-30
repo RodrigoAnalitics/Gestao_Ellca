@@ -395,17 +395,6 @@
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(186, 230, 253, 0.28) !important;
     }
 
-    .top-nav-link.nav-sem-acesso {
-      opacity: 0.34;
-      filter: saturate(0.25);
-      pointer-events: none;
-      cursor: not-allowed;
-      color: #64748b !important;
-      background: rgba(15, 23, 42, 0.35) !important;
-      border-color: rgba(148, 163, 184, 0.14) !important;
-      box-shadow: none !important;
-    }
-
     .top-nav-link.active .ico-svg {
       color: #38bdf8 !important;
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
@@ -1817,12 +1806,12 @@
     <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
       <div class="mobile-dd-section-title">Navegação do Portal</div>
       <div class="mobile-dd-nav-grid">
-        <a href="#" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
         <a href="#" class="top-nav-link active" data-svg="pie">DASHBOARD</a>
-        <a href="#" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
-        <a href="#" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
-        <a href="#" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
-        <a href="#" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+        <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
       </div>
 
       <div class="mobile-dd-section-title">Modo de Exibição</div>
@@ -2392,15 +2381,9 @@
 
       sincronizarHistoricoAbas();
       atualizarVisualBotaoVoltar();
-      aplicarPermissoesNavbar();
 
       document.querySelectorAll(".top-nav-link").forEach(link => {
-        link.addEventListener("click", (e) => {
-          if (link.classList.contains("nav-sem-acesso") || !usuarioTemAcessoRota(link.getAttribute("href"))) {
-            e.preventDefault();
-            e.stopPropagation();
-            return;
-          }
+        link.addEventListener("click", () => {
           alternarMenuSuspensoMobile(false);
           registrarVisitaAba(link.getAttribute("href"));
         });
@@ -2543,46 +2526,6 @@
       // ------------------------------------------------------------------------
       // 7.9 CONTROLE DE PERMISSÕES, FAVORITOS E FILTROS
       // ------------------------------------------------------------------------
-      const REGRAS_NAVBAR_POR_ROTA = {
-        "home.html": "*",
-        "dashboard.html": "*",
-        "planilha.html": "*",
-        "supervisor.html": ["todos", "produtividade", "estrutura", "programacao", "backoffice", "projeto"],
-        "gerencial.html": ["todos", "gerencial"],
-        "organograma.html": ["todos", "estrutura", "rh", "dp", "gerencial"]
-      };
-
-      function usuarioTemAcessoRota(rotaHref) {
-        const rotaLimpa = String(rotaHref || "").split("/").pop().split("?")[0].toLowerCase();
-        const regra = REGRAS_NAVBAR_POR_ROTA[rotaLimpa];
-        if (!regra || regra === "*") return true;
-
-        const permitidos = obterSetoresPermitidosUsuario();
-        if (permitidos.includes("todos") || permitidos.includes("*")) return true;
-        return regra.some(setorExigido => permitidos.includes(String(setorExigido).toLowerCase()));
-      }
-
-      function aplicarPermissoesNavbar() {
-        document.querySelectorAll(".top-nav-link").forEach(link => {
-          const href = link.getAttribute("href") || "";
-          const autorizado = usuarioTemAcessoRota(href);
-          link.classList.toggle("nav-sem-acesso", !autorizado);
-          link.setAttribute("aria-disabled", String(!autorizado));
-          if (!autorizado) {
-            link.setAttribute("tabindex", "-1");
-            if (!link.dataset.origTitle) {
-              link.dataset.origTitle = link.getAttribute("title") || link.textContent.trim();
-            }
-            link.setAttribute("title", "Acesso não autorizado para o seu perfil");
-          } else {
-            link.removeAttribute("tabindex");
-            if (link.dataset.origTitle) {
-              link.setAttribute("title", link.dataset.origTitle);
-            }
-          }
-        });
-      }
-
       function obterSetoresPermitidosUsuario() {
         if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
           return setoresSessao.map(s => String(s).toLowerCase());
