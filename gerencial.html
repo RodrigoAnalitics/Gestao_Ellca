@@ -2926,9 +2926,16 @@
       function iniciarAutoPlay() {
         clearInterval(timerCarrossel);
         document.body.classList.toggle("glow-paused", !autoPlayAtivo);
-        if (!autoPlayAtivo) return;
-        if (modoVisualizacao === "3d") {
-          timerCarrossel = setInterval(() => avancarCarrossel(1), 5000);
+        if (!autoPlayAtivo || document.hidden) return;
+        if (modoVisualizacao === "carrossel" || modoVisualizacao === "3d") {
+          const intervaloMs = modoVisualizacao === "3d" ? 5000 : 4500;
+          timerCarrossel = setInterval(() => {
+            if (!autoPlayAtivo || document.hidden || modoVisualizacao === "grade") return;
+            const total = obterItensFiltrados().length;
+            if (total > 1) {
+              avancarCarrossel(1);
+            }
+          }, intervaloMs);
         }
       }
 
@@ -2947,6 +2954,14 @@
       document.getElementById("btnAutoPlayMob").addEventListener("click", () => {
         alternarAutoPlay();
         alternarMenuSuspensoMobile(false);
+      });
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          clearInterval(timerCarrossel);
+        } else if (autoPlayAtivo) {
+          iniciarAutoPlay();
+        }
       });
 
       document.addEventListener("keydown", (e) => {
