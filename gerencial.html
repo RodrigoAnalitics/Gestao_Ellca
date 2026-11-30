@@ -12,7 +12,9 @@
       --accent-gold: #facc15;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --card-h: 356px;
+      --card-w: clamp(276px, 19.5vw, 320px);
+      --card-h: clamp(326px, 38vh, 356px);
+      --card-img-h: clamp(122px, 12vh, 142px);
       --card-turn: 4.2s;
     }
 
@@ -201,12 +203,7 @@
       box-shadow: 0 0 14px rgba(250, 204, 21, 0.16);
     }
 
-    .top-nav-link.prev-tab-highlight {
-      color: #fde047;
-      border-color: rgba(250, 204, 21, 0.36);
-      background: rgba(250, 204, 21, 0.07);
-    }
-
+    /* Botão Voltar limpo (sem bolinha interna) */
     .btn-back-circle {
       position: relative;
       overflow: hidden;
@@ -249,16 +246,167 @@
       box-shadow: 0 0 16px rgba(250, 204, 21, 0.36);
     }
 
-    .btn-back-circle.has-prev-tab::after {
-      content: "";
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 6px #38bdf8;
+    .mobile-menu-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .btn-mobile-menu {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(250, 204, 21, 0.14);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mobile-menu:hover,
+    .btn-mobile-menu.open {
+      background: rgba(250, 204, 21, 0.26);
+      border-color: #fde047;
+      color: #ffffff;
+    }
+
+    .mobile-dropdown-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.62);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.24s ease;
+      z-index: 94;
+    }
+
+    .mobile-dropdown-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-dropdown-panel {
+      position: fixed;
+      top: 64px;
+      left: 12px;
+      right: 12px;
+      border-radius: 18px;
+      background: linear-gradient(165deg, rgba(15, 23, 42, 0.98), rgba(9, 14, 26, 0.99));
+      border: 1px solid rgba(250, 204, 21, 0.34);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 95;
+      max-height: calc(100vh - 80px);
+      overflow-y: auto;
+    }
+
+    .mobile-dropdown-panel.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .mobile-dropdown-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #fde047;
+      text-transform: uppercase;
+    }
+
+    .mobile-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .mobile-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 11px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .mobile-nav-item.active {
+      color: #fef08a;
+      background: rgba(250, 204, 21, 0.16);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    .mobile-controls-section {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mobile-controls-title {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .mobile-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .mobile-ctrl-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-ctrl-btn.active {
+      background: rgba(250, 204, 21, 0.22);
+      border-color: #facc15;
+      color: #fef08a;
     }
 
     .hero-banner {
@@ -731,20 +879,36 @@
       background: rgba(56, 189, 248, 0.14);
     }
 
+    /* Medidas exatas padronizadas dos cards */
     .cards-track {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      display: flex;
       align-items: stretch;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: nowrap;
+      width: 100%;
       min-height: var(--card-h);
+      touch-action: pan-y;
     }
 
-    @media (max-width: 1180px) {
-      .cards-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cards-track .card-3d-wrap {
+      flex: 0 1 var(--card-w);
+      width: var(--card-w);
+      min-width: 0;
+      max-width: var(--card-w);
     }
 
     .cards-track.grid-mode {
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, var(--card-w)));
+      justify-content: center;
+      gap: 16px;
+      min-height: 0;
+    }
+
+    .cards-track.grid-mode .card-3d-wrap {
+      width: 100%;
+      max-width: var(--card-w);
     }
 
     @property --sweep-angle {
@@ -846,8 +1010,8 @@
 
     .card-img-banner {
       position: relative;
-      height: 92px;
-      min-height: 92px;
+      height: var(--card-img-h);
+      min-height: var(--card-img-h);
       border-radius: 12px;
       background-size: cover;
       background-position: center;
@@ -1070,20 +1234,19 @@
       position: absolute;
       top: 9px;
       left: 50%;
-      width: 330px;
-      min-width: 330px;
-      max-width: 330px;
-      margin-left: -165px;
+      width: clamp(280px, 21vw, 330px);
+      min-width: clamp(280px, 21vw, 330px);
+      max-width: clamp(280px, 21vw, 330px);
+      transform: translate3d(-50%, 0, -260px) scale(0.72);
       opacity: 0;
       pointer-events: none;
-      transform: translate3d(0, 0, -260px) scale(0.72);
       z-index: 1;
     }
 
     .cards-track.mode-3d .card-3d-wrap.slot-center {
       opacity: 1;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(-50%, 0, 0) scale(1);
       z-index: 4;
     }
 
@@ -1091,7 +1254,7 @@
       opacity: 0.58;
       pointer-events: auto;
       cursor: pointer;
-      transform: translate3d(-86%, 0, -110px) scale(0.84);
+      transform: translate3d(calc(-50% - 86%), 0, -110px) scale(0.84);
       z-index: 2;
     }
 
@@ -1099,7 +1262,7 @@
       opacity: 0.58;
       pointer-events: auto;
       cursor: pointer;
-      transform: translate3d(86%, 0, -110px) scale(0.84);
+      transform: translate3d(calc(-50% + 86%), 0, -110px) scale(0.84);
       z-index: 2;
     }
 
@@ -1401,25 +1564,223 @@
 
     @media (max-width: 760px) {
       .cards-track.mode-3d .card-3d-wrap { width: 274px; min-width: 274px; max-width: 274px; }
-      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-65%, 0, 0) scale(0.78); }
-      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(65%, 0, 0) scale(0.78); }
+      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(calc(-50% - 65%), 0, 0) scale(0.78); }
+      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(calc(-50% + 65%), 0, 0) scale(0.78); }
       .search-box-wrap { min-width: 0; width: 100%; flex: 1 1 100%; }
     }
 
-    @media (max-width: 520px) {
-      body { padding: 10px 12px 14px; }
-      .hero-banner { padding: 12px 14px; }
-      .quick-stat-pill { min-width: 0; flex: 1 1 auto; }
-      .cards-track,
-      .cards-track.grid-mode { grid-template-columns: 1fr; }
-      .cards-track .card-3d-wrap {
-        max-width: 100%;
-        height: var(--card-h);
-        min-height: var(--card-h);
-        max-height: var(--card-h);
+    /* Layout Mobile idêntico ao planilha.html */
+    @media (max-width: 640px) {
+      :root {
+        --card-w: min(334px, calc(100vw - 44px));
+        --card-h: 332px;
+        --card-img-h: 120px;
       }
-      .cards-track.mode-3d .card-3d-wrap.slot-left,
-      .cards-track.mode-3d .card-3d-wrap.slot-right { opacity: 0.16; }
+
+      body { padding: 8px 10px 14px; }
+      .page-container { gap: 10px; }
+
+      body.menu-hidden .top-navbar-collapse {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        margin-bottom: 0;
+        pointer-events: auto;
+      }
+
+      .top-navbar {
+        padding: 8px 12px;
+        border-radius: 14px;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .nav-brand-side {
+        flex-wrap: nowrap;
+        gap: 8px;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .brand-logo img { height: 26px; }
+      .module-pill { display: none; }
+      .user-avatar-ring { width: 28px; height: 28px; font-size: 10px; }
+
+      .nav-links-side { display: none !important; }
+      .mobile-menu-actions { display: inline-flex; }
+
+      .hero-banner {
+        padding: 12px 13px;
+        border-radius: 16px;
+        gap: 9px;
+      }
+
+      .hero-top-split { gap: 10px; }
+
+      .hero-title-row {
+        gap: 10px;
+        flex: 1 1 100%;
+        align-items: flex-start;
+      }
+
+      .hero-icon-box {
+        width: 40px;
+        height: 40px;
+        border-radius: 11px;
+        font-size: 18px;
+      }
+
+      .hero-greeting-pill {
+        font-size: 10px;
+        padding: 3px 9px;
+        gap: 4px;
+        margin-bottom: 4px;
+      }
+
+      .hero-main-title { font-size: 18px; }
+
+      .hero-subtitle {
+        font-size: 11px;
+        line-height: 1.38;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .hero-right-stats {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+
+      .quick-stat-pill {
+        min-width: 0;
+        padding: 6px 8px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .quick-stat-pill small { font-size: 8px; letter-spacing: 0.4px; }
+      .quick-stat-pill strong { font-size: 11px; }
+
+      .exec-ai-strip {
+        padding: 7px 10px;
+        gap: 8px;
+      }
+
+      .exec-ai-msg-wrap {
+        flex: 1 1 100%;
+      }
+
+      .exec-ai-text {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        font-size: 11px;
+      }
+
+      .exec-ai-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .hero-actions-row { display: none; }
+
+      .filter-toolbar {
+        padding: 8px 10px;
+        border-radius: 13px;
+        gap: 8px;
+      }
+
+      .category-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .category-pills::-webkit-scrollbar { display: none; }
+
+      .cat-btn {
+        flex-shrink: 0;
+        height: 29px;
+        padding: 0 10px;
+        font-size: 10.5px;
+      }
+
+      .search-box-wrap { min-width: 0; width: 100%; flex: 1 1 100%; }
+      .search-input { height: 32px; font-size: 11.5px; }
+
+      .carousel-shell {
+        padding: 11px 10px 14px;
+        border-radius: 16px;
+        gap: 10px;
+      }
+
+      .carousel-header-bar { gap: 8px; flex-wrap: nowrap; }
+      .carousel-status-label { font-size: 9.5px; letter-spacing: 0.35px; }
+      .kbd-hint { display: none !important; }
+      .carousel-arrow { width: 30px; height: 30px; flex-shrink: 0; }
+
+      .cards-track {
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .cards-track .card-3d-wrap {
+        flex: 0 1 var(--card-w);
+        width: var(--card-w);
+        max-width: 100%;
+      }
+
+      .cards-track.grid-mode {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+
+      .cards-track.mode-3d .card-3d-wrap {
+        width: min(296px, calc(100vw - 64px));
+        min-width: min(296px, calc(100vw - 64px));
+        max-width: min(296px, calc(100vw - 64px));
+      }
+
+      .cards-track.mode-3d .card-3d-wrap.slot-left {
+        opacity: 0.22;
+        transform: translate3d(calc(-50% - 54%), 0, 0) scale(0.76);
+      }
+
+      .cards-track.mode-3d .card-3d-wrap.slot-right {
+        opacity: 0.22;
+        transform: translate3d(calc(-50% + 54%), 0, 0) scale(0.76);
+      }
+
+      .ellca-official-footer {
+        padding: 10px 12px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .footer-right-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 400px) {
+      :root {
+        --card-w: calc(100vw - 36px);
+        --card-h: 324px;
+        --card-img-h: 112px;
+      }
+
+      .hero-main-title { font-size: 16.5px; }
+      .mobile-nav-grid,
+      .mobile-controls-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1453,7 +1814,45 @@
           <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
           <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
         </nav>
+
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-back-circle" id="btnVoltarHomeMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-mobile-menu" id="btnMobileMenuToggle" aria-expanded="false" aria-controls="mobileDropdownPanel">
+            <span id="mobileMenuIcoWrap"></span>
+            <span>MENU</span>
+          </button>
+        </div>
       </header>
+    </div>
+
+    <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
+    <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
+      <div class="mobile-dropdown-header">
+        <span>Navegação do Portal</span>
+        <button type="button" class="details-drawer-close" id="btnCloseMobileMenu" aria-label="Fechar Menu"></button>
+      </div>
+      <nav class="mobile-nav-grid" aria-label="Menu Mobile">
+        <a href="home.html" class="mobile-nav-item" data-svg="home">HOME</a>
+        <a href="dashboard.html" class="mobile-nav-item" data-svg="pie">DASHBOARD</a>
+        <a href="planilha.html" class="mobile-nav-item" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="mobile-nav-item" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="mobile-nav-item active" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="mobile-nav-item" data-svg="sitemap">ORGANOGRAMA</a>
+      </nav>
+      <div class="mobile-controls-section">
+        <div class="mobile-controls-title">Modo de Exibição &amp; Filtros</div>
+        <div class="mobile-controls-grid">
+          <button type="button" class="mobile-ctrl-btn active" id="mobBtnCarrossel" data-svg="sliders">CARROSSEL</button>
+          <button type="button" class="mobile-ctrl-btn" id="mobBtnCarrossel3D" data-svg="cube">CARROSSEL 3D</button>
+          <button type="button" class="mobile-ctrl-btn" id="mobBtnGrade" data-svg="grid">MODO GRADE</button>
+          <button type="button" class="mobile-ctrl-btn" id="mobBtnFavoritos">
+            <span id="mobFavStarIcon"></span> FAVORITOS (<span id="mobFavCountTxt">0</span>)
+          </button>
+          <button type="button" class="mobile-ctrl-btn" id="mobBtnAutoPlay" style="grid-column: 1 / -1;">
+            <span id="mobIconAutoPlayWrap"></span> <span id="mobTxtAutoPlay">AUTOPLAY: ON</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <section class="hero-banner">
@@ -2111,6 +2510,10 @@
       const detailsDrawer = document.getElementById("detailsDrawer");
       const aiCopilotDrawer = document.getElementById("aiCopilotDrawer");
 
+      const mobileDropdownPanel = document.getElementById("mobileDropdownPanel");
+      const mobileDropdownBackdrop = document.getElementById("mobileDropdownBackdrop");
+      const btnMobileMenuToggle = document.getElementById("btnMobileMenuToggle");
+
       function obterIniciais(nome) {
         const partes = String(nome || "RL").trim().split(/\s+/);
         if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
@@ -2178,6 +2581,12 @@
             el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
           });
           document.getElementById("btnVoltarHome").innerHTML = svg("arrowLeft");
+          document.getElementById("btnVoltarHomeMobile").innerHTML = svg("arrowLeft");
+          document.getElementById("mobileMenuIcoWrap").innerHTML = svg("menu");
+          document.getElementById("btnCloseMobileMenu").innerHTML = svg("close");
+          document.getElementById("mobFavStarIcon").innerHTML = svg("starFilled");
+          document.getElementById("mobIconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+
           document.getElementById("heroMainIconBox").innerHTML = svg("crown");
           document.getElementById("execAiBadgeEl").innerHTML = `${svg("sparkles")} ELLCA IA • INSIGHT`;
           document.getElementById("btnNextAiInsight").innerHTML = svg("rotate");
@@ -2302,6 +2711,7 @@
       });
 
       const btnVoltarPortal = document.getElementById("btnVoltarHome");
+      const btnVoltarPortalMobile = document.getElementById("btnVoltarHomeMobile");
 
       function obterAbaAtual() {
         const path = window.location.pathname || "";
@@ -2353,27 +2763,15 @@
       function atualizarVisualBotaoVoltar() {
         const abaAnterior = descobrirAbaAnterior();
         const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
-        btnVoltarPortal.dataset.prevTab = abaAnterior;
-        btnVoltarPortal.classList.toggle("has-prev-tab", abaAnterior !== "home.html");
-        btnVoltarPortal.title = `Voltar para a aba anterior (${labelAnterior})`;
-        btnVoltarPortal.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
-
-        document.querySelectorAll(".top-nav-link").forEach(link => {
-          const hrefArquivo = (link.getAttribute("href") || "").split("/").pop();
-          link.classList.toggle("prev-tab-highlight", hrefArquivo === abaAnterior && !link.classList.contains("active"));
+        [btnVoltarPortal, btnVoltarPortalMobile].forEach(btn => {
+          if (!btn) return;
+          btn.dataset.prevTab = abaAnterior;
+          btn.title = `Voltar para a aba anterior (${labelAnterior})`;
+          btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
         });
       }
 
-      sincronizarHistoricoAbas();
-      atualizarVisualBotaoVoltar();
-
-      document.querySelectorAll(".top-nav-link").forEach(link => {
-        link.addEventListener("click", () => {
-          registrarVisitaAba(link.getAttribute("href"));
-        });
-      });
-
-      btnVoltarPortal.addEventListener("click", () => {
+      function executarVoltarPortal() {
         const atual = obterAbaAtual();
         while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
           pilhaHistoricoAbas.pop();
@@ -2383,7 +2781,43 @@
           sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
         } catch {}
         window.location.href = abaAnterior;
+      }
+
+      sincronizarHistoricoAbas();
+      atualizarVisualBotaoVoltar();
+
+      document.querySelectorAll(".top-nav-link, .mobile-nav-item").forEach(link => {
+        link.addEventListener("click", () => {
+          registrarVisitaAba(link.getAttribute("href"));
+        });
       });
+
+      btnVoltarPortal.addEventListener("click", executarVoltarPortal);
+      if (btnVoltarPortalMobile) btnVoltarPortalMobile.addEventListener("click", executarVoltarPortal);
+
+      function abrirMenuMobile() {
+        mobileDropdownPanel.classList.add("open");
+        mobileDropdownBackdrop.classList.add("open");
+        btnMobileMenuToggle.classList.add("open");
+        btnMobileMenuToggle.setAttribute("aria-expanded", "true");
+        mobileDropdownPanel.setAttribute("aria-hidden", "false");
+      }
+
+      function fecharMenuMobile() {
+        mobileDropdownPanel.classList.remove("open");
+        mobileDropdownBackdrop.classList.remove("open");
+        btnMobileMenuToggle.classList.remove("open");
+        btnMobileMenuToggle.setAttribute("aria-expanded", "false");
+        mobileDropdownPanel.setAttribute("aria-hidden", "true");
+      }
+
+      btnMobileMenuToggle.addEventListener("click", () => {
+        if (mobileDropdownPanel.classList.contains("open")) fecharMenuMobile();
+        else abrirMenuMobile();
+      });
+
+      document.getElementById("btnCloseMobileMenu").addEventListener("click", fecharMenuMobile);
+      mobileDropdownBackdrop.addEventListener("click", fecharMenuMobile);
 
       document.getElementById("btnSairRodape").addEventListener("click", () => {
         sessionStorage.removeItem("ellca_auth");
@@ -2430,6 +2864,7 @@
 
       function abrirCopilotoIA(topico = "resumo") {
         fecharDrawerDetalhes();
+        fecharMenuMobile();
         document.getElementById("aiBriefingOutput").innerHTML = gerarTextoBriefingIA(topico);
         detailsBackdrop.classList.add("open");
         aiCopilotDrawer.classList.add("open");
@@ -2473,8 +2908,10 @@
       function salvarFavoritos(lista) {
         localStorage.setItem("ellca_gerencia_favs", JSON.stringify(lista));
         document.getElementById("favCountTxt").textContent = lista.length;
+        const mobFavCount = document.getElementById("mobFavCountTxt");
+        if (mobFavCount) mobFavCount.textContent = lista.length;
       }
-      document.getElementById("favCountTxt").textContent = obterFavoritos().length;
+      salvarFavoritos(obterFavoritos());
 
       function obterItensFiltrados() {
         const termo = document.getElementById("moduleSearch").value.trim().toLowerCase();
@@ -2497,8 +2934,10 @@
       }
 
       function obterQtdVisivelCarrossel() {
-        if (window.innerWidth <= 520) return 1;
-        if (window.innerWidth <= 1180) return 2;
+        const w = window.innerWidth;
+        if (w <= 640) return 1;
+        if (w <= 980) return 2;
+        if (w <= 1320) return 3;
         return 4;
       }
 
@@ -2719,6 +3158,7 @@
 
       function abrirDrawerDetalhes(key) {
         fecharCopilotoIA();
+        fecharMenuMobile();
         const mod = MODULOS_GERENCIA.find(m => m.key === key);
         if (!mod) return;
         const permitido = usuarioTemAcesso(mod);
@@ -2783,6 +3223,23 @@
       document.getElementById("btnPrevCard").addEventListener("click", () => avancarCarrossel(-1));
       document.getElementById("btnNextCard").addEventListener("click", () => avancarCarrossel(1));
 
+      let touchStartX = 0;
+      let touchStartY = 0;
+      cardsWrapper.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches.length) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      cardsWrapper.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || !e.changedTouches.length || modoVisualizacao === "grade") return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          avancarCarrossel(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
       function iniciarAutoPlay() {
         clearInterval(timerCarrossel);
         document.body.classList.toggle("glow-paused", false);
@@ -2795,14 +3252,23 @@
         autoPlayAtivo = !autoPlayAtivo;
         document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
         document.getElementById("txtAutoPlay").textContent = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+        const mobIcon = document.getElementById("mobIconAutoPlayWrap");
+        const mobTxt = document.getElementById("mobTxtAutoPlay");
+        if (mobIcon) mobIcon.innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+        if (mobTxt) mobTxt.textContent = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
         iniciarAutoPlay();
       }
 
       document.getElementById("btnAutoPlay").addEventListener("click", alternarAutoPlay);
+      document.getElementById("mobBtnAutoPlay").addEventListener("click", alternarAutoPlay);
 
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        if (mobileDropdownPanel.classList.contains("open")) {
+          if (e.key === "Escape") fecharMenuMobile();
+          return;
+        }
         if (detailsDrawer.classList.contains("open") || aiCopilotDrawer.classList.contains("open")) {
           if (e.key === "Escape") {
             fecharDrawerDetalhes();
@@ -2826,12 +3292,18 @@
       const btnModoCarrossel = document.getElementById("btnModoCarrossel");
       const btnModoCarrossel3D = document.getElementById("btnModoCarrossel3D");
       const btnModoGrade = document.getElementById("btnModoGrade");
+      const mobBtnCarrossel = document.getElementById("mobBtnCarrossel");
+      const mobBtnCarrossel3D = document.getElementById("mobBtnCarrossel3D");
+      const mobBtnGrade = document.getElementById("mobBtnGrade");
 
       function atualizarBotoesModo(novoModo) {
         modoVisualizacao = novoModo;
         btnModoCarrossel.className = novoModo === "carrossel" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
         btnModoCarrossel3D.className = novoModo === "3d" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
         btnModoGrade.className = novoModo === "grade" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+        mobBtnCarrossel.classList.toggle("active", novoModo === "carrossel");
+        mobBtnCarrossel3D.classList.toggle("active", novoModo === "3d");
+        mobBtnGrade.classList.toggle("active", novoModo === "grade");
         renderizarCards(true);
         iniciarAutoPlay();
       }
@@ -2839,13 +3311,20 @@
       btnModoCarrossel.addEventListener("click", () => atualizarBotoesModo("carrossel"));
       btnModoCarrossel3D.addEventListener("click", () => atualizarBotoesModo("3d"));
       btnModoGrade.addEventListener("click", () => atualizarBotoesModo("grade"));
+      mobBtnCarrossel.addEventListener("click", () => { atualizarBotoesModo("carrossel"); fecharMenuMobile(); });
+      mobBtnCarrossel3D.addEventListener("click", () => { atualizarBotoesModo("3d"); fecharMenuMobile(); });
+      mobBtnGrade.addEventListener("click", () => { atualizarBotoesModo("grade"); fecharMenuMobile(); });
 
-      document.getElementById("btnFiltroFavoritos").addEventListener("click", () => {
+      function alternarFiltroFavoritos() {
         somenteFavoritos = !somenteFavoritos;
         document.getElementById("btnFiltroFavoritos").classList.toggle("active", somenteFavoritos);
+        document.getElementById("mobBtnFavoritos").classList.toggle("active", somenteFavoritos);
         indiceCarrossel = 0;
         renderizarCards(true);
-      });
+      }
+
+      document.getElementById("btnFiltroFavoritos").addEventListener("click", alternarFiltroFavoritos);
+      document.getElementById("mobBtnFavoritos").addEventListener("click", () => { alternarFiltroFavoritos(); fecharMenuMobile(); });
 
       document.querySelectorAll("#categoryPills .cat-btn").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -2869,6 +3348,9 @@
       });
 
       window.addEventListener("resize", () => {
+        if (window.innerWidth > 640 && mobileDropdownPanel.classList.contains("open")) {
+          fecharMenuMobile();
+        }
         if (modoVisualizacao === "carrossel") renderizarCards(true);
       });
 
