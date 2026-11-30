@@ -12,7 +12,7 @@
       --accent-gold: #facc15;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --card-w: clamp(276px, 19.5vw, 320px);
+      --card-w: clamp(256px, 20.5vw, 316px);
       --card-h: clamp(326px, 38vh, 356px);
       --card-img-h: clamp(122px, 12vh, 142px);
       --card-turn: 4.2s;
@@ -203,7 +203,6 @@
       box-shadow: 0 0 14px rgba(250, 204, 21, 0.16);
     }
 
-    /* Botão Voltar limpo (sem bolinha interna) */
     .btn-back-circle {
       position: relative;
       overflow: hidden;
@@ -879,12 +878,13 @@
       background: rgba(56, 189, 248, 0.14);
     }
 
-    /* Medidas exatas padronizadas dos cards */
+    /* 4 cards com proporção e respiro nas laterais */
     .cards-track {
       display: flex;
       align-items: stretch;
       justify-content: center;
       gap: 16px;
+      padding: 0 24px;
       flex-wrap: nowrap;
       width: 100%;
       min-height: var(--card-h);
@@ -892,17 +892,18 @@
     }
 
     .cards-track .card-3d-wrap {
-      flex: 0 1 var(--card-w);
-      width: var(--card-w);
+      flex: 0 1 calc((100% - 96px) / 4);
+      width: calc((100% - 96px) / 4);
       min-width: 0;
       max-width: var(--card-w);
     }
 
     .cards-track.grid-mode {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, var(--card-w)));
+      grid-template-columns: repeat(auto-fill, minmax(245px, var(--card-w)));
       justify-content: center;
       gap: 16px;
+      padding: 0 24px;
       min-height: 0;
     }
 
@@ -977,15 +978,24 @@
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.56), 0 0 20px rgba(250, 204, 21, 0.14);
     }
 
-    .card-3d-wrap:hover .card-surface::before,
-    .card-3d-wrap.seq-border-active:not(.sem-acesso) .card-surface::before {
+    body:not(.effects-off) .card-3d-wrap:hover .card-surface::before,
+    body:not(.effects-off) .card-3d-wrap.seq-border-active:not(.sem-acesso) .card-surface::before {
       opacity: 1;
       animation: borderSweep360 var(--card-turn) linear infinite;
     }
 
-    .card-3d-wrap.seq-border-active:not(.sem-acesso) .card-surface {
+    body:not(.effects-off) .card-3d-wrap.seq-border-active:not(.sem-acesso) .card-surface {
       border-color: rgba(250, 204, 21, 0.58);
       box-shadow: 0 16px 32px rgba(0, 0, 0, 0.52), 0 0 18px rgba(250, 204, 21, 0.16);
+    }
+
+    body.effects-off .card-surface {
+      transform: none !important;
+    }
+
+    body.effects-off .card-surface::before {
+      opacity: 0 !important;
+      animation: none !important;
     }
 
     body.glow-paused .card-surface::before {
@@ -1008,6 +1018,7 @@
       z-index: 2;
     }
 
+    /* Banner sem escurecimento sobre a imagem */
     .card-img-banner {
       position: relative;
       height: var(--card-img-h);
@@ -1016,20 +1027,12 @@
       background-size: cover;
       background-position: center;
       background-color: #131d33;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       overflow: hidden;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       padding: 8px;
-    }
-
-    .card-img-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(7, 11, 20, 0.22) 0%, rgba(7, 11, 20, 0.78) 100%);
-      pointer-events: none;
     }
 
     .card-badge-tag {
@@ -1040,7 +1043,7 @@
       gap: 5px;
       padding: 3px 8px;
       border-radius: 7px;
-      background: rgba(15, 23, 42, 0.86);
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: #e0f2fe;
       font-size: 9.5px;
@@ -1050,7 +1053,7 @@
     }
 
     .card-badge-tag.gold {
-      background: rgba(120, 53, 15, 0.86);
+      background: rgba(120, 53, 15, 0.88);
       border-color: rgba(250, 204, 21, 0.55);
       color: #fde047;
     }
@@ -1068,7 +1071,7 @@
       height: 28px;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(9, 15, 29, 0.78);
+      background: rgba(9, 15, 29, 0.82);
       color: #cbd5e1;
       display: inline-flex;
       align-items: center;
@@ -1228,6 +1231,7 @@
       position: relative;
       height: calc(var(--card-h) + 18px);
       overflow: hidden;
+      padding: 0;
     }
 
     .cards-track.mode-3d .card-3d-wrap {
@@ -1562,6 +1566,14 @@
       }
     }
 
+    @media (max-width: 1024px) {
+      .cards-track { padding: 0 14px; }
+      .cards-track .card-3d-wrap {
+        flex: 0 1 calc((100% - 44px) / 2);
+        width: calc((100% - 44px) / 2);
+      }
+    }
+
     @media (max-width: 760px) {
       .cards-track.mode-3d .card-3d-wrap { width: 274px; min-width: 274px; max-width: 274px; }
       .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(calc(-50% - 65%), 0, 0) scale(0.78); }
@@ -1569,7 +1581,6 @@
       .search-box-wrap { min-width: 0; width: 100%; flex: 1 1 100%; }
     }
 
-    /* Layout Mobile idêntico ao planilha.html */
     @media (max-width: 640px) {
       :root {
         --card-w: min(334px, calc(100vw - 44px));
@@ -1729,6 +1740,7 @@
       .cards-track {
         justify-content: center;
         gap: 10px;
+        padding: 0 8px;
       }
 
       .cards-track .card-3d-wrap {
@@ -1740,6 +1752,7 @@
       .cards-track.grid-mode {
         grid-template-columns: 1fr;
         justify-items: center;
+        padding: 0 8px;
       }
 
       .cards-track.mode-3d .card-3d-wrap {
@@ -1848,8 +1861,11 @@
           <button type="button" class="mobile-ctrl-btn" id="mobBtnFavoritos">
             <span id="mobFavStarIcon"></span> FAVORITOS (<span id="mobFavCountTxt">0</span>)
           </button>
-          <button type="button" class="mobile-ctrl-btn" id="mobBtnAutoPlay" style="grid-column: 1 / -1;">
+          <button type="button" class="mobile-ctrl-btn" id="mobBtnAutoPlay">
             <span id="mobIconAutoPlayWrap"></span> <span id="mobTxtAutoPlay">AUTOPLAY: ON</span>
+          </button>
+          <button type="button" class="mobile-ctrl-btn active" id="mobBtnEfeitos">
+            <span id="mobIconEfeitosWrap"></span> <span id="mobTxtEfeitos">EFEITOS: ON</span>
           </button>
         </div>
       </div>
@@ -1920,6 +1936,10 @@
 
         <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlay">
           <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnToggleEfeitos" title="Ativar ou desativar efeitos visuais nos cards">
+          <span id="iconEfeitosWrap"></span> <span id="txtEfeitos">EFEITOS: ON</span>
         </button>
 
         <button type="button" class="hero-btn hero-btn-menu-toggle" id="btnToggleMenu" style="margin-left:auto;">
@@ -2048,6 +2068,7 @@
       let indiceCarrossel = 0;
       let indiceInsightIA = 0;
       let autoPlayAtivo = true;
+      let efeitosAtivos = true;
       let timerCarrossel = null;
       let assinaturaDomAtual = "";
       let timerBordaSeq = null;
@@ -2586,6 +2607,7 @@
           document.getElementById("btnCloseMobileMenu").innerHTML = svg("close");
           document.getElementById("mobFavStarIcon").innerHTML = svg("starFilled");
           document.getElementById("mobIconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          document.getElementById("mobIconEfeitosWrap").innerHTML = svg("sparkles");
 
           document.getElementById("heroMainIconBox").innerHTML = svg("crown");
           document.getElementById("execAiBadgeEl").innerHTML = `${svg("sparkles")} ELLCA IA • INSIGHT`;
@@ -2596,6 +2618,7 @@
           document.getElementById("liveBadgeEl").innerHTML = `${svg("shield")}<span id="liveClockTxt">${clockText}</span>`;
           document.getElementById("favStarIcon").innerHTML = svg("starFilled");
           document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          document.getElementById("iconEfeitosWrap").innerHTML = svg("sparkles");
           const oculto = document.body.classList.contains("menu-hidden");
           document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
           const oldSearch = document.querySelector("#searchBoxWrap svg.search-ico");
@@ -2936,8 +2959,7 @@
       function obterQtdVisivelCarrossel() {
         const w = window.innerWidth;
         if (w <= 640) return 1;
-        if (w <= 980) return 2;
-        if (w <= 1320) return 3;
+        if (w <= 1024) return 2;
         return 4;
       }
 
@@ -3142,7 +3164,7 @@
           if (!surface || wrap.dataset.tiltBound) return;
           wrap.dataset.tiltBound = "1";
           wrap.addEventListener("mousemove", (e) => {
-            if (modoVisualizacao === "3d") return;
+            if (!efeitosAtivos || modoVisualizacao === "3d") return;
             const rect = wrap.getBoundingClientRect();
             const nx = (e.clientX - rect.left) / rect.width - 0.5;
             const ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -3155,6 +3177,41 @@
           });
         });
       }
+
+      function alternarEfeitos() {
+        efeitosAtivos = !efeitosAtivos;
+        document.body.classList.toggle("effects-off", !efeitosAtivos);
+
+        const btnEfeitos = document.getElementById("btnToggleEfeitos");
+        const txtEfeitos = document.getElementById("txtEfeitos");
+        if (btnEfeitos) {
+          btnEfeitos.className = efeitosAtivos ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+        }
+        if (txtEfeitos) {
+          txtEfeitos.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
+        }
+
+        const mobBtnEfeitos = document.getElementById("mobBtnEfeitos");
+        const mobTxtEfeitos = document.getElementById("mobTxtEfeitos");
+        if (mobBtnEfeitos) mobBtnEfeitos.classList.toggle("active", efeitosAtivos);
+        if (mobTxtEfeitos) mobTxtEfeitos.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
+
+        if (!efeitosAtivos) {
+          clearTimeout(timerBordaSeq);
+          cardsWrapper.querySelectorAll(".card-3d-wrap.seq-border-active").forEach(c => {
+            c.classList.remove("seq-border-active");
+          });
+          cardsWrapper.querySelectorAll(".card-surface").forEach(s => {
+            s.style.setProperty("--ry", "0deg");
+            s.style.setProperty("--rx", "0deg");
+          });
+        } else {
+          iniciarSequenciaBordaCards(false);
+        }
+      }
+
+      document.getElementById("btnToggleEfeitos").addEventListener("click", alternarEfeitos);
+      document.getElementById("mobBtnEfeitos").addEventListener("click", alternarEfeitos);
 
       function abrirDrawerDetalhes(key) {
         fecharCopilotoIA();
@@ -3374,7 +3431,7 @@
         cardsWrapper.querySelectorAll(".card-3d-wrap.seq-border-active").forEach(c => {
           c.classList.remove("seq-border-active");
         });
-        if (!wrapAlvo) return;
+        if (!wrapAlvo || !efeitosAtivos) return;
         const surface = wrapAlvo.querySelector(".card-surface");
         if (surface && reiniciarAnimacao) {
           surface.style.setProperty("--sweep-angle", "0deg");
@@ -3385,6 +3442,7 @@
 
       function executarPassoBordaVisiveis360() {
         clearTimeout(timerBordaSeq);
+        if (!efeitosAtivos) return;
         const visiveis = obterWrapsVisiveisBorda360();
         if (!visiveis.length) return;
 
