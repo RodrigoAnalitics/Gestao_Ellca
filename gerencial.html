@@ -13,18 +13,6 @@
   </script>
 
   <style>
-    @property --sweep-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
-    @property --hero-sweep-angle {
-      syntax: "<angle>";
-      initial-value: 0deg;
-      inherits: false;
-    }
-
     :root {
       --bg-primary: #060b16;
       --bg-surface: rgba(14, 24, 46, 0.72);
@@ -411,28 +399,6 @@
     /* ============================================================
        HERO BANNER PREMIUM COM PULSAÇÃO LEVE E LINHA DOURADA
        ============================================================ */
-    @keyframes heroPulseSoft {
-      0%, 100% {
-        border-color: rgba(250, 204, 21, 0.24);
-        box-shadow:
-          0 16px 38px rgba(0, 0, 0, 0.56),
-          0 0 22px rgba(250, 204, 21, 0.06),
-          inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      }
-      50% {
-        border-color: rgba(250, 204, 21, 0.44);
-        box-shadow:
-          0 18px 44px rgba(0, 0, 0, 0.62),
-          0 0 34px rgba(250, 204, 21, 0.15),
-          inset 0 1px 0 rgba(253, 224, 71, 0.14);
-      }
-    }
-
-    @keyframes heroGoldLineSweep {
-      0% { --hero-sweep-angle: 0deg; }
-      100% { --hero-sweep-angle: 360deg; }
-    }
-
     .hero-banner {
       position: relative;
       border-radius: 20px;
@@ -451,48 +417,6 @@
       flex-direction: column;
       gap: 12px;
       overflow: hidden;
-      animation: heroPulseSoft 6.5s ease-in-out infinite;
-    }
-
-    .hero-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 20px;
-      padding: 1.5px;
-      background: conic-gradient(
-        from var(--hero-sweep-angle, 0deg),
-        transparent 0deg,
-        transparent 275deg,
-        rgba(250, 204, 21, 0.12) 300deg,
-        rgba(253, 224, 71, 0.58) 332deg,
-        rgba(245, 158, 11, 0.35) 348deg,
-        transparent 360deg
-      );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 2;
-      animation: heroGoldLineSweep 8s linear infinite;
-    }
-
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 32%, rgba(253, 224, 71, 0.03) 50%, transparent 68%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    body.effects-off .hero-banner {
-      animation: none !important;
-    }
-
-    body.effects-off .hero-banner::before {
-      opacity: 0 !important;
-      animation: none !important;
     }
 
     .hero-top-split {
@@ -951,11 +875,6 @@
       margin: 4px 0;
     }
 
-    @keyframes cardSweepTurn {
-      0% { --sweep-angle: 0deg; }
-      100% { --sweep-angle: 360deg; }
-    }
-
     .card-3d-wrap {
       position: relative;
       border-radius: 18px;
@@ -1005,39 +924,13 @@
       background: linear-gradient(165deg, rgba(16, 27, 52, 0.92), rgba(9, 16, 32, 0.96));
       border: 1px solid rgba(255, 255, 255, 0.09);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-      transition: transform 0.18s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
       overflow: hidden;
     }
 
     .card-3d-wrap:not(.sem-acesso):hover .card-surface {
       border-color: rgba(250, 204, 21, 0.45);
       box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6), 0 0 22px rgba(250, 204, 21, 0.12);
-    }
-
-    .card-3d-wrap.seq-border-active .card-surface::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      padding: 1.5px;
-      background: conic-gradient(
-        from var(--sweep-angle, 0deg),
-        transparent 0deg,
-        transparent 250deg,
-        rgba(56, 189, 248, 0.55) 305deg,
-        rgba(250, 204, 21, 0.85) 340deg,
-        transparent 360deg
-      );
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      animation: cardSweepTurn var(--card-turn) linear infinite;
-    }
-
-    body.effects-off .card-3d-wrap.seq-border-active .card-surface::before {
-      display: none !important;
     }
 
     .card-body {
@@ -1059,12 +952,12 @@
       overflow: hidden;
     }
 
-  /*  .card-img-banner::after {
+    .card-img-banner::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6, 11, 22, 0.25) 0%, rgba(6, 11, 22, 0.82) 100%);
-    } */
+      background: linear-gradient(180deg, rgba(6, 11, 22, 0.18) 0%, rgba(6, 11, 22, 0.72) 100%);
+    }
 
     .card-badge-tag {
       position: absolute;
@@ -1787,11 +1680,8 @@
       let indiceCarrossel = 0;
       let indiceInsightIA = 0;
       let autoPlayAtivo = true;
-      let efeitosAtivos = true;
       let timerCarrossel = null;
       let assinaturaDomAtual = "";
-      let timerBordaSeq = null;
-      let indiceBordaSeq = 0;
       const pilhaHistoricoAbas = ["home.html"];
 
       let modoIconeAtivo = "nativo";
@@ -2788,7 +2678,6 @@
               return criarHtmlCard(item, favs, idx, slotClass);
             }).join("");
             vincularEventosCards();
-            aplicarTilt3D();
           }
         } else if (modoVisualizacao === "grade") {
           const novaAssinatura = `grade|${modoIconeAtivo}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
@@ -2796,7 +2685,6 @@
             assinaturaDomAtual = novaAssinatura;
             cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
             vincularEventosCards();
-            aplicarTilt3D();
           }
         } else {
           const listaExibida = [];
@@ -2808,11 +2696,8 @@
             assinaturaDomAtual = novaAssinatura;
             cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
             vincularEventosCards();
-            aplicarTilt3D();
           }
         }
-
-        iniciarSequenciaBordaCards(false);
 
         if (total > 1 && modoVisualizacao !== "grade") {
           paginationDots.style.display = "flex";
@@ -2876,61 +2761,6 @@
           });
         });
       }
-
-      function aplicarTilt3D() {
-        document.querySelectorAll(".card-3d-wrap:not(.sem-acesso):not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
-          const surface = wrap.querySelector(".card-surface");
-          if (!surface || wrap.dataset.tiltBound) return;
-          wrap.dataset.tiltBound = "1";
-          wrap.addEventListener("mousemove", (e) => {
-            if (!efeitosAtivos || modoVisualizacao === "3d") return;
-            const rect = wrap.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
-            surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
-          });
-          wrap.addEventListener("mouseleave", () => {
-            surface.style.setProperty("--ry", "0deg");
-            surface.style.setProperty("--rx", "0deg");
-          });
-        });
-      }
-
-      function alternarEfeitos() {
-        efeitosAtivos = !efeitosAtivos;
-        document.body.classList.toggle("effects-off", !efeitosAtivos);
-
-        const btnEfeitos = document.getElementById("btnToggleEfeitos");
-        const txtEfeitos = document.getElementById("txtEfeitos");
-        if (btnEfeitos) {
-          btnEfeitos.className = efeitosAtivos ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
-        }
-        if (txtEfeitos) {
-          txtEfeitos.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
-        }
-
-        const mobBtnEfeitos = document.getElementById("mobBtnEfeitos");
-        const mobTxtEfeitos = document.getElementById("mobTxtEfeitos");
-        if (mobBtnEfeitos) mobBtnEfeitos.classList.toggle("active", efeitosAtivos);
-        if (mobTxtEfeitos) mobTxtEfeitos.textContent = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
-
-        if (!efeitosAtivos) {
-          clearTimeout(timerBordaSeq);
-          cardsWrapper.querySelectorAll(".card-3d-wrap.seq-border-active").forEach(c => {
-            c.classList.remove("seq-border-active");
-          });
-          cardsWrapper.querySelectorAll(".card-surface").forEach(s => {
-            s.style.setProperty("--ry", "0deg");
-            s.style.setProperty("--rx", "0deg");
-          });
-        } else {
-          iniciarSequenciaBordaCards(false);
-        }
-      }
-
-      document.getElementById("btnToggleEfeitos").addEventListener("click", alternarEfeitos);
-      document.getElementById("mobBtnEfeitos").addEventListener("click", alternarEfeitos);
 
       function abrirDrawerDetalhes(key) {
         fecharCopilotoIA();
@@ -3129,61 +2959,6 @@
         }
         if (modoVisualizacao === "carrossel") renderizarCards(true);
       });
-
-      function obterDuracaoGiroBordaMs() {
-        const val = getComputedStyle(document.documentElement).getPropertyValue("--card-turn").trim();
-        if (val.endsWith("ms")) return Math.max(400, parseFloat(val) || 4200);
-        if (val.endsWith("s")) return Math.max(400, (parseFloat(val) || 4.2) * 1000);
-        return 4200;
-      }
-
-      function obterWrapsVisiveisBorda360() {
-        const wraps = Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap:not(.sem-acesso)"));
-        if (modoVisualizacao === "3d") {
-          const centro = wraps.filter(w => w.classList.contains("slot-center"));
-          return centro.length ? centro : wraps;
-        }
-        return wraps.filter(w => !w.classList.contains("slot-hidden"));
-      }
-
-      function aplicarDestaqueEmWrap360(wrapAlvo, reiniciarAnimacao = true) {
-        cardsWrapper.querySelectorAll(".card-3d-wrap.seq-border-active").forEach(c => {
-          c.classList.remove("seq-border-active");
-        });
-        if (!wrapAlvo || !efeitosAtivos) return;
-        const surface = wrapAlvo.querySelector(".card-surface");
-        if (surface && reiniciarAnimacao) {
-          surface.style.setProperty("--sweep-angle", "0deg");
-          void surface.offsetWidth;
-        }
-        wrapAlvo.classList.add("seq-border-active");
-      }
-
-      function executarPassoBordaVisiveis360() {
-        clearTimeout(timerBordaSeq);
-        if (!efeitosAtivos) return;
-        const visiveis = obterWrapsVisiveisBorda360();
-        if (!visiveis.length) return;
-
-        if (indiceBordaSeq >= visiveis.length) {
-          indiceBordaSeq = 0;
-        }
-
-        const alvo = visiveis[indiceBordaSeq];
-        aplicarDestaqueEmWrap360(alvo, true);
-
-        const duracaoMs = obterDuracaoGiroBordaMs();
-        indiceBordaSeq = (indiceBordaSeq + 1) % visiveis.length;
-
-        timerBordaSeq = setTimeout(() => {
-          executarPassoBordaVisiveis360();
-        }, duracaoMs);
-      }
-
-      function iniciarSequenciaBordaCards(reiniciarIndice = false) {
-        if (reiniciarIndice) indiceBordaSeq = 0;
-        executarPassoBordaVisiveis360();
-      }
 
       reaplicarTodosOsIcones();
       iniciarLocalizacaoClima();
