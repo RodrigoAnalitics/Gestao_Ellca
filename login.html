@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Acesso Restrito | Portal Corporativo Ellca • Max Star 2.0</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,6 +12,50 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <style>
+    :root {
+      --shell-max-w: clamp(320px, 94vw, 1240px);
+      --shell-pad-y: clamp(10px, 1.8vh, 22px);
+      --shell-pad-x: clamp(12px, 2.5vw, 28px);
+      --shell-gap: clamp(10px, 1.6vh, 18px);
+
+      --nav-gap: clamp(8px, 1.2vw, 14px);
+      --logo-h: clamp(28px, 4vw, 36px);
+      --logo-font: clamp(16px, 2vw, 20px);
+      --pill-font: clamp(8.5px, 1vw, 10.5px);
+      --pill-pad-y: clamp(4px, 0.6vh, 6px);
+      --pill-pad-x: clamp(9px, 1.2vw, 13px);
+      --nav-link-font: clamp(9.5px, 1.1vw, 11px);
+
+      --stage-max-w: clamp(310px, 92vw, 960px);
+      --stage-min-h: clamp(340px, 48vh, 455px);
+      --stage-gap: clamp(12px, 2vw, 26px);
+      --panel-radius: clamp(14px, 2vw, 20px);
+      --panel-pad: clamp(14px, 2.4vw, 24px);
+
+      --kicker-font: clamp(9px, 1.05vw, 10px);
+      --hero-title-font: clamp(18px, 2.4vw, 25px);
+      --hero-desc-font: clamp(11px, 1.2vw, 12.5px);
+      --highlight-gap: clamp(7px, 1vw, 10px);
+      --highlight-pad: clamp(8px, 1.2vw, 12px);
+      --highlight-radius: clamp(10px, 1.3vw, 12px);
+      --highlight-strong-font: clamp(10.5px, 1.15vw, 11.5px);
+      --highlight-small-font: clamp(9px, 1.05vw, 10px);
+
+      --avatar-size: clamp(34px, 4.2vw, 42px);
+      --avatar-font: clamp(11px, 1.3vw, 13px);
+      --card-h2-font: clamp(14px, 1.7vw, 16.5px);
+      --card-sub-font: clamp(10px, 1.15vw, 11.5px);
+      --label-font: clamp(9.5px, 1.05vw, 10px);
+      --input-h: clamp(38px, 5vh, 42px);
+      --input-font: clamp(12px, 1.3vw, 13px);
+      --input-radius: clamp(8px, 1.1vw, 10px);
+      --btn-h: clamp(38px, 5vh, 42px);
+      --btn-font: clamp(10.5px, 1.2vw, 11.5px);
+
+      --footer-font: clamp(10px, 1.15vw, 11.5px);
+      --footer-btn-h: clamp(26px, 3.6vh, 30px);
+    }
+
     @property --sweep-angle {
       syntax: "<angle>";
       initial-value: 0deg;
@@ -52,16 +96,16 @@
 
     @keyframes floatCard {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
+      50% { transform: translateY(clamp(-4px, -0.5vh, -2px)); }
     }
 
     @keyframes shakeError {
       0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
+      25% { transform: translateX(clamp(-6px, -1vw, -4px)); }
+      75% { transform: translateX(clamp(4px, 1vw, 6px)); }
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -69,7 +113,7 @@
     }
 
     html, body {
-      height: 100%;
+      min-height: 100%;
     }
 
     body {
@@ -82,7 +126,11 @@
       color: #f8fafc;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: clamp(14px, 2vh, 22px) clamp(16px, 2.5vw, 28px);
+      padding:
+        calc(var(--shell-pad-y) + env(safe-area-inset-top, 0px))
+        calc(var(--shell-pad-x) + env(safe-area-inset-right, 0px))
+        calc(var(--shell-pad-y) + env(safe-area-inset-bottom, 0px))
+        calc(var(--shell-pad-x) + env(safe-area-inset-left, 0px));
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
@@ -92,14 +140,14 @@
 
     /* Trava de largura máxima para não esticar em telas grandes */
     .page-shell {
-      max-width: 1240px;
+      max-width: var(--shell-max-w);
       width: 100%;
-      min-height: calc(100dvh - clamp(28px, 4vh, 44px));
+      min-height: calc(100dvh - (var(--shell-pad-y) * 2));
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: clamp(12px, 1.8vh, 18px);
+      gap: var(--shell-gap);
     }
 
     /* ================= TOPO ================= */
@@ -108,8 +156,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      padding: 2px;
+      gap: var(--nav-gap);
+      padding: clamp(2px, 0.4vh, 4px);
       flex-shrink: 0;
     }
 
@@ -117,23 +165,24 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: clamp(8px, 1.2vw, 12px);
+      min-width: 0;
     }
 
     .brand-logo {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: clamp(6px, 1vw, 10px);
       text-decoration: none;
       color: #ffffff;
       font-weight: 800;
-      font-size: 18px;
+      font-size: var(--logo-font);
     }
 
     .brand-logo img {
-      height: 36px;
+      height: var(--logo-h);
       width: auto;
-      max-width: 155px;
+      max-width: clamp(110px, 18vw, 155px);
       object-fit: contain;
       display: block;
     }
@@ -143,61 +192,63 @@
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 20px;
+      font-size: var(--logo-font);
       color: #60a5fa;
     }
 
     .module-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
+      gap: clamp(5px, 0.8vw, 7px);
+      padding: var(--pill-pad-y) var(--pill-pad-x);
       border-radius: 999px;
       background: rgba(14, 165, 233, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.38);
       color: #38bdf8;
-      font-size: 10.5px;
+      font-size: var(--pill-font);
       font-weight: 800;
-      letter-spacing: 0.45px;
+      letter-spacing: clamp(0.3px, 0.06vw, 0.45px);
       text-transform: uppercase;
     }
 
     .module-pill .dot {
-      width: 6px;
-      height: 6px;
+      width: clamp(5px, 0.7vw, 6.5px);
+      height: clamp(5px, 0.7vw, 6.5px);
       border-radius: 50%;
       background: #34d399;
       box-shadow: 0 0 8px #34d399;
       animation: pulseDot 2s infinite;
+      flex-shrink: 0;
     }
 
     .max-star-tag {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 11px;
+      gap: clamp(4px, 0.6vw, 6px);
+      padding: var(--pill-pad-y) var(--pill-pad-x);
       border-radius: 999px;
       background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(56, 189, 248, 0.16));
       border: 1px solid rgba(250, 204, 21, 0.45);
       color: #fde047;
-      font-size: 10px;
+      font-size: var(--pill-font);
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: clamp(0.4px, 0.08vw, 0.65px);
       text-transform: uppercase;
     }
 
     .top-nav-link {
       text-decoration: none;
       color: #cbd5e1;
-      font-size: 11px;
+      font-size: var(--nav-link-font);
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: clamp(0.25px, 0.05vw, 0.45px);
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      gap: clamp(5px, 0.7vw, 7px);
+      min-height: clamp(30px, 4vh, 34px);
+      padding: clamp(4px, 0.6vh, 6px) clamp(9px, 1.3vw, 13px);
+      border-radius: clamp(7px, 0.9vw, 9px);
       border: 1px solid rgba(56, 189, 248, 0.22);
       background: rgba(15, 23, 42, 0.65);
       transition: all 0.2s ease;
@@ -212,19 +263,19 @@
     /* ================= ÁREA CENTRAL DE LOGIN PROPORCIONAL ================= */
     .login-stage {
       display: grid;
-      grid-template-columns: minmax(310px, 1.05fr) minmax(330px, 405px);
-      gap: clamp(18px, 2.2vw, 26px);
+      grid-template-columns: repeat(auto-fit, minmax(clamp(280px, 42vw, 430px), 1fr));
+      gap: var(--stage-gap);
       align-items: stretch;
-      max-width: 960px;
+      max-width: var(--stage-max-w);
       width: 100%;
-      min-height: clamp(390px, 50vh, 450px);
+      min-height: var(--stage-min-h);
       margin: auto;
-      padding: 4px 0;
+      padding: clamp(2px, 0.5vh, 6px) 0;
     }
 
     .login-hero-side {
-      border-radius: 20px;
-      padding: clamp(18px, 2.4vw, 24px);
+      border-radius: var(--panel-radius);
+      padding: var(--panel-pad);
       background:
         linear-gradient(145deg, rgba(14, 32, 66, 0.86) 0%, rgba(9, 17, 36, 0.92) 65%, rgba(15, 32, 64, 0.84) 100%),
         url('img/Capa_home.jpg') center/cover no-repeat;
@@ -235,27 +286,27 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: clamp(10px, 1.5vh, 14px);
     }
 
     .login-hero-top {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: clamp(5px, 0.8vh, 8px);
     }
 
     .hero-kicker {
-      font-size: 10px;
+      font-size: var(--kicker-font);
       font-weight: 800;
-      letter-spacing: 0.95px;
+      letter-spacing: clamp(0.6px, 0.12vw, 0.95px);
       text-transform: uppercase;
       color: #38bdf8;
     }
 
     .hero-title {
-      font-size: clamp(20px, 2vw, 24px);
+      font-size: var(--hero-title-font);
       font-weight: 900;
-      line-height: 1.15;
+      line-height: clamp(1.1, 1.15, 1.2);
       color: #ffffff;
       text-transform: uppercase;
     }
@@ -263,45 +314,45 @@
     .hero-title span { color: #38bdf8; }
 
     .hero-desc {
-      font-size: 12px;
-      line-height: 1.5;
+      font-size: var(--hero-desc-font);
+      line-height: clamp(1.4, 1.5, 1.6);
       color: #cbd5e1;
     }
 
     .hero-highlights {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 9px;
-      margin-top: 2px;
+      grid-template-columns: repeat(auto-fit, minmax(clamp(125px, 18vw, 175px), 1fr));
+      gap: var(--highlight-gap);
+      margin-top: clamp(2px, 0.4vh, 4px);
     }
 
     .highlight-box {
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: var(--highlight-pad);
+      border-radius: var(--highlight-radius);
       background: rgba(5, 10, 22, 0.74);
       border: 1px solid rgba(56, 189, 248, 0.24);
     }
 
     .highlight-box i {
       color: #38bdf8;
-      font-size: 12.5px;
-      margin-bottom: 4px;
+      font-size: clamp(11.5px, 1.3vw, 13px);
+      margin-bottom: clamp(3px, 0.5vh, 5px);
       display: block;
     }
 
     .highlight-box strong {
       display: block;
-      font-size: 11px;
+      font-size: var(--highlight-strong-font);
       font-weight: 800;
       color: #f8fafc;
     }
 
     .highlight-box small {
       display: block;
-      font-size: 10px;
-      line-height: 1.3;
+      font-size: var(--highlight-small-font);
+      line-height: clamp(1.25, 1.35, 1.45);
       color: #94a3b8;
-      margin-top: 2px;
+      margin-top: clamp(2px, 0.3vh, 3px);
     }
 
     /* CARD DE LOGIN COM ALTURA EQUILIBRADA E BORDA ANIMADA */
@@ -318,7 +369,7 @@
       --edge-c: #93c5fd;
       position: relative;
       width: 100%;
-      border-radius: 20px;
+      border-radius: var(--panel-radius);
       background: linear-gradient(160deg, rgba(17, 35, 68, 0.68) 0%, rgba(7, 15, 32, 0.82) 100%);
       backdrop-filter: blur(24px) saturate(160%);
       -webkit-backdrop-filter: blur(24px) saturate(160%);
@@ -335,8 +386,8 @@
       content: "";
       position: absolute;
       inset: 0;
-      border-radius: 20px;
-      padding: 2px;
+      border-radius: var(--panel-radius);
+      padding: clamp(1.5px, 0.22vw, 2.2px);
       background: conic-gradient(
         from var(--sweep-angle),
         transparent 0deg,
@@ -359,17 +410,17 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      padding: clamp(18px, 2.2vw, 24px) clamp(18px, 2.2vw, 24px);
+      padding: var(--panel-pad);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: clamp(10px, 1.5vh, 14px);
     }
 
     .login-fields-group {
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: clamp(9px, 1.4vh, 12px);
       margin: auto 0;
       width: 100%;
     }
@@ -377,7 +428,7 @@
     .login-actions-group {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: clamp(6px, 1vh, 9px);
       width: 100%;
     }
 
@@ -385,34 +436,34 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
+      gap: clamp(8px, 1.4vw, 12px);
+      padding-bottom: clamp(8px, 1.2vh, 11px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .login-header-row h2 {
-      font-size: 16px;
+      font-size: var(--card-h2-font);
       font-weight: 900;
       color: #ffffff;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: clamp(0.25px, 0.05vw, 0.45px);
     }
 
     .login-header-row p {
-      font-size: 11px;
+      font-size: var(--card-sub-font);
       color: #94a3b8;
-      margin-top: 2px;
+      margin-top: clamp(2px, 0.3vh, 3px);
     }
 
     .user-avatar-ring {
-      width: 40px;
-      height: 40px;
+      width: var(--avatar-size);
+      height: var(--avatar-size);
       border-radius: 50%;
       border: 1.5px solid #38bdf8;
       background: rgba(15, 23, 42, 0.9);
       box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
       color: #7dd3fc;
-      font-size: 12.5px;
+      font-size: var(--avatar-font);
       font-weight: 800;
       display: inline-flex;
       align-items: center;
@@ -423,13 +474,13 @@
     .field-group {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: clamp(4px, 0.6vh, 6px);
     }
 
     .field-label {
-      font-size: 10px;
+      font-size: var(--label-font);
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: clamp(0.4px, 0.08vw, 0.65px);
       text-transform: uppercase;
       color: #38bdf8;
       padding-left: 2px;
@@ -443,22 +494,22 @@
 
     .input-wrap i.prefix-icon {
       position: absolute;
-      left: 13px;
+      left: clamp(11px, 1.5vw, 13px);
       color: #94a3b8;
-      font-size: 12.5px;
+      font-size: clamp(11.5px, 1.3vw, 12.5px);
       pointer-events: none;
       transition: color 0.2s ease;
     }
 
     .form-input {
       width: 100%;
-      height: 40px;
-      padding: 0 38px 0 36px;
-      border-radius: 10px;
+      height: var(--input-h);
+      padding: 0 clamp(34px, 4.5vw, 38px) 0 clamp(32px, 4.2vw, 36px);
+      border-radius: var(--input-radius);
       background: rgba(5, 10, 22, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.30);
       color: #f8fafc;
-      font-size: 12.5px;
+      font-size: var(--input-font);
       outline: none;
       transition: all 0.2s ease;
     }
@@ -474,14 +525,14 @@
 
     .toggle-pass-btn {
       position: absolute;
-      right: 10px;
-      width: 30px;
-      height: 30px;
+      right: clamp(8px, 1.2vw, 10px);
+      width: clamp(28px, 3.6vw, 32px);
+      height: clamp(28px, 3.6vh, 32px);
       background: none;
       border: none;
       color: #94a3b8;
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: clamp(11.5px, 1.3vw, 12.5px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -492,16 +543,16 @@
 
     .feedback-msg {
       display: none;
-      padding: 9px 12px;
-      border-radius: 9px;
+      padding: clamp(7px, 1vh, 10px) clamp(10px, 1.4vw, 13px);
+      border-radius: clamp(7px, 1vw, 9px);
       background: rgba(239, 68, 68, 0.15);
       border: 1px solid rgba(248, 113, 113, 0.45);
       color: #fca5a5;
-      font-size: 11px;
+      font-size: clamp(10.5px, 1.15vw, 11.5px);
       font-weight: 600;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: clamp(6px, 0.9vw, 8px);
     }
 
     .feedback-msg.show {
@@ -511,20 +562,21 @@
 
     .btn-entrar {
       width: 100%;
-      height: 40px;
-      border-radius: 10px;
+      height: var(--btn-h);
+      padding: 0 clamp(12px, 2vw, 18px);
+      border-radius: var(--input-radius);
       border: 1px solid rgba(125, 211, 252, 0.75);
       background: linear-gradient(90deg, #2563eb, #38bdf8);
       color: #040d1e;
-      font-size: 11.5px;
+      font-size: var(--btn-font);
       font-weight: 900;
-      letter-spacing: 0.9px;
+      letter-spacing: clamp(0.6px, 0.12vw, 0.95px);
       text-transform: uppercase;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: clamp(6px, 0.9vw, 8px);
       box-shadow: 0 6px 20px rgba(37, 99, 235, 0.35);
       transition: all 0.2s ease;
     }
@@ -536,17 +588,17 @@
 
     .login-footer-link {
       text-align: center;
-      padding-top: 2px;
+      padding-top: clamp(2px, 0.3vh, 4px);
     }
 
     .login-footer-link a {
       text-decoration: none;
       color: #94a3b8;
-      font-size: 11px;
+      font-size: clamp(10px, 1.15vw, 11px);
       font-weight: 600;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: clamp(5px, 0.7vw, 7px);
       transition: color 0.2s ease;
     }
 
@@ -554,13 +606,13 @@
 
     /* ================= RODAPÉ ================= */
     .ellca-official-footer {
-      padding: 4px 2px 2px;
+      padding: clamp(2px, 0.4vh, 6px) 2px 2px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: 11.5px;
+      gap: clamp(8px, 1.2vw, 12px);
+      font-size: var(--footer-font);
       color: #94a3b8;
       flex-shrink: 0;
     }
@@ -569,24 +621,24 @@
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: clamp(6px, 0.9vw, 8px);
     }
 
     .footer-system-text strong { color: #f8fafc; font-weight: 700; }
 
     .btn-footer-support {
-      height: 28px;
-      padding: 0 12px;
+      height: var(--footer-btn-h);
+      padding: 0 clamp(10px, 1.4vw, 13px);
       border-radius: 999px;
       background: rgba(15, 23, 42, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #cbd5e1;
-      font-size: 11px;
+      font-size: clamp(10px, 1.1vw, 11px);
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: clamp(5px, 0.7vw, 7px);
       transition: all 0.2s ease;
     }
 
@@ -596,20 +648,15 @@
       background: rgba(56, 189, 248, 0.14);
     }
 
+    /* Ajustes para telas estreitas ou tablets em coluna única */
     @media (max-width: 860px) {
       .login-stage {
-        grid-template-columns: 1fr;
-        max-width: 440px;
+        max-width: clamp(320px, 88vw, 520px);
         min-height: auto;
       }
       .login-card-wrap {
         height: auto;
       }
-    }
-
-    @media (max-width: 520px) {
-      .login-card-body { padding: 20px 18px 18px; }
-      .hero-highlights { grid-template-columns: 1fr; }
     }
   </style>
 </head>
