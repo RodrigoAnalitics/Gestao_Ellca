@@ -4,12 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Acesso Restrito | Portal Corporativo Ellca • Max Star 2.0</title>
+  <title>Acesso Restrito | Portal Corporativo Ellca</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 
   <style>
     :root {
@@ -136,9 +135,23 @@
       overflow-x: hidden;
     }
 
+    /* ================= SISTEMA DE ÍCONES SVG INLINE ================= */
+    .ico-svg {
+      width: 1.15em;
+      height: 1.15em;
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.35;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      overflow: visible;
+    }
+
     .tabular { font-variant-numeric: tabular-nums; }
 
-    /* Trava de largura máxima para não esticar em telas grandes */
     .page-shell {
       max-width: var(--shell-max-w);
       width: 100%;
@@ -219,21 +232,6 @@
       box-shadow: 0 0 8px #34d399;
       animation: pulseDot 2s infinite;
       flex-shrink: 0;
-    }
-
-    .max-star-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: clamp(4px, 0.6vw, 6px);
-      padding: var(--pill-pad-y) var(--pill-pad-x);
-      border-radius: 999px;
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.18), rgba(56, 189, 248, 0.16));
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      color: #fde047;
-      font-size: var(--pill-font);
-      font-weight: 800;
-      letter-spacing: clamp(0.4px, 0.08vw, 0.65px);
-      text-transform: uppercase;
     }
 
     .top-nav-link {
@@ -333,10 +331,11 @@
       border: 1px solid rgba(56, 189, 248, 0.24);
     }
 
-    .highlight-box i {
+    .highlight-box .ico-svg {
       color: #38bdf8;
-      font-size: clamp(11.5px, 1.3vw, 13px);
-      margin-bottom: clamp(3px, 0.5vh, 5px);
+      width: clamp(15px, 1.6vw, 17px);
+      height: clamp(15px, 1.6vw, 17px);
+      margin-bottom: clamp(4px, 0.6vh, 6px);
       display: block;
     }
 
@@ -492,11 +491,12 @@
       align-items: center;
     }
 
-    .input-wrap i.prefix-icon {
+    .input-wrap .prefix-icon {
       position: absolute;
       left: clamp(11px, 1.5vw, 13px);
       color: #94a3b8;
-      font-size: clamp(11.5px, 1.3vw, 12.5px);
+      width: clamp(14px, 1.5vw, 15px);
+      height: clamp(14px, 1.5vw, 15px);
       pointer-events: none;
       transition: color 0.2s ease;
     }
@@ -504,7 +504,7 @@
     .form-input {
       width: 100%;
       height: var(--input-h);
-      padding: 0 clamp(34px, 4.5vw, 38px) 0 clamp(32px, 4.2vw, 36px);
+      padding: 0 clamp(36px, 4.5vw, 40px) 0 clamp(34px, 4.2vw, 38px);
       border-radius: var(--input-radius);
       background: rgba(5, 10, 22, 0.88);
       border: 1px solid rgba(56, 189, 248, 0.30);
@@ -519,7 +519,7 @@
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
     }
 
-    .input-wrap:focus-within i.prefix-icon {
+    .input-wrap:focus-within .prefix-icon {
       color: #38bdf8;
     }
 
@@ -532,7 +532,6 @@
       border: none;
       color: #94a3b8;
       cursor: pointer;
-      font-size: clamp(11.5px, 1.3vw, 12.5px);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -648,7 +647,6 @@
       background: rgba(56, 189, 248, 0.14);
     }
 
-    /* Ajustes para telas estreitas ou tablets em coluna única */
     @media (max-width: 860px) {
       .login-stage {
         max-width: clamp(320px, 88vw, 520px);
@@ -677,14 +675,11 @@
           <span class="dot"></span>
           REDES ONLINE • 12ms · AUTENTICAÇÃO
         </span>
-
-        <span class="max-star-tag">
-          <i class="fa-solid fa-star"></i> MAX STAR 2.0
-        </span>
       </div>
 
       <a href="index.html" class="top-nav-link">
-        <i class="fa-solid fa-arrow-left"></i> CAPA
+        <svg class="ico-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        CAPA
       </a>
     </header>
 
@@ -701,23 +696,23 @@
 
         <div class="hero-highlights">
           <div class="highlight-box">
-            <i class="fa-solid fa-user-shield"></i>
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
             <strong>Permissões por Setor</strong>
             <small>Acesso alinhado ao seu perfil na empresa</small>
           </div>
           <div class="highlight-box">
-            <i class="fa-solid fa-chart-pie"></i>
-            <strong>Dashboards & BI</strong>
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>
+            <strong>Dashboards &amp; BI</strong>
             <small>Indicadores sincronizados em tempo real</small>
           </div>
           <div class="highlight-box">
-            <i class="fa-solid fa-file-excel"></i>
-            <strong>Planilhas & Auditoria</strong>
+            <svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+            <strong>Planilhas &amp; Auditoria</strong>
             <small>Controle de dados e rotinas operacionais</small>
           </div>
           <div class="highlight-box">
-            <i class="fa-solid fa-star"></i>
-            <strong>Max Star 2.0</strong>
+            <svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>
+            <strong>Central Integrada</strong>
             <small>Carrossel 3D, favoritos e navegação ágil</small>
           </div>
         </div>
@@ -736,14 +731,14 @@
 
             <div class="login-fields-group">
               <div id="loginError" class="feedback-msg" role="alert">
-                <i class="fas fa-exclamation-triangle"></i>
+                <svg class="ico-svg" viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="0.6" fill="currentColor" stroke="none"/></svg>
                 <span>Usuário ou senha incorretos.</span>
               </div>
 
               <div class="field-group">
                 <label class="field-label" for="username">Usuário</label>
                 <div class="input-wrap">
-                  <i class="fas fa-user prefix-icon"></i>
+                  <svg class="ico-svg prefix-icon" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                   <input
                     type="text"
                     id="username"
@@ -758,7 +753,7 @@
               <div class="field-group">
                 <label class="field-label" for="password">Senha</label>
                 <div class="input-wrap">
-                  <i class="fas fa-lock prefix-icon"></i>
+                  <svg class="ico-svg prefix-icon" viewBox="0 0 24 24"><rect x="3.5" y="11" width="17" height="10.5" rx="2.2"/><path d="M7.5 11V7.2a4.5 4.5 0 0 1 9 0V11"/></svg>
                   <input
                     type="password"
                     id="password"
@@ -767,8 +762,8 @@
                     autocomplete="current-password"
                     required
                   />
-                  <button type="button" class="toggle-pass-btn" id="togglePass" title="Mostrar/Ocultar senha">
-                    <i class="fas fa-eye"></i>
+                  <button type="button" class="toggle-pass-btn" id="togglePass" title="Mostrar/Ocultar senha" aria-label="Mostrar ou ocultar senha">
+                    <svg class="ico-svg" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
                   </button>
                 </div>
               </div>
@@ -776,12 +771,14 @@
 
             <div class="login-actions-group">
               <button type="submit" class="btn-entrar">
-                <i class="fas fa-sign-in-alt"></i> Acessar Painéis
+                <svg class="ico-svg" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                Acessar Painéis
               </button>
 
               <div class="login-footer-link">
                 <a href="index.html">
-                  <i class="fas fa-arrow-left"></i> Voltar para a capa
+                  <svg class="ico-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                  Voltar para a capa
                 </a>
               </div>
             </div>
@@ -793,13 +790,17 @@
     <!-- RODAPÉ -->
     <footer class="ellca-official-footer">
       <div class="footer-system-text">
-        <span><i class="fa-solid fa-shield-halved" style="color:#64748b;"></i> Sistema ELLCA <strong>v2.5.0 · Max Star 2.0</strong></span>
+        <span>
+          <svg class="ico-svg" style="color:#64748b;" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>
+          Sistema ELLCA <strong>v2.5.0</strong>
+        </span>
         <span>•</span>
         <span>Módulo: <strong>Autenticação</strong></span>
       </div>
 
       <button type="button" class="btn-footer-support" title="Rodrigo.lopes@ellca2.com.br" onclick="alert('E-mail de suporte: Rodrigo.lopes@ellca2.com.br')">
-        <i class="fa-solid fa-headset" style="color:#38bdf8;"></i> Suporte
+        <svg class="ico-svg" style="color:#38bdf8;" viewBox="0 0 24 24"><path d="M3.2 18v-6a8.8 8.8 0 0 1 17.6 0v6"/><path d="M20.8 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3.2 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3.2z"/></svg>
+        Suporte
       </button>
     </footer>
 
@@ -831,6 +832,9 @@
       { user: 'jacqueline.moura@ellca2.com.br', pass: '4544', nome: 'Jacqueline Pimentel', setores: ['infraestrutura'] },
       { user: 'fernanda.bezerra@ellca2.com.br', pass: '4802', nome: 'Fernanda Dantas', setores: ['infraestrutura'] }
     ];
+
+    const SVG_EYE_OPEN = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const SVG_EYE_CLOSED = '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>';
 
     const form = document.getElementById('loginForm');
     const errorBox = document.getElementById('loginError');
@@ -874,7 +878,7 @@
     togglePassBtn.addEventListener('click', () => {
       const isPass = passInput.type === 'password';
       passInput.type = isPass ? 'text' : 'password';
-      togglePassBtn.innerHTML = isPass ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+      togglePassBtn.innerHTML = isPass ? SVG_EYE_CLOSED : SVG_EYE_OPEN;
     });
 
     form.addEventListener('submit', (e) => {
