@@ -64,7 +64,7 @@
       to { --sweep-angle: 360deg; }
     }
 
-    /* Destaque contínuo / corrida linear entre os cards sem ficar saltando ou voltando */
+    /* Luz dourada percorre cada card no seu turno e só troca os cards após completar a rodada visível */
     @keyframes cardGlowRelay {
       0% {
         opacity: 1;
@@ -76,7 +76,17 @@
           0 0 14px rgba(253, 224, 71, 0.25),
           inset 0 1px 0 rgba(254, 249, 195, 0.32);
       }
-      16%, 100% {
+      calc(100% / var(--card-count) * 0.82) {
+        opacity: 1;
+        background: linear-gradient(160deg, rgba(56, 42, 14, 0.78) 0%, rgba(15, 23, 42, 0.86) 100%);
+        border-color: rgba(250, 204, 21, 0.82);
+        box-shadow:
+          0 20px 44px rgba(0, 0, 0, 0.70),
+          0 0 32px rgba(250, 204, 21, 0.34),
+          0 0 14px rgba(253, 224, 71, 0.25),
+          inset 0 1px 0 rgba(254, 249, 195, 0.32);
+      }
+      calc(100% / var(--card-count) * 0.98), 100% {
         opacity: 0.78;
         background: linear-gradient(160deg, rgba(28, 25, 16, 0.56) 0%, rgba(11, 17, 32, 0.68) 100%);
         border-color: rgba(250, 204, 21, 0.22);
@@ -86,7 +96,8 @@
 
     @keyframes borderBeamRelay {
       0% { opacity: 1; }
-      16%, 100% { opacity: 0; }
+      calc(100% / var(--card-count) * 0.82) { opacity: 1; }
+      calc(100% / var(--card-count) * 0.98), 100% { opacity: 0; }
     }
 
     /* Alternância periódica das cores do feixe luminoso mantendo identidade executiva dourada + acentos */
@@ -2643,17 +2654,25 @@
         return 4;
       }
 
-      function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "", totalCards = 1) {
+      const PASSO_LUZ_SEG = 2.6;
+
+      function obterCicloRodadaLuz(qtdCardsVisiveis = 4) {
+        const qtd = Math.max(1, qtdCardsVisiveis);
+        return Number((qtd * PASSO_LUZ_SEG).toFixed(2));
+      }
+
+      function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "", totalCards = 1, cicloRodadaSeg = null) {
         const permitido = usuarioTemAcesso(mod);
         const travado = rotaTravada(mod.url);
         const isFav = favs.includes(mod.key);
-        const passoSeg = 3.2;
-        const cicloTotalSeg = Math.max(passoSeg, totalCards * passoSeg);
-        const relayDelay = `-${(slotIdx * passoSeg).toFixed(1)}s`;
+        const qtdSlots = Math.max(1, totalCards);
+        const cicloTotalSeg = cicloRodadaSeg || obterCicloRodadaLuz(qtdSlots);
+        const duracaoPorCard = cicloTotalSeg / qtdSlots;
+        const relayDelay = `-${(slotIdx * duracaoPorCard).toFixed(2)}s`;
 
         return `
           <div class="card-3d-wrap ${slotClass} ${permitido ? "" : "sem-acesso"}" data-slot-idx="${slotIdx}" data-mod-key="${mod.key}">
-            <div class="card-surface" style="--card-count: ${Math.max(1, totalCards)}; --cycle-total: ${cicloTotalSeg.toFixed(1)}s; --relay-delay: ${relayDelay};">
+            <div class="card-surface" style="--card-count: ${qtdSlots}; --card-turn: ${duracaoPorCard.toFixed(2)}s; --cycle-total: ${cicloTotalSeg.toFixed(2)}s; --relay-delay: ${relayDelay};">
               <div class="card-body">
                 <div class="card-img-banner" style="background-image: url('${mod.imagem}');">
                   <span class="card-badge-tag ${!permitido ? "locked" : (mod.badgeGold ? "gold" : "")}">
@@ -2766,11 +2785,15 @@
         } else {
           const listaExibida = [];
           for (let i = 0; i < qtdVisivel; i++) listaExibida.push(itens[(indiceCarrossel + i) % total]);
-          document.documentElement.style.setProperty("--card-count", Math.max(1, listaExibida.length));
+          const qtdSlotsVisiveis = Math.max(1, listaExibida.length);
+          const cicloRodadaSeg = obterCicloRodadaLuz(qtdSlotsVisiveis);
+          document.documentElement.style.setProperty("--card-count", qtdSlotsVisiveis);
+          document.documentElement.style.setProperty("--cycle-total", `${cicloRodadaSeg}s`);
+          document.documentElement.style.setProperty("--card-turn", `${(cicloRodadaSeg / qtdSlotsVisiveis).toFixed(2)}s`);
           const novaAssinatura = `carrossel|${modoIconeAtivo}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
           if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
             assinaturaDomAtual = novaAssinatura;
-            cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
+            cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "", qtdSlotsVisiveis, cicloRodadaSeg)).join("");
             vincularEventosCards();
             aplicarTilt3D();
           }
@@ -2923,7 +2946,10 @@
         document.body.classList.toggle("glow-paused", !autoPlayAtivo);
         if (!autoPlayAtivo || document.hidden) return;
         if (modoVisualizacao === "carrossel" || modoVisualizacao === "3d") {
-          const intervaloMs = modoVisualizacao === "3d" ? 5000 : 9000;
+          const qtdVisivelAtual = modoVisualizacao === "3d" ? 1 : Math.max(1, obterQtdVisivelCarrossel());
+          const intervaloMs = modoVisualizacao === "3d"
+            ? 5000
+            : Math.round(obterCicloRodadaLuz(qtdVisivelAtual) * 1000);
           timerCarrossel = setInterval(() => {
             if (!autoPlayAtivo || document.hidden || modoVisualizacao === "grade") return;
             const total = obterItensFiltrados().length;
