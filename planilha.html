@@ -67,8 +67,11 @@
       font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    html, body {
+    html {
+      height: auto;
       min-height: 100%;
+      overflow-x: hidden;
+      background-color: #050811;
     }
 
     body {
@@ -78,6 +81,7 @@
         radial-gradient(ellipse 65% 48% at 88% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 60%),
         radial-gradient(ellipse 65% 50% at 50% 55%, rgba(29, 78, 216, 0.12) 0%, transparent 70%),
         radial-gradient(ellipse 75% 50% at 50% 98%, rgba(30, 64, 175, 0.18) 0%, transparent 65%);
+      background-attachment: fixed;
       color: #f8fafc;
       min-height: 100vh;
       min-height: 100dvh;
@@ -88,7 +92,6 @@
         calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
       display: flex;
       flex-direction: column;
-      overflow-y: auto;
       overflow-x: hidden;
     }
 
@@ -1468,11 +1471,10 @@
     .details-drawer {
       position: fixed;
       top: 0;
-      right: -105%;
+      right: 0;
+      bottom: 0;
       width: 100%;
       max-width: clamp(280px, 90vw, 410px);
-      height: 100vh;
-      height: 100dvh;
       z-index: 9995;
       background: linear-gradient(170deg, rgba(13, 22, 42, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
       border-left: 1px solid rgba(56, 189, 248, 0.38);
@@ -1481,11 +1483,18 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      transition: right 0.3s ease;
+      transform: translateX(105%);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 0.3s ease, visibility 0.3s ease;
       overflow-y: auto;
     }
 
-    .details-drawer.open { right: 0; }
+    .details-drawer.open {
+      transform: translateX(0);
+      visibility: visible;
+      pointer-events: auto;
+    }
 
     .details-drawer-top {
       display: flex;
@@ -1701,28 +1710,64 @@
     /* ================= LAYOUT MOBILE LIMPO (<= 640px) — IDÊNTICO AO HOME.HTML ================= */
     @media (max-width: 640px) {
       :root {
-        --page-pad-y: clamp(8px, 1.5vh, 18px);
-        --page-pad-x: clamp(8px, 1.1vw, 18px);
-        --page-gap: clamp(8px, 1.2vh, 13px);
+        --page-pad-y: 8px;
+        --page-pad-x: 8px;
+        --page-gap: 8px;
+      }
+
+      .page-container {
+        min-height: 0;
+        height: auto;
+        justify-content: flex-start;
+        gap: 8px;
       }
 
       body.menu-hidden .top-navbar-collapse {
-        max-height: 60px;
+        max-height: 44px;
         opacity: 1;
         transform: none;
         pointer-events: auto;
         margin-bottom: 0;
       }
 
+      .top-navbar {
+        flex-wrap: nowrap !important;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        min-width: 0;
+      }
+
+      .nav-brand-side {
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 5px;
+        overflow: hidden;
+      }
+
       .brand-logo img {
-        height: clamp(22px, 2.8vw, 32px);
-        max-width: clamp(92px, 14vw, 140px);
+        height: 22px;
+        max-width: 82px;
+      }
+
+      .brand-fallback {
+        font-size: 14px;
       }
 
       .user-avatar-ring {
-        width: 24px;
-        height: 24px;
-        font-size: 8.5px;
+        width: 23px;
+        height: 23px;
+        font-size: 8px;
+        flex-shrink: 0;
+      }
+
+      .mobile-menu-actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+        margin-left: auto;
       }
 
       .btn-back-circle {
@@ -1731,18 +1776,28 @@
         font-size: 9px;
       }
 
-      .nav-links-side { display: none; }
-      .mobile-menu-actions { display: inline-flex; }
+      .btn-mobile-dropdown {
+        height: 26px;
+        padding: 0 9px;
+        font-size: 9px;
+        gap: 4px;
+        white-space: nowrap;
+      }
+
+      .nav-links-side { display: none !important; }
       .mobile-dropdown-panel { display: flex; }
 
       .max-star-tag { display: none; }
 
       .module-pill {
-        max-width: 145px;
+        flex: 0 1 auto;
+        min-width: 0;
+        max-width: 112px;
         overflow: hidden;
         text-overflow: ellipsis;
-        font-size: 7.5px;
-        padding: 3px 8px;
+        font-size: 7px;
+        padding: 2.5px 6px;
+        gap: 4px;
       }
 
       .hero-banner {
@@ -1832,8 +1887,9 @@
       }
 
       .carousel-shell {
+        flex: 0 0 auto;
         padding: 8px 9px;
-        min-height: 304px;
+        min-height: 0;
         border-radius: 10px;
         gap: 6px;
       }
@@ -1910,7 +1966,7 @@
       }
     }
 
-    @media (max-width: 400px) {
+    @media (max-width: 420px) {
       .module-pill { display: none; }
       .hero-greeting-pill { font-size: clamp(6.5px, 1.85vw, 7.6px); padding: 2.5px 6px; }
       .cards-track {
