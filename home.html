@@ -6,10 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ELLCA | CENTRAL DE CONTROLE</title>
 
+  <!-- Fonte principal do portal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
+  <!-- Proteção de sessão: redireciona para o login se não estiver autenticado -->
   <script>
     if (sessionStorage.getItem('ellca_auth') !== 'true') {
       window.location.replace('login.html');
@@ -17,23 +19,32 @@
   </script>
 
   <style>
+    /* ==========================================================================
+       1. VARIÁVEIS GLOBAIS DE LAYOUT, DIMENSÕES E ANIMAÇÕES
+       ========================================================================== */
     :root {
+      /* Largura e espaçamento externo da página (barra geral mais comprida no desktop) */
       --page-max-w: clamp(300px, 99vw, 1780px);
-      --page-pad-y: clamp(6px, 1.3vh, 16px);
+      --page-pad-y: clamp(8px, 1.5vh, 18px);
       --page-pad-x: clamp(8px, 1.1vw, 18px);
-      --page-gap: clamp(6px, 1.1vh, 11px);
+      --page-gap: clamp(8px, 1.2vh, 13px);
 
+      /* Dimensões dos cards no modo Carrossel / Grade */
       --card-w: clamp(236px, 21vw, 336px);
-      --card-h: clamp(282px, 39vh, 354px);
-      --card-img-h: clamp(92px, 12.1vh, 145px);
-      --card-3d-w: clamp(236px, 23vw, 332px);
-      --card-3d-h: clamp(296px, 41vh, 362px);
+      --card-h: clamp(282px, 38.5vh, 352px);
+      --card-img-h: clamp(92px, 12vh, 142px);
 
+      /* Dimensões dos cards no modo Carrossel 3D */
+      --card-3d-w: clamp(236px, 23vw, 332px);
+      --card-3d-h: clamp(296px, 40.5vh, 360px);
+
+      /* Ciclo de animação luminosa das bordas dos cards */
       --card-turn: 3.2s;
       --card-count: 5;
       --cycle-total: calc(var(--card-turn) * var(--card-count));
     }
 
+    /* Propriedade animável para o feixe cônico nas bordas dos cards */
     @property --sweep-angle {
       syntax: "<angle>";
       initial-value: 0deg;
@@ -45,6 +56,7 @@
       to { --sweep-angle: 360deg; }
     }
 
+    /* Destaque sequencial (revezamento) de brilho entre os cards */
     @keyframes cardGlowRelay {
       0%, 100% {
         opacity: 0.78;
@@ -76,6 +88,7 @@
       17.5% { opacity: 0; }
     }
 
+    /* Alternância periódica das cores do feixe luminoso */
     @keyframes paletteCycle360 {
       0%, 24.99% { --edge-a: #38bdf8; --edge-b: #2563eb; --edge-c: #bae6fd; }
       25%, 49.99% { --edge-a: #facc15; --edge-b: #f59e0b; --edge-c: #fef08a; }
@@ -83,6 +96,7 @@
       75%, 100% { --edge-a: #818cf8; --edge-b: #06b6d4; --edge-c: #e0e7ff; }
     }
 
+    /* Pulso do indicador verde de status online */
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
       50% { transform: scale(1.35); opacity: 0.65; }
@@ -93,6 +107,9 @@
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
+    /* ==========================================================================
+       2. RESET E FUNDO GLOBAL DA PÁGINA
+       ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -123,7 +140,9 @@
       overflow-x: hidden;
     }
 
-    /* ================= SISTEMA DE ÍCONES SVG BOLD + FALLBACK NATIVO ================= */
+    /* ==========================================================================
+       3. SISTEMA DE ÍCONES SVG BOLD
+       ========================================================================== */
     .ico-svg {
       width: 1.08em;
       height: 1.08em;
@@ -151,8 +170,8 @@
     }
 
     .hero-icon-box .ico-svg {
-      width: clamp(16px, 1.8vw, 21px);
-      height: clamp(16px, 1.8vw, 21px);
+      width: clamp(18px, 2vw, 24px);
+      height: clamp(18px, 2vw, 24px);
       filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.45));
     }
 
@@ -171,11 +190,13 @@
 
     .tabular { font-variant-numeric: tabular-nums; }
 
+    /* Barra de rolagem estilizada */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #050811; }
     ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.38); border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.65); }
 
+    /* Container principal da aplicação */
     .page-container {
       max-width: var(--page-max-w);
       width: 100%;
@@ -187,7 +208,9 @@
       gap: var(--page-gap);
     }
 
-    /* ================= BARRA SUPERIOR RECOLHÍVEL ================= */
+    /* ==========================================================================
+       4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
+       ========================================================================== */
     .top-navbar-collapse {
       max-height: clamp(64px, 16vh, 130px);
       opacity: 1;
@@ -197,6 +220,7 @@
       transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
     }
 
+    /* Quando o botão OCULTAR MENU é ativado no desktop */
     body.menu-hidden .top-navbar-collapse {
       max-height: 0;
       opacity: 0;
@@ -293,6 +317,40 @@
       flex-shrink: 0;
     }
 
+    /* Botão do menu suspenso (oculto no desktop, visível no mobile) */
+    .mobile-menu-actions {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-mobile-dropdown {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(15, 23, 42, 0.92));
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .btn-mobile-dropdown.open {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #bae6fd;
+      color: #040d1e;
+    }
+
+    /* Links de navegação superiores (desktop) */
     .nav-links-side {
       display: flex;
       align-items: center;
@@ -334,6 +392,7 @@
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
     }
 
+    /* Botão circular de voltar para aba anterior */
     .btn-back-circle {
       position: relative;
       overflow: hidden;
@@ -372,24 +431,96 @@
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.62), 0 6px 18px rgba(37, 99, 235, 0.38);
     }
 
-    .btn-back-circle:hover:not(:disabled)::before {
-      transform: translateX(140%);
+    .btn-back-circle:hover:not(:disabled)::before { transform: translateX(140%); }
+    .btn-back-circle:active:not(:disabled) { transform: translateX(-1px) scale(0.95); }
+
+    /* ==========================================================================
+       4B. PAINEL SUSPENSO MOBILE (DROPDOWN DE NAVEGAÇÃO E CONTROLES)
+       ========================================================================== */
+    .mobile-dropdown-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9970;
+      background: rgba(2, 6, 15, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
-    .btn-back-circle:active:not(:disabled) {
-      transform: translateX(-1px) scale(0.95);
+    .mobile-dropdown-backdrop.open { display: block; }
+
+    .mobile-dropdown-panel {
+      display: none;
+      position: fixed;
+      top: calc(48px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 10px;
+      z-index: 9980;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(13, 24, 48, 0.98) 0%, rgba(6, 12, 26, 0.99) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateY(-10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
 
-    .btn-back-circle.has-prev-tab {
-      border-color: rgba(56, 189, 248, 0.88);
-      box-shadow: 0 0 16px rgba(56, 189, 248, 0.34), inset 0 1px 0 rgba(186, 230, 253, 0.42);
+    .mobile-dropdown-panel.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
     }
 
-    /* ================= HERO BANNER ================= */
+    .mobile-dd-section-title {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      padding-left: 2px;
+    }
+
+    .mobile-dd-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-nav-grid .top-nav-link {
+      justify-content: flex-start;
+      padding: 8px 10px;
+      font-size: 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .mobile-dd-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-controls-grid .hero-btn {
+      width: 100%;
+      justify-content: center;
+      height: 31px;
+      font-size: 9px;
+    }
+
+    /* ==========================================================================
+       5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL - MAIS ALTO NO DESKTOP)
+       ========================================================================== */
     .hero-banner {
       position: relative;
+      /* Ajuste aqui a altura mínima e o padding vertical do Hero Banner no desktop */
+      min-height: clamp(132px, 19vh, 184px);
       border-radius: clamp(10px, 1.3vw, 16px);
-      padding: clamp(8px, 1.4vh, 15px) clamp(10px, 1.7vw, 24px);
+      padding: clamp(14px, 2.2vh, 24px) clamp(14px, 1.9vw, 26px);
       background:
         linear-gradient(135deg, rgba(14, 32, 66, 0.82) 0%, rgba(9, 17, 36, 0.86) 55%, rgba(15, 32, 64, 0.80) 100%),
         url('img/Card_dashboard.jpg') center/cover no-repeat;
@@ -401,7 +532,8 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.14);
       display: flex;
       flex-direction: column;
-      gap: clamp(6px, 1vh, 10px);
+      justify-content: space-between;
+      gap: clamp(10px, 1.5vh, 16px);
       overflow: hidden;
       flex-shrink: 0;
     }
@@ -422,15 +554,15 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: clamp(6px, 1.2vw, 16px);
+      gap: clamp(8px, 1.3vw, 18px);
       position: relative;
       z-index: 2;
     }
 
     .hero-title-row {
       display: flex;
-      align-items: flex-start;
-      gap: clamp(7px, 1.1vw, 14px);
+      align-items: center;
+      gap: clamp(9px, 1.2vw, 16px);
       max-width: clamp(260px, 72vw, 1180px);
       flex: 1 1 auto;
       min-width: 0;
@@ -442,9 +574,9 @@
     }
 
     .hero-icon-box {
-      width: clamp(30px, 3.4vw, 42px);
-      height: clamp(30px, 3.4vw, 42px);
-      border-radius: clamp(8px, 1vw, 12px);
+      width: clamp(36px, 3.8vw, 48px);
+      height: clamp(36px, 3.8vw, 48px);
+      border-radius: clamp(9px, 1.1vw, 14px);
       background: linear-gradient(145deg, rgba(37, 99, 235, 0.32), rgba(14, 165, 233, 0.22));
       border: 1px solid rgba(125, 211, 252, 0.45);
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
@@ -452,22 +584,23 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: clamp(14px, 1.5vw, 18px);
+      font-size: clamp(15px, 1.6vw, 20px);
       flex-shrink: 0;
     }
 
+    /* Pílula de saudação, cidade, temperatura e relógio */
     .hero-greeting-pill {
       display: inline-flex;
       align-items: center;
       flex-wrap: nowrap;
-      gap: clamp(3px, 0.65vw, 9px);
+      gap: clamp(4px, 0.65vw, 9px);
       max-width: 100%;
       white-space: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
       -ms-overflow-style: none;
-      min-height: clamp(22px, 3vh, 30px);
-      font-size: clamp(8px, 0.96vw, 11.5px);
+      min-height: clamp(24px, 3.2vh, 32px);
+      font-size: clamp(8.5px, 0.98vw, 11.5px);
       font-weight: 700;
       letter-spacing: 0.08px;
       color: #fef08a;
@@ -476,9 +609,9 @@
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      padding: clamp(3px, 0.5vh, 6px) clamp(6px, 1.15vw, 15px);
-      border-radius: clamp(8px, 2vw, 999px);
-      margin-bottom: clamp(3px, 0.5vh, 6px);
+      padding: clamp(3.5px, 0.55vh, 6.5px) clamp(8px, 1.2vw, 15px);
+      border-radius: 999px;
+      margin-bottom: clamp(4px, 0.65vh, 8px);
     }
 
     .hero-greeting-pill::-webkit-scrollbar { display: none; }
@@ -497,9 +630,9 @@
     .hero-greeting-pill .pill-clock { color: #6ee7b7; }
 
     .hero-main-title {
-      font-size: clamp(13px, 1.5vw, 18px);
+      font-size: clamp(14px, 1.65vw, 20px);
       font-weight: 800;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.25px;
       color: #ffffff;
       text-transform: uppercase;
       line-height: 1.15;
@@ -508,33 +641,34 @@
     .hero-main-title span { color: #38bdf8; }
 
     .hero-subtitle {
-      font-size: clamp(9.2px, 0.98vw, 11.5px);
+      font-size: clamp(9.5px, 1vw, 12px);
       color: #cbd5e1;
-      margin-top: 2px;
-      line-height: 1.3;
+      margin-top: 3px;
+      line-height: 1.35;
     }
 
+    /* Cartões de status à direita do Hero */
     .hero-right-stats {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: clamp(4px, 0.8vw, 10px);
+      gap: clamp(5px, 0.85vw, 11px);
     }
 
     .quick-stat-pill {
-      padding: clamp(4px, 0.75vh, 8px) clamp(7px, 1.15vw, 14px);
-      border-radius: clamp(7px, 1vw, 12px);
+      padding: clamp(6px, 0.95vh, 10px) clamp(9px, 1.25vw, 16px);
+      border-radius: clamp(8px, 1vw, 12px);
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(14px) saturate(150%);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      min-width: clamp(72px, 9vw, 114px);
+      min-width: clamp(78px, 9.5vw, 120px);
     }
 
     .quick-stat-pill small {
       display: block;
-      font-size: clamp(7px, 0.75vw, 9px);
+      font-size: clamp(7.2px, 0.78vw, 9px);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.4px;
@@ -543,26 +677,27 @@
 
     .quick-stat-pill strong {
       display: block;
-      font-size: clamp(9.5px, 1.05vw, 12.5px);
+      font-size: clamp(10px, 1.1vw, 13px);
       font-weight: 800;
       color: #ffffff;
-      margin-top: 1px;
+      margin-top: 2px;
     }
 
+    /* Linha inferior de botões do Hero Banner */
     .hero-actions-row {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
       gap: clamp(4px, 0.65vw, 8px);
-      padding-top: clamp(5px, 0.8vh, 8px);
+      padding-top: clamp(7px, 1vh, 11px);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       position: relative;
       z-index: 2;
     }
 
     .live-badge {
-      height: clamp(24px, 3vh, 29px);
-      padding: 0 clamp(7px, 0.95vw, 12px);
+      height: clamp(25px, 3.1vh, 30px);
+      padding: 0 clamp(8px, 1vw, 12px);
       border-radius: clamp(6px, 0.7vw, 8px);
       background: rgba(16, 185, 129, 0.14);
       border: 1px solid rgba(52, 211, 153, 0.38);
@@ -575,8 +710,8 @@
     }
 
     .hero-btn {
-      height: clamp(24px, 3vh, 29px);
-      padding: 0 clamp(7px, 0.95vw, 12px);
+      height: clamp(25px, 3.1vh, 30px);
+      padding: 0 clamp(8px, 1vw, 12px);
       border-radius: clamp(6px, 0.7vw, 8px);
       font-size: clamp(8px, 0.86vw, 10px);
       font-weight: 800;
@@ -643,7 +778,9 @@
       box-shadow: none;
     }
 
-    /* ================= TOOLBAR DE FILTROS ================= */
+    /* ==========================================================================
+       6. BARRA DE FILTROS E PESQUISA
+       ========================================================================== */
     .filter-toolbar {
       display: flex;
       align-items: center;
@@ -722,7 +859,9 @@
       box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
     }
 
-    /* ================= CARROSSEL / GRADE ================= */
+    /* ==========================================================================
+       7. CONTAINER DO CARROSSEL, GRADE E CARDS
+       ========================================================================== */
     .carousel-shell {
       position: relative;
       border-radius: clamp(10px, 1.3vw, 16px);
@@ -732,7 +871,7 @@
       backdrop-filter: blur(16px);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
       flex: 1 1 auto;
-      min-height: clamp(304px, 42vh, 392px);
+      min-height: clamp(304px, 41vh, 390px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -800,6 +939,7 @@
       color: #ffffff;
     }
 
+    /* Grade padrão de 4 colunas no desktop */
     .cards-track {
       display: grid;
       grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
@@ -827,12 +967,7 @@
 
     .cards-track .card-img-banner { height: var(--card-img-h); }
 
-    @media (max-width: 1180px) {
-      .cards-track {
-        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
-      }
-    }
-
+    /* Modo Grade completo */
     .cards-track.grid-mode {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(clamp(225px, 26vw, 290px), var(--card-w)));
@@ -843,12 +978,13 @@
       padding: 4px 2px 8px;
     }
 
+    /* Modo Carrossel 3D com destaque central */
     .cards-track.mode-3d {
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      min-height: clamp(304px, 42vh, 392px);
+      min-height: clamp(304px, 41vh, 390px);
       overflow: hidden;
       padding: clamp(6px, 1vh, 12px) 0;
       touch-action: pan-y;
@@ -936,6 +1072,7 @@
       pointer-events: none;
     }
 
+    /* Visual para módulos sem permissão de acesso */
     .card-3d-wrap.sem-acesso .card-surface {
       opacity: 0.30 !important;
       filter: saturate(0.28) brightness(0.72);
@@ -956,6 +1093,7 @@
       box-shadow: none;
     }
 
+    /* Superfície interna de cada card */
     .card-surface {
       --sweep-angle: 0deg;
       --edge-a: #38bdf8;
@@ -1106,6 +1244,7 @@
       color: #1c1402;
     }
 
+    /* Título e descrição dos cards (levemente mais compactos no desktop) */
     .card-title-txt {
       font-size: clamp(10.5px, 1.05vw, 12px);
       font-weight: 800;
@@ -1249,6 +1388,7 @@
 
     .btn-info-aba:disabled { opacity: 0.35; cursor: not-allowed; }
 
+    /* Indicadores de paginação (bolinhas) */
     .pagination-dots {
       display: flex;
       align-items: center;
@@ -1275,7 +1415,9 @@
       box-shadow: 0 0 10px #38bdf8;
     }
 
-    /* ================= DRAWER LATERAL ================= */
+    /* ==========================================================================
+       8. DRAWER LATERAL DE DETALHES DO MÓDULO
+       ========================================================================== */
     .details-drawer-backdrop {
       display: none;
       position: fixed;
@@ -1373,7 +1515,9 @@
       color: #e2e8f0;
     }
 
-    /* ================= RODAPÉ ================= */
+    /* ==========================================================================
+       9. RODAPÉ OFICIAL
+       ========================================================================== */
     .ellca-official-footer {
       padding: 2px 2px 0;
       display: flex;
@@ -1426,7 +1570,9 @@
 
     .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
 
-    /* ================= VERSÃO MOBILE ENXUTA ================= */
+    /* ==========================================================================
+       10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
+       ========================================================================== */
     @media (max-width: 1180px) {
       .cards-track {
         grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
@@ -1451,98 +1597,142 @@
       .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
     }
 
+    /* Layout mobile limpo (<= 640px) */
     @media (max-width: 640px) {
+      /* Garante que a barra superior fique fixa e limpa mesmo se o menu desktop foi ocultado */
+      body.menu-hidden .top-navbar-collapse {
+        max-height: 60px;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        margin-bottom: 0;
+      }
+
+      /* Oculta os links inline no topo do celular e exibe o botão Menu Suspenso */
+      .nav-links-side { display: none; }
+      .mobile-menu-actions { display: inline-flex; }
+      .mobile-dropdown-panel { display: flex; }
+
+      /* Compacta o badge de rede no mobile para caber com folga ao lado do botão Menu */
+      .module-pill {
+        max-width: 145px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 7.5px;
+        padding: 3px 8px;
+      }
+
+      /* Hero Banner mais enxuto no mobile para liberar espaço para o card */
+      .hero-banner {
+        min-height: auto;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .hero-icon-box { display: none; }
+      .hero-subtitle { display: none; }
+
       .hero-greeting-pill {
         display: flex;
         width: 100%;
         flex-wrap: nowrap;
         overflow-x: auto;
         white-space: nowrap;
-        gap: clamp(2px, 0.5vw, 4px);
-        padding: clamp(2.5px, 0.45vh, 4px) clamp(5px, 0.9vw, 7px);
-        font-size: clamp(6.6px, 1.65vw, 8.2px);
+        gap: 4px;
+        padding: 3px 8px;
+        font-size: clamp(7px, 1.95vw, 8.6px);
+        margin-bottom: 5px;
       }
-      .hero-top-split { align-items: flex-start; gap: clamp(5px, 1vw, 8px); }
-      .hero-right-stats { width: 100%; gap: clamp(4px, 0.9vw, 6px); }
+
+      .hero-main-title { font-size: 14px; }
+
+      .hero-top-split { align-items: flex-start; gap: 6px; }
+      .hero-right-stats { width: 100%; gap: 5px; }
       .quick-stat-pill {
         flex: 1 1 0;
         min-width: 0;
-        padding: clamp(3.5px, 0.6vh, 5px) clamp(5px, 1.2vw, 8px);
+        padding: 5px 7px;
       }
-      .hero-actions-row { gap: clamp(3px, 0.7vw, 5px); }
-      .hero-btn, .live-badge {
-        padding: 0 clamp(5.5px, 1.2vw, 8px);
-        font-size: clamp(7.4px, 1.8vw, 8.8px);
-        height: clamp(22px, 2.8vh, 25px);
+
+      /* Deixa na barra do Hero mobile apenas o status ativo e o atalho de Favoritos */
+      .hero-actions-row { padding-top: 6px; gap: 6px; }
+      .hero-actions-row .desktop-only-control { display: none !important; }
+      .hero-actions-row #btnFiltroFavoritos { margin-left: auto; }
+
+      /* Toolbar compacta: categorias em rolagem horizontal limpa + busca abaixo */
+      .filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 7px 9px;
+        gap: 6px;
       }
-      .hero-btn-menu-toggle { margin-left: auto; }
-      .filter-toolbar { gap: clamp(4px, 0.8vw, 6px); }
-      .category-pills { flex: 1 1 auto; gap: clamp(3px, 0.6vw, 4px); }
-      .cat-btn {
-        padding: 0 clamp(5.5px, 1.2vw, 8px);
-        font-size: clamp(7.6px, 1.85vw, 9px);
-        height: clamp(22px, 2.8vh, 25px);
+
+      .category-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 1px;
       }
-      .search-box-wrap { flex: 1 1 clamp(130px, 34vw, 190px); min-width: clamp(120px, 30vw, 160px); }
+      .category-pills::-webkit-scrollbar { display: none; }
+      .cat-btn { flex-shrink: 0; }
+
+      .search-box-wrap {
+        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      /* Apenas 1 card por vez no carrossel mobile com respiro elegante nas laterais */
       .cards-track {
-        grid-template-columns: minmax(clamp(190px, 72vw, 286px), 1fr);
-        padding: 4px clamp(18px, 6vw, 32px);
+        grid-template-columns: minmax(clamp(200px, 76vw, 290px), 1fr);
+        padding: 4px clamp(20px, 7vw, 36px);
         gap: 8px;
       }
+
+      /* No Modo Grade mobile, mantém 2 colunas organizadas */
       .cards-track.grid-mode {
         grid-template-columns: repeat(2, minmax(clamp(126px, 42vw, 178px), 1fr));
         padding: 4px 2px 8px;
-        gap: clamp(6px, 1.3vw, 9px);
+        gap: 8px;
       }
+
       .cards-track .card-3d-wrap {
-        max-width: clamp(210px, 78vw, 300px);
-        height: clamp(268px, 36vh, 308px);
-        min-height: clamp(268px, 36vh, 308px);
-        max-height: clamp(268px, 36vh, 308px);
+        max-width: clamp(220px, 80vw, 304px);
+        height: clamp(276px, 38vh, 314px);
+        min-height: clamp(276px, 38vh, 314px);
+        max-height: clamp(276px, 38vh, 314px);
       }
+
       .cards-track.grid-mode .card-3d-wrap {
         max-width: clamp(148px, 44vw, 178px);
-        height: clamp(252px, 34vh, 288px);
-        min-height: clamp(252px, 34vh, 288px);
-        max-height: clamp(252px, 34vh, 288px);
+        height: clamp(256px, 35vh, 290px);
+        min-height: clamp(256px, 35vh, 290px);
+        max-height: clamp(256px, 35vh, 290px);
       }
-      .card-img-banner { height: clamp(82px, 10.5vh, 104px); }
-      .ellca-official-footer { font-size: clamp(7.8px, 1.85vw, 9.5px); }
+
+      .card-img-banner { height: clamp(86px, 11vh, 108px); }
+      .ellca-official-footer { font-size: clamp(8px, 2vw, 9.5px); }
       .btn-footer-support, .btn-footer-sair {
-        height: clamp(20px, 2.5vh, 24px);
-        padding: 0 clamp(6px, 1.3vw, 9px);
-        font-size: clamp(7.5px, 1.8vw, 9px);
+        height: 23px;
+        padding: 0 9px;
+        font-size: 8.5px;
       }
     }
 
     @media (max-width: 400px) {
-      .hero-greeting-pill {
-        gap: 2px;
-        padding: 2.5px 5px;
-        font-size: clamp(6.1px, 1.6vw, 7.1px);
-      }
+      .module-pill { display: none; }
+      .hero-greeting-pill { font-size: clamp(6.5px, 1.85vw, 7.6px); padding: 2.5px 6px; }
       .cards-track {
-        grid-template-columns: minmax(clamp(176px, 72vw, 252px), 1fr);
-        padding: 4px clamp(14px, 5.5vw, 24px);
-      }
-      .cards-track.grid-mode {
-        grid-template-columns: repeat(2, minmax(clamp(116px, 43vw, 158px), 1fr));
-        padding: 4px 2px 8px;
-        gap: 5px;
+        grid-template-columns: minmax(clamp(185px, 75vw, 256px), 1fr);
+        padding: 4px clamp(16px, 6vw, 26px);
       }
       .cards-track .card-3d-wrap {
-        max-width: clamp(190px, 76vw, 256px);
-        height: clamp(256px, 35vh, 292px);
-        min-height: clamp(256px, 35vh, 292px);
-        max-height: clamp(256px, 35vh, 292px);
+        max-width: clamp(196px, 78vw, 260px);
+        height: clamp(264px, 36vh, 296px);
+        min-height: clamp(264px, 36vh, 296px);
+        max-height: clamp(264px, 36vh, 296px);
       }
-      .cards-track.grid-mode .card-3d-wrap {
-        max-width: clamp(138px, 44vw, 158px);
-        height: clamp(242px, 33vh, 272px);
-        min-height: clamp(242px, 33vh, 272px);
-        max-height: clamp(242px, 33vh, 272px);
-      }
-      .card-img-banner { height: clamp(74px, 9.8vh, 92px); }
     }
   </style>
 </head>
@@ -1550,24 +1740,39 @@
 <body>
   <div class="page-container">
 
-    <!-- 1. BARRA SUPERIOR RECOLHÍVEL -->
+    <!-- ========================================================================
+         BLOCO 1: BARRA SUPERIOR DE NAVEGAÇÃO (DESKTOP + BOTÃO SUSPENSO MOBILE)
+         ======================================================================== -->
     <div class="top-navbar-collapse">
       <header class="top-navbar">
         <div class="nav-brand-side">
+          <!-- Logotipo principal com fallback textual caso a imagem falhe -->
           <a href="index.html" class="brand-logo" title="ELLCA">
             <img src="img/logo_ellca.png" alt="Logo ELLCA"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
           </a>
 
+          <!-- Indicador de conexão ativa -->
           <span class="module-pill">
             <span class="dot"></span>
-            REDES ONLINE • 12ms · CENTRAL DE CONTROLE
+            REDES ONLINE • 12ms · CENTRAL
           </span>
 
+          <!-- Iniciais do usuário logado -->
           <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
         </div>
 
+        <!-- Botões compactos exibidos apenas no mobile (Voltar + Menu Suspenso) -->
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
+            <span id="iconMobileMenuBtn"></span>
+            <span>Menu</span>
+          </button>
+        </div>
+
+        <!-- Menu de navegação horizontal completo para desktop -->
         <nav class="nav-links-side" aria-label="Menu do Portal">
           <a href="home.html" class="top-nav-link active" data-svg="home">HOME</a>
           <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
@@ -1580,11 +1785,41 @@
       </header>
     </div>
 
-    <section class="hero-banner">
+    <!-- ========================================================================
+         BLOCO 1B: MENU SUSPENSO MOBILE (LIBERA ESPAÇO NA TELA DO CELULAR)
+         ======================================================================== -->
+    <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
+    <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
+      <div class="mobile-dd-section-title">Navegação do Portal</div>
+      <div class="mobile-dd-nav-grid">
+        <a href="home.html" class="top-nav-link active" data-svg="home">HOME</a>
+        <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+      </div>
+
+      <div class="mobile-dd-section-title">Modo de Exibição</div>
+      <div class="mobile-dd-controls-grid">
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrosselMob" data-svg="sliders">CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3DMob" data-svg="cube">CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGradeMob" data-svg="grid">MODO GRADE</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
+          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 2: HERO BANNER (CABEÇALHO PRINCIPAL MAIS ALTO NO DESKTOP)
+         ======================================================================== -->
+    <section class="hero-banner" id="heroBanner">
       <div class="hero-top-split">
         <div class="hero-title-row">
           <div class="hero-icon-box" id="heroMainIconBox"></div>
           <div class="hero-title-col">
+            <!-- Pílula dinâmica com saudação, cidade, clima e relógio em tempo real -->
             <div class="hero-greeting-pill tabular" id="homeGreetingPill">
               <span id="homeGreetingIconWrap"></span>
               <span id="homeGreetingText">Olá, Rodrigo Lopes • Carregando local e clima...</span>
@@ -1596,6 +1831,7 @@
           </div>
         </div>
 
+        <!-- Cartões de métricas rápidas do ambiente -->
         <div class="hero-right-stats tabular">
           <div class="quick-stat-pill">
             <small>Módulos Ativos</small>
@@ -1612,28 +1848,32 @@
         </div>
       </div>
 
+      <!-- Barra de controles de visualização e favoritos -->
       <div class="hero-actions-row">
         <span class="live-badge tabular" id="liveBadgeEl"></span>
 
-        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrossel" data-svg="sliders">MODO CARROSSEL</button>
-        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3D" data-svg="cube">MODO CARROSSEL 3D</button>
-        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGrade" data-svg="grid">MODO GRADE</button>
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnModoCarrossel" data-svg="sliders">MODO CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoCarrossel3D" data-svg="cube">MODO CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoGrade" data-svg="grid">MODO GRADE</button>
 
         <button type="button" class="hero-btn hero-btn-gold" id="btnFiltroFavoritos">
           <span id="favStarIcon"></span> FAVORITOS (<span id="favCountTxt">0</span>)
         </button>
 
-        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlay">
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
           <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
         </button>
 
-        <button type="button" class="hero-btn hero-btn-menu-toggle" id="btnToggleMenu">
+        <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu">
           <span id="iconToggleMenuWrap"></span>
           <span id="txtToggleMenu">OCULTAR MENU</span>
         </button>
       </div>
     </section>
 
+    <!-- ========================================================================
+         BLOCO 3: BARRA DE FILTROS POR CATEGORIA E PESQUISA INSTANTÂNEA
+         ======================================================================== -->
     <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
         <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">5</span>)</button>
@@ -1647,6 +1887,9 @@
       </div>
     </div>
 
+    <!-- ========================================================================
+         BLOCO 4: ÁREA DOS CARDS (CARROSSEL / CARROSSEL 3D / GRADE)
+         ======================================================================== -->
     <section class="carousel-shell">
       <div class="carousel-header-bar">
         <span class="carousel-status-label" id="carouselStatusLabel"></span>
@@ -1660,10 +1903,14 @@
         </div>
       </div>
 
+      <!-- Os cards são renderizados dinamicamente aqui pelo JavaScript -->
       <div class="cards-track" id="cardsWrapper"></div>
       <div class="pagination-dots" id="paginationDots"></div>
     </section>
 
+    <!-- ========================================================================
+         BLOCO 5: RODAPÉ DO SISTEMA
+         ======================================================================== -->
     <footer class="ellca-official-footer">
       <div class="footer-system-text" id="footerSysText">
         <span>Sistema ELLCA <strong>v2.5.0</strong></span>
@@ -1680,6 +1927,9 @@
 
   </div>
 
+  <!-- ==========================================================================
+       BLOCO 6: GAVETA LATERAL (DRAWER) DE DETALHES DO MÓDULO
+       ========================================================================== -->
   <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
   <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
     <div class="details-drawer-top">
@@ -1700,10 +1950,15 @@
     <button type="button" class="btn-primary-card" id="btnDrawerAcessar" style="margin-top:auto; height:38px; min-height:38px; max-height:38px;"></button>
   </aside>
 
+  <!-- ==========================================================================
+       7. LÓGICA JAVASCRIPT DO PORTAL ELLCA
+       ========================================================================== -->
   <script>
     (function iniciarHomePortal() {
-      // ================= ESTADO GLOBAL INICIALIZADO NO TOPO =================
-      let modoVisualizacao = "carrossel";
+      // ------------------------------------------------------------------------
+      // 7.1 ESTADO GLOBAL DA INTERFACE
+      // ------------------------------------------------------------------------
+      let modoVisualizacao = "carrossel"; // "carrossel" | "3d" | "grade"
       let categoriaAtiva = "TODOS";
       let somenteFavoritos = false;
       let indiceCarrossel = 0;
@@ -1713,11 +1968,14 @@
       let assinaturaDomAtual = "";
       const pilhaHistoricoAbas = ["home.html"];
 
-      let modoIconeAtivo = "nativo"; // "nativo" | "site"
+      // Controle de ícones (fallback SVG local garantido + atualização via CDN)
+      let modoIconeAtivo = "nativo";
       const cacheIconesSite = {};
       let siteCdnDisponivel = null;
 
-      // ================= ÍCONES NATIVOS (FALLBACK LOCAL GARANTIDO) =================
+      // ------------------------------------------------------------------------
+      // 7.2 MAPA DE ÍCONES SVG NATIVOS (FUNCIONA MESMO OFFLINE)
+      // ------------------------------------------------------------------------
       const SVG_MAP = {
         info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.2"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg>',
         star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
@@ -1766,54 +2024,23 @@
         logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M9.2 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>'
       };
 
-      // ================= ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK NATIVO =================
+      // ------------------------------------------------------------------------
+      // 7.3 ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK AUTOMÁTICO
+      // ------------------------------------------------------------------------
       const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
       const LUCIDE_NAME_MAP = {
-        info: "info",
-        star: "star",
-        starFilled: "star",
-        pin: "map-pin",
-        sun: "sun",
-        moon: "moon",
-        cloudSun: "cloud-sun",
-        cloud: "cloud",
-        rain: "cloud-rain",
-        bolt: "zap",
-        checkCircle: "circle-check",
-        check: "check",
-        rocket: "rocket",
-        arrowLeft: "arrow-left",
-        lock: "lock",
-        layers: "layers",
-        pie: "chart-pie",
-        chart: "bar-chart-3",
-        trendUp: "trending-up",
-        calendar: "calendar",
-        database: "database",
-        sheet: "file-spreadsheet",
-        crown: "crown",
-        shield: "shield",
-        shieldUser: "shield-check",
-        users: "users",
-        userCheck: "user-check",
-        idBadge: "contact",
-        clipboardCheck: "clipboard-check",
-        home: "home",
-        sitemap: "network",
-        sliders: "sliders-horizontal",
-        cube: "box",
-        grid: "layout-grid",
-        pause: "pause",
-        play: "play",
-        eyeOff: "eye-off",
-        menu: "menu",
-        search: "search",
-        chevronLeft: "chevron-left",
-        chevronRight: "chevron-right",
-        keyboard: "keyboard",
-        close: "x",
-        headset: "headphones",
-        logout: "log-out"
+        info: "info", star: "star", starFilled: "star", pin: "map-pin",
+        sun: "sun", moon: "moon", cloudSun: "cloud-sun", cloud: "cloud",
+        rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
+        rocket: "rocket", arrowLeft: "arrow-left", lock: "lock", layers: "layers",
+        pie: "chart-pie", chart: "bar-chart-3", trendUp: "trending-up", calendar: "calendar",
+        database: "database", sheet: "file-spreadsheet", crown: "crown", shield: "shield",
+        shieldUser: "shield-check", users: "users", userCheck: "user-check", idBadge: "contact",
+        clipboardCheck: "clipboard-check", home: "home", sitemap: "network",
+        sliders: "sliders-horizontal", cube: "box", grid: "layout-grid",
+        pause: "pause", play: "play", eyeOff: "eye-off", menu: "menu",
+        search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
+        keyboard: "keyboard", close: "x", headset: "headphones", logout: "log-out"
       };
 
       function svg(name) {
@@ -1835,25 +2062,19 @@
       async function tentarAtivarIconesDoSite() {
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 6000);
-
         try {
-          const probeUrl = `${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`;
-          const probeResp = await fetch(probeUrl, { signal: controller.signal, cache: "force-cache" });
+          const probeResp = await fetch(`${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`, { signal: controller.signal, cache: "force-cache" });
           if (!probeResp.ok) throw new Error("HTTP " + probeResp.status);
-
-          const probeText = await probeResp.text();
-          const parsedProbe = normalizarSvgExterno(probeText, "layers");
+          const parsedProbe = normalizarSvgExterno(await probeResp.text(), "layers");
           if (!parsedProbe) throw new Error("SVG inválido");
 
           cacheIconesSite["layers"] = parsedProbe;
-
           const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "layers");
           await Promise.allSettled(
             entries.map(async ([key, slug]) => {
               const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, { signal: controller.signal, cache: "force-cache" });
               if (!r.ok) return;
-              const txt = await r.text();
-              const clean = normalizarSvgExterno(txt, key);
+              const clean = normalizarSvgExterno(await r.text(), key);
               if (clean) cacheIconesSite[key] = clean;
             })
           );
@@ -1870,6 +2091,9 @@
         }
       }
 
+      // ------------------------------------------------------------------------
+      // 7.4 PERMISSÕES DE ACESSO E CATÁLOGO DOS MÓDULOS
+      // ------------------------------------------------------------------------
       const PERMISSOES_POR_USUARIO = {
         "Administrador": ["todos"],
         "Rodrigo Lopes": ["todos"],
@@ -1899,7 +2123,7 @@
       const MODULOS_HOME = [
         {
           key: "dashboards",
-          setor: null,
+          setor: null, // null = acesso liberado a todos os usuários autenticados
           categoria: "BI_DADOS",
           badge: "BI",
           badgeGold: false,
@@ -1985,6 +2209,9 @@
         return `<span>${svg(ico2)} ${txt2}</span>`;
       }
 
+      // ------------------------------------------------------------------------
+      // 7.5 IDENTIFICAÇÃO DO USUÁRIO LOGADO
+      // ------------------------------------------------------------------------
       function capitalizarPrimeira(texto) {
         const limpo = String(texto || "").trim();
         if (!limpo) return "";
@@ -2028,8 +2255,34 @@
         alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
       });
 
-      // ================= HISTÓRICO DE ABAS & BOTÃO VOLTAR =================
+      // ------------------------------------------------------------------------
+      // 7.6 CONTROLE DO MENU SUSPENSO MOBILE
+      // ------------------------------------------------------------------------
+      const btnToggleMobileDropdown = document.getElementById("btnToggleMobileDropdown");
+      const mobileDropdownPanel = document.getElementById("mobileDropdownPanel");
+      const mobileDropdownBackdrop = document.getElementById("mobileDropdownBackdrop");
+
+      function alternarMenuSuspensoMobile(forcarEstado = null) {
+        const abrir = forcarEstado !== null
+          ? forcarEstado
+          : !mobileDropdownPanel.classList.contains("open");
+
+        mobileDropdownPanel.classList.toggle("open", abrir);
+        mobileDropdownBackdrop.classList.toggle("open", abrir);
+        btnToggleMobileDropdown.classList.toggle("open", abrir);
+        btnToggleMobileDropdown.setAttribute("aria-expanded", String(abrir));
+        mobileDropdownPanel.setAttribute("aria-hidden", String(!abrir));
+        document.getElementById("iconMobileMenuBtn").innerHTML = svg(abrir ? "close" : "menu");
+      }
+
+      btnToggleMobileDropdown.addEventListener("click", () => alternarMenuSuspensoMobile());
+      mobileDropdownBackdrop.addEventListener("click", () => alternarMenuSuspensoMobile(false));
+
+      // ------------------------------------------------------------------------
+      // 7.7 HISTÓRICO DE NAVEGAÇÃO ENTRE ABAS E BOTÃO VOLTAR
+      // ------------------------------------------------------------------------
       const btnVoltarPortal = document.getElementById("btnVoltarHome");
+      const btnVoltarMobile = document.getElementById("btnVoltarMobile");
 
       function obterAbaAtual() {
         const path = window.location.pathname || "";
@@ -2048,32 +2301,22 @@
         if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
           pilhaHistoricoAbas.push(atual);
         }
-        try {
-          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
-        } catch {}
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
       }
 
       function registrarVisitaAba(destinoHref) {
         if (!destinoHref || destinoHref === "#" || destinoHref.startsWith("#") || destinoHref.startsWith("javascript:")) return;
         const destino = destinoHref.split("/").pop();
         const atual = obterAbaAtual();
-        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
-          pilhaHistoricoAbas.push(atual);
-        }
-        if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) {
-          pilhaHistoricoAbas.push(destino);
-        }
-        try {
-          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
-        } catch {}
+        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) pilhaHistoricoAbas.push(atual);
+        if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) pilhaHistoricoAbas.push(destino);
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
       }
 
       function descobrirAbaAnterior() {
         const atual = obterAbaAtual();
         for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
-          if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) {
-            return pilhaHistoricoAbas[i];
-          }
+          if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) return pilhaHistoricoAbas[i];
         }
         return "home.html";
       }
@@ -2089,11 +2332,23 @@
       function atualizarVisualBotaoVoltar() {
         const abaAnterior = descobrirAbaAnterior();
         const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
-        btnVoltarPortal.dataset.prevTab = abaAnterior;
-        btnVoltarPortal.classList.toggle("has-prev-tab", abaAnterior !== "home.html");
-        btnVoltarPortal.title = `Voltar para a aba anterior (${labelAnterior})`;
-        btnVoltarPortal.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
+        [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
+          if (!btn) return;
+          btn.dataset.prevTab = abaAnterior;
+          btn.title = `Voltar para a aba anterior (${labelAnterior})`;
+          btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
+        });
         sincronizarLinkAtivoMenu();
+      }
+
+      function executarVoltarAba() {
+        const atual = obterAbaAtual();
+        while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
+          pilhaHistoricoAbas.pop();
+        }
+        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "home.html";
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+        window.location.href = abaAnterior;
       }
 
       sincronizarHistoricoAbas();
@@ -2101,21 +2356,13 @@
 
       document.querySelectorAll(".top-nav-link").forEach(link => {
         link.addEventListener("click", () => {
+          alternarMenuSuspensoMobile(false);
           registrarVisitaAba(link.getAttribute("href"));
         });
       });
 
-      btnVoltarPortal.addEventListener("click", () => {
-        const atual = obterAbaAtual();
-        while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
-          pilhaHistoricoAbas.pop();
-        }
-        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "home.html";
-        try {
-          sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
-        } catch {}
-        window.location.href = abaAnterior;
-      });
+      btnVoltarPortal.addEventListener("click", executarVoltarAba);
+      btnVoltarMobile.addEventListener("click", executarVoltarAba);
 
       document.getElementById("btnSairRodape").addEventListener("click", () => {
         sessionStorage.removeItem("ellca_auth");
@@ -2124,6 +2371,9 @@
         window.location.href = "login.html";
       });
 
+      // ------------------------------------------------------------------------
+      // 7.8 SAUDAÇÃO DINÂMICA, RELÓGIO E CLIMA LOCAL
+      // ------------------------------------------------------------------------
       const estadoClima = { cidade: "Ananindeua - PA", temperatura: "--°C", icone: "cloudSun" };
 
       function obterSaudacaoPorHorario(hora) {
@@ -2170,12 +2420,15 @@
             el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
           });
           document.getElementById("btnVoltarHome").innerHTML = svg("arrowLeft");
+          document.getElementById("btnVoltarMobile").innerHTML = svg("arrowLeft");
+          document.getElementById("iconMobileMenuBtn").innerHTML = svg(mobileDropdownPanel.classList.contains("open") ? "close" : "menu");
           document.getElementById("heroMainIconBox").innerHTML = svg("layers");
           const clockEl = document.getElementById("liveClockTxt");
           const clockText = clockEl ? clockEl.textContent : "Portal ativo · --:--";
           document.getElementById("liveBadgeEl").innerHTML = `${svg("checkCircle")}<span id="liveClockTxt">${clockText}</span>`;
           document.getElementById("favStarIcon").innerHTML = svg("starFilled");
           document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          document.getElementById("iconAutoPlayWrapMob").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
           const oculto = document.body.classList.contains("menu-hidden");
           document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
           const oldSearch = document.querySelector("#searchBoxWrap svg.search-ico");
@@ -2203,8 +2456,7 @@
 
       async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
         try {
-          const meteoUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`;
-          const meteoResp = await fetch(meteoUrl);
+          const meteoResp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
           if (meteoResp.ok) {
             const meteoData = await meteoResp.json();
             if (meteoData.current) {
@@ -2213,8 +2465,7 @@
             }
           }
           if (!cidadePadrao) {
-            const geoUrl = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`;
-            const geoResp = await fetch(geoUrl);
+            const geoResp = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
             if (geoResp.ok) {
               const geoData = await geoResp.json();
               const cidade = capitalizarPrimeira(geoData.city || geoData.locality || "Ananindeua");
@@ -2244,6 +2495,9 @@
         }
       }
 
+      // ------------------------------------------------------------------------
+      // 7.9 CONTROLE DE PERMISSÕES, FAVORITOS E FILTROS
+      // ------------------------------------------------------------------------
       function obterSetoresPermitidosUsuario() {
         if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
           return setoresSessao.map(s => String(s).toLowerCase());
@@ -2298,11 +2552,14 @@
       }
 
       function obterQtdVisivelCarrossel() {
-        if (window.innerWidth <= 640) return 1;
-        if (window.innerWidth <= 1180) return 2;
-        return 4;
+        if (window.innerWidth <= 640) return 1;  // 1 card centralizado no mobile
+        if (window.innerWidth <= 1180) return 2; // 2 cards em telas médias/tablet
+        return 4;                                // 4 cards no desktop
       }
 
+      // ------------------------------------------------------------------------
+      // 7.10 RENDERIZAÇÃO DOS CARDS E INTERAÇÕES
+      // ------------------------------------------------------------------------
       function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "") {
         const permitido = usuarioTemAcesso(mod);
         const travado = rotaTravada(mod.url);
@@ -2508,6 +2765,9 @@
         });
       }
 
+      // ------------------------------------------------------------------------
+      // 7.11 DRAWER LATERAL DE DETALHES
+      // ------------------------------------------------------------------------
       function abrirDrawerDetalhes(key) {
         const mod = MODULOS_HOME.find(m => m.key === key);
         if (!mod) return;
@@ -2549,6 +2809,9 @@
       detailsBackdrop.addEventListener("click", fecharDrawerDetalhes);
       document.getElementById("btnDrawerAcessar").addEventListener("click", () => navegarParaModulo(itemAtualDrawer));
 
+      // ------------------------------------------------------------------------
+      // 7.12 CONTROLES DE NAVEGAÇÃO (SETAS, TOUCH SWIPE, TECLADO E MODOS)
+      // ------------------------------------------------------------------------
       function avancarCarrossel(passo) {
         const total = obterItensFiltrados().length;
         if (total <= 1) return;
@@ -2559,7 +2822,7 @@
       document.getElementById("btnPrevCard").addEventListener("click", () => avancarCarrossel(-1));
       document.getElementById("btnNextCard").addEventListener("click", () => avancarCarrossel(1));
 
-      // Suporte a swipe/arraste no touch para mobile e tablet
+      // Suporte a gesto de arraste (swipe) em telas touch
       let touchStartX = 0;
       let touchStartY = 0;
       cardsWrapper.addEventListener("touchstart", (e) => {
@@ -2588,18 +2851,27 @@
 
       function alternarAutoPlay() {
         autoPlayAtivo = !autoPlayAtivo;
-        document.getElementById("iconAutoPlayWrap").innerHTML = autoPlayAtivo ? svg("pause") : svg("play");
-        document.getElementById("txtAutoPlay").textContent = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+        const icone = autoPlayAtivo ? svg("pause") : svg("play");
+        const texto = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+        document.getElementById("iconAutoPlayWrap").innerHTML = icone;
+        document.getElementById("txtAutoPlay").textContent = texto;
+        document.getElementById("iconAutoPlayWrapMob").innerHTML = icone;
+        document.getElementById("txtAutoPlayMob").textContent = texto;
         iniciarAutoPlay();
       }
 
       document.getElementById("btnAutoPlay").addEventListener("click", alternarAutoPlay);
+      document.getElementById("btnAutoPlayMob").addEventListener("click", () => {
+        alternarAutoPlay();
+        alternarMenuSuspensoMobile(false);
+      });
 
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
         if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
-        if (detailsDrawer.classList.contains("open")) {
-          if (e.key === "Escape") fecharDrawerDetalhes();
+        if (e.key === "Escape") {
+          if (mobileDropdownPanel.classList.contains("open")) alternarMenuSuspensoMobile(false);
+          if (detailsDrawer.classList.contains("open")) fecharDrawerDetalhes();
           return;
         }
         if (e.key === "ArrowRight") { e.preventDefault(); avancarCarrossel(1); }
@@ -2607,22 +2879,40 @@
         else if (e.code === "Space" || e.key === " ") { e.preventDefault(); alternarAutoPlay(); }
       });
 
-      const btnModoCarrossel = document.getElementById("btnModoCarrossel");
-      const btnModoCarrossel3D = document.getElementById("btnModoCarrossel3D");
-      const btnModoGrade = document.getElementById("btnModoGrade");
-
+      // Sincroniza botões de modo entre desktop e menu suspenso mobile
       function atualizarBotoesModo(novoModo) {
         modoVisualizacao = novoModo;
-        btnModoCarrossel.className = novoModo === "carrossel" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
-        btnModoCarrossel3D.className = novoModo === "3d" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
-        btnModoGrade.className = novoModo === "grade" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+        const pares = [
+          ["carrossel", "btnModoCarrossel", "btnModoCarrosselMob"],
+          ["3d", "btnModoCarrossel3D", "btnModoCarrossel3DMob"],
+          ["grade", "btnModoGrade", "btnModoGradeMob"]
+        ];
+        pares.forEach(([modo, idDesk, idMob]) => {
+          const ativo = novoModo === modo;
+          const cls = ativo ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+          document.getElementById(idDesk).className = `${cls} desktop-only-control`;
+          document.getElementById(idMob).className = cls;
+        });
         renderizarCards(true);
         iniciarAutoPlay();
       }
 
-      btnModoCarrossel.addEventListener("click", () => atualizarBotoesModo("carrossel"));
-      btnModoCarrossel3D.addEventListener("click", () => atualizarBotoesModo("3d"));
-      btnModoGrade.addEventListener("click", () => atualizarBotoesModo("grade"));
+      document.getElementById("btnModoCarrossel").addEventListener("click", () => atualizarBotoesModo("carrossel"));
+      document.getElementById("btnModoCarrossel3D").addEventListener("click", () => atualizarBotoesModo("3d"));
+      document.getElementById("btnModoGrade").addEventListener("click", () => atualizarBotoesModo("grade"));
+
+      document.getElementById("btnModoCarrosselMob").addEventListener("click", () => {
+        atualizarBotoesModo("carrossel");
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById("btnModoCarrossel3DMob").addEventListener("click", () => {
+        atualizarBotoesModo("3d");
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById("btnModoGradeMob").addEventListener("click", () => {
+        atualizarBotoesModo("grade");
+        alternarMenuSuspensoMobile(false);
+      });
 
       document.getElementById("btnFiltroFavoritos").addEventListener("click", () => {
         somenteFavoritos = !somenteFavoritos;
@@ -2648,15 +2938,20 @@
 
       document.getElementById("btnToggleMenu").addEventListener("click", () => {
         const oculto = document.body.classList.toggle("menu-hidden");
-        document.getElementById("iconToggleMenuWrap").innerHTML = oculto ? svg("menu") : svg("eyeOff");
+        document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
         document.getElementById("txtToggleMenu").textContent = oculto ? "MOSTRAR MENU" : "OCULTAR MENU";
       });
 
       window.addEventListener("resize", () => {
+        if (window.innerWidth > 640 && mobileDropdownPanel.classList.contains("open")) {
+          alternarMenuSuspensoMobile(false);
+        }
         if (modoVisualizacao === "carrossel") renderizarCards(true);
       });
 
-      // ================= INICIALIZAÇÃO ORDENADA =================
+      // ------------------------------------------------------------------------
+      // 7.13 INICIALIZAÇÃO GERAL DO PORTAL
+      // ------------------------------------------------------------------------
       reaplicarTodosOsIcones();
       iniciarLocalizacaoClima();
       setInterval(renderizarSaudacaoEHorario, 1000);
