@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ELLCA | SUPERVISÃO DE PRODUÇÃO • PREMIUM MAX STAR 2.0</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,7 +21,7 @@
       --card-w: clamp(276px, 19.5vw, 316px);
       --card-h: clamp(318px, 38vh, 348px);
       --card-img-h: clamp(120px, 11.8vh, 142px);
-      --card-turn: 3.2s;
+      --card-turn: 4.2s;
       --card-count: 4;
       --cycle-total: calc(var(--card-turn) * var(--card-count));
     }
@@ -35,37 +35,6 @@
     @keyframes borderSweepContinuous {
       from { --sweep-angle: 0deg; }
       to { --sweep-angle: 360deg; }
-    }
-
-    @keyframes cardGlowRelay {
-      0%, 100% {
-        opacity: 0.78;
-        background: linear-gradient(160deg, rgba(17, 35, 68, 0.46) 0%, rgba(7, 15, 32, 0.58) 100%);
-        border-color: rgba(147, 197, 253, 0.20);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      }
-      3%, 13% {
-        opacity: 1;
-        background: linear-gradient(160deg, rgba(24, 52, 98, 0.74) 0%, rgba(9, 21, 44, 0.82) 100%);
-        border-color: rgba(125, 211, 252, 0.78);
-        box-shadow:
-          0 20px 44px rgba(0, 0, 0, 0.68),
-          0 0 32px rgba(56, 189, 248, 0.36),
-          0 0 12px rgba(125, 211, 252, 0.26),
-          inset 0 1px 0 rgba(255, 255, 255, 0.30);
-      }
-      18% {
-        opacity: 0.78;
-        background: linear-gradient(160deg, rgba(17, 35, 68, 0.46) 0%, rgba(7, 15, 32, 0.58) 100%);
-        border-color: rgba(147, 197, 253, 0.20);
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      }
-    }
-
-    @keyframes borderBeamRelay {
-      0%, 100% { opacity: 0; }
-      2.5%, 13.5% { opacity: 1; }
-      17.5% { opacity: 0; }
     }
 
     @keyframes paletteCycle360 {
@@ -111,7 +80,11 @@
       color: #f8fafc;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: clamp(10px, 1.3vh, 14px) clamp(14px, 2vw, 24px);
+      padding:
+        max(10px, env(safe-area-inset-top))
+        max(14px, env(safe-area-inset-right))
+        max(12px, env(safe-area-inset-bottom))
+        max(14px, env(safe-area-inset-left));
       display: flex;
       flex-direction: column;
       overflow-y: auto;
@@ -185,7 +158,7 @@
 
     /* ================= BARRA SUPERIOR RECOLHÍVEL ================= */
     .top-navbar-collapse {
-      max-height: 90px;
+      max-height: 110px;
       opacity: 1;
       transform: translateY(0);
       overflow: hidden;
@@ -215,6 +188,7 @@
       align-items: center;
       gap: 8px;
       flex-shrink: 0;
+      min-width: 0;
     }
 
     .brand-logo {
@@ -401,6 +375,7 @@
       align-items: center;
       gap: 14px;
       max-width: 1040px;
+      min-width: 0;
     }
 
     .hero-icon-box {
@@ -422,7 +397,7 @@
       display: inline-flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       min-height: 28px;
       font-size: 11.5px;
       font-weight: 700;
@@ -441,7 +416,7 @@
     .hero-greeting-pill .pill-sep {
       opacity: 0.5;
       color: #cbd5e1;
-      margin: 0 2px;
+      margin: 0 1px;
     }
 
     .hero-greeting-pill .pill-item {
@@ -541,6 +516,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       text-decoration: none;
       transition: all 0.2s ease;
@@ -582,6 +558,18 @@
     .hero-btn-gold.active {
       background: rgba(234, 179, 8, 0.30);
       color: #fef08a;
+    }
+
+    .hero-btn-effects {
+      background: rgba(56, 189, 248, 0.18);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      color: #e0f2fe;
+    }
+
+    .hero-btn-effects.paused {
+      background: rgba(245, 158, 11, 0.20);
+      border-color: rgba(251, 191, 36, 0.50);
+      color: #fde68a;
     }
 
     .hero-btn-menu-toggle {
@@ -633,6 +621,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -692,6 +681,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 8px;
+      touch-action: pan-y;
     }
 
     .carousel-header-bar {
@@ -921,7 +911,7 @@
       box-shadow: none;
     }
 
-    /* LUZ 360° CONTÍNUA EM TODOS OS CARDS */
+    /* CARD BASE + DESTAQUE DE GIRO 360° SINCRONIZADO */
     .card-surface {
       --sweep-angle: 0deg;
       --edge-a: #38bdf8;
@@ -943,9 +933,7 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      animation:
-        paletteCycle360 48s steps(1, end) infinite,
-        cardGlowRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+      animation: paletteCycle360 48s steps(1, end) infinite;
     }
 
     .card-surface::before {
@@ -969,9 +957,23 @@
       opacity: 0;
       pointer-events: none;
       z-index: 4;
-      animation:
-        borderSweepContinuous var(--card-turn) linear infinite,
-        borderBeamRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+      transition: opacity 0.32s ease;
+    }
+
+    .card-3d-wrap.edge-active .card-surface {
+      opacity: 1;
+      background: linear-gradient(160deg, rgba(24, 52, 98, 0.74) 0%, rgba(9, 21, 44, 0.82) 100%);
+      border-color: rgba(125, 211, 252, 0.78);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(56, 189, 248, 0.36),
+        0 0 12px rgba(125, 211, 252, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+
+    .card-3d-wrap.edge-active .card-surface::before {
+      opacity: 1;
+      animation: borderSweepContinuous var(--card-turn) linear infinite;
     }
 
     .card-surface:hover {
@@ -987,11 +989,16 @@
 
     .card-surface:hover::before {
       opacity: 1 !important;
+      animation: borderSweepContinuous var(--card-turn) linear infinite;
     }
 
     body.glow-paused .card-surface,
     body.glow-paused .card-surface::before {
       animation-play-state: paused !important;
+    }
+
+    body.glow-paused .card-3d-wrap.edge-active .card-surface::before {
+      opacity: 0.35 !important;
     }
 
     .card-body {
@@ -1422,6 +1429,127 @@
 
     .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
 
+    /* ================= MENU SUSPENSO MOBILE ================= */
+    .btn-mobile-drawer {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(15, 23, 42, 0.88);
+      color: #e0f2fe;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .btn-mobile-drawer:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.2);
+      color: #ffffff;
+    }
+
+    .mobile-nav-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9980;
+      background: rgba(2, 6, 15, 0.74);
+      backdrop-filter: blur(6px);
+    }
+
+    .mobile-nav-backdrop.open { display: block; }
+
+    .mobile-nav-sheet {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: min(86vw, 310px);
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9985;
+      background: linear-gradient(175deg, rgba(13, 22, 42, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
+      border-right: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: 16px 0 42px rgba(0, 0, 0, 0.78);
+      padding:
+        max(18px, env(safe-area-inset-top))
+        16px
+        max(18px, env(safe-area-inset-bottom))
+        16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+      transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mobile-nav-sheet.open { left: 0; }
+
+    .mobile-sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .mobile-sheet-section-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      margin-bottom: 6px;
+    }
+
+    .mobile-sheet-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-sheet-link {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-sheet-link.active,
+    .mobile-sheet-link:hover {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+    }
+
+    .mobile-sheet-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .mobile-sheet-controls .hero-btn {
+      width: 100%;
+      height: 34px;
+      font-size: 9.5px;
+      justify-content: center;
+    }
+
+    .mobile-sheet-controls .hero-btn.span-2 {
+      grid-column: 1 / -1;
+    }
+
+    /* ================= RESPONSIVIDADE TABLET & MOBILE ================= */
     @media (max-width: 1180px) {
       .top-navbar {
         flex-wrap: wrap;
@@ -1435,25 +1563,220 @@
     }
 
     @media (max-width: 760px) {
+      .top-navbar-collapse {
+        max-height: none;
+      }
+
+      .nav-links-side,
+      .max-star-tag,
+      #btnToggleMenu,
+      .kbd-hint {
+        display: none !important;
+      }
+
+      .btn-mobile-drawer {
+        display: inline-flex;
+      }
+
+      .top-navbar {
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+
+      .nav-brand-side {
+        gap: 6px;
+        flex: 1 1 auto;
+        overflow: hidden;
+      }
+
+      .module-pill {
+        font-size: 8.5px;
+        padding: 3px 8px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hero-banner {
+        padding: 12px 14px;
+        gap: 8px;
+      }
+
+      .hero-icon-box {
+        width: 36px;
+        height: 36px;
+      }
+
+      .hero-greeting-pill {
+        font-size: 10.5px;
+        padding: 4px 10px;
+        gap: 5px;
+      }
+
+      .hero-subtitle {
+        font-size: 11px;
+      }
+
+      .hero-right-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        width: 100%;
+        gap: 6px;
+      }
+
+      .quick-stat-pill {
+        min-width: 0;
+        padding: 6px 8px;
+      }
+
+      .quick-stat-pill small {
+        font-size: 8px;
+      }
+
+      .quick-stat-pill strong {
+        font-size: 11px;
+      }
+
+      .hero-actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
+
+      .hero-actions-row .live-badge {
+        grid-column: 1 / -1;
+        justify-content: center;
+      }
+
+      .hero-actions-row .hero-btn {
+        width: 100%;
+        height: 32px;
+        font-size: 9.5px;
+        padding: 0 8px;
+      }
+
+      .filter-toolbar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+
+      .category-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        width: 100%;
+        padding-bottom: 4px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+
+      .category-pills::-webkit-scrollbar {
+        display: none;
+      }
+
+      .cat-btn {
+        height: 31px;
+        flex-shrink: 0;
+      }
+
+      .search-box-wrap {
+        min-width: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+
+      .search-input {
+        height: 34px;
+        font-size: 12.5px;
+      }
+
+      .carousel-shell {
+        padding: 10px 12px;
+        min-height: 340px;
+      }
+
+      .carousel-arrow {
+        width: 32px;
+        height: 32px;
+      }
+
       .cards-track.mode-3d .card-3d-wrap { width: 274px; min-width: 274px; max-width: 274px; }
       .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-65%, 0, 0) scale(0.78); }
       .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(65%, 0, 0) scale(0.78); }
-      .search-box-wrap { min-width: 0; width: 100%; flex: 1 1 100%; }
     }
 
     @media (max-width: 520px) {
-      body { padding: 10px 12px 14px; }
-      .hero-banner { padding: 12px 14px; }
-      .quick-stat-pill { min-width: 0; flex: 1 1 auto; }
+      .page-container {
+        gap: 8px;
+      }
+
+      .brand-logo img {
+        height: 26px;
+      }
+
+      .module-pill {
+        display: none;
+      }
+
       .cards-track,
       .cards-track.grid-mode {
         grid-template-columns: 1fr;
       }
+
       .cards-track .card-3d-wrap {
         max-width: 100%;
+        height: 332px;
+        min-height: 332px;
+        max-height: 332px;
       }
+
+      .cards-track.mode-3d {
+        min-height: 346px;
+      }
+
+      .cards-track.mode-3d .card-3d-wrap {
+        width: min(84vw, 292px);
+        min-width: min(84vw, 292px);
+        max-width: min(84vw, 292px);
+        height: 336px;
+        min-height: 336px;
+        max-height: 336px;
+      }
+
       .cards-track.mode-3d .card-3d-wrap.slot-left,
       .cards-track.mode-3d .card-3d-wrap.slot-right { opacity: 0.16; }
+
+      .btn-primary-card,
+      .btn-info-aba {
+        height: 33px;
+        min-height: 33px;
+        max-height: 33px;
+      }
+
+      .btn-glass-card {
+        height: 30px;
+        min-height: 30px;
+        max-height: 30px;
+      }
+
+      .p-dot {
+        width: 9px;
+        height: 9px;
+      }
+
+      .p-dot.active {
+        width: 26px;
+      }
+
+      .ellca-official-footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding-bottom: 6px;
+      }
+
+      .footer-right-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
     }
   </style>
 </head>
@@ -1492,6 +1815,8 @@
           <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
           <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a Central de Controle" aria-label="Voltar para a Central de Controle"></button>
         </nav>
+
+        <button type="button" class="btn-mobile-drawer" id="btnOpenMobileMenu" title="Abrir Menu" aria-label="Abrir Menu"></button>
       </header>
     </div>
 
@@ -1545,6 +1870,10 @@
           <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
         </button>
 
+        <button type="button" class="hero-btn hero-btn-effects" id="btnToggleEfeitos" title="Pausar ou ativar efeitos visuais (Tecla Pause)">
+          <span id="iconEfeitosWrap"></span> <span id="txtEfeitos">EFEITOS: ON</span>
+        </button>
+
         <button type="button" class="hero-btn hero-btn-menu-toggle" id="btnToggleMenu" style="margin-left:auto;">
           <span id="iconToggleMenuWrap"></span>
           <span id="txtToggleMenu">OCULTAR MENU</span>
@@ -1567,13 +1896,13 @@
     </div>
 
     <!-- 4. CARROSSEL / CARROSSEL 3D / GRADE -->
-    <section class="carousel-shell">
+    <section class="carousel-shell" id="carouselShell">
       <div class="carousel-header-bar">
         <span class="carousel-status-label" id="carouselStatusLabel"></span>
 
         <div class="carousel-nav-controls" id="carouselNavControls">
-          <span class="kbd-hint" id="kbdHintEl" title="Use as setas do teclado para navegar e Espaço para pausar">
-            ← → Navegar · Espaço Pausar
+          <span class="kbd-hint" id="kbdHintEl" title="Use as setas do teclado para navegar, Espaço para autoplay e Pause para efeitos">
+            ← → Navegar · Espaço Autoplay · Pause Efeitos
           </span>
           <button type="button" class="carousel-arrow" id="btnPrevCard" title="Anterior (Seta Esquerda)" aria-label="Anterior"></button>
           <button type="button" class="carousel-arrow" id="btnNextCard" title="Próximo (Seta Direita)" aria-label="Próximo"></button>
@@ -1600,6 +1929,48 @@
     </footer>
 
   </div>
+
+  <!-- MENU SUSPENSO MOBILE (GAVETA DE NAVEGAÇÃO) -->
+  <div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+  <aside class="mobile-nav-sheet" id="mobileNavSheet" aria-hidden="true">
+    <div class="mobile-sheet-header">
+      <span class="max-star-tag" id="mobileMaxStarTag">MAX STAR 2.0</span>
+      <button type="button" class="details-drawer-close" id="btnCloseMobileMenu" title="Fechar Menu" aria-label="Fechar Menu"></button>
+    </div>
+
+    <div>
+      <div class="mobile-sheet-section-title">Navegação do Portal</div>
+      <nav class="mobile-sheet-links" aria-label="Navegação Mobile">
+        <a href="home.html" class="mobile-sheet-link" data-svg="home">HOME</a>
+        <a href="dashboard.html" class="mobile-sheet-link" data-svg="pie">DASHBOARD</a>
+        <a href="planilha.html" class="mobile-sheet-link" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="mobile-sheet-link active" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="mobile-sheet-link" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="mobile-sheet-link" data-svg="sitemap">ORGANOGRAMA</a>
+      </nav>
+    </div>
+
+    <div>
+      <div class="mobile-sheet-section-title">Visualização &amp; Atalhos</div>
+      <div class="mobile-sheet-controls">
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrosselMob" data-svg="sliders">CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3DMob" data-svg="cube">3D</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGradeMob" data-svg="grid">GRADE</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
+          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
+        </button>
+        <button type="button" class="hero-btn hero-btn-effects span-2" id="btnToggleEfeitosMob">
+          <span id="iconEfeitosWrapMob"></span> <span id="txtEfeitosMob">EFEITOS: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+      <a href="home.html" class="btn-primary-card" id="btnMobileVoltarHome" style="height:36px; min-height:36px; max-height:36px; text-decoration:none;">
+        CENTRAL DE CONTROLE
+      </a>
+    </div>
+  </aside>
 
   <!-- DRAWER LATERAL DE DETALHES -->
   <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
@@ -1642,7 +2013,10 @@
       let somenteFavoritos = false;
       let indiceCarrossel = 0;
       let autoPlayAtivo = true;
+      let efeitosAtivos = true;
       let timerCarrossel = null;
+      let timerBordaVisiveis = null;
+      let indiceBordaVisivel = 0;
       let itemAtualDrawer = null;
       let assinaturaDomAtual = "";
 
@@ -1662,6 +2036,7 @@
         cloud: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/></svg>',
         rain: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4.5 14.8A6.8 6.8 0 1 1 15.6 8.2h1.9a4.4 4.4 0 0 1 2.3 8.1"/><path d="M16 14.5v5.5M8 14.5v5.5M12 16.5v5.5"/></svg>',
         bolt: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/></svg>',
+        sparkles: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4M3 5h4M19 17v4M17 19h4"/></svg>',
         satellite: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 13A10 10 0 0 0 11 3"/></svg>',
         checkCircle: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21.5 11.2V12a9.5 9.5 0 1 1-5.6-8.7"/><polyline points="21.5 4.5 12 14 9 11"/></svg>',
         check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20 6.5 9.5 17 4.5 12"/></svg>',
@@ -1714,6 +2089,7 @@
         cloud: "cloud",
         rain: "cloud-rain",
         bolt: "zap",
+        sparkles: "sparkles",
         satellite: "radar",
         checkCircle: "check-circle-2",
         check: "check",
@@ -1945,6 +2321,8 @@
       const paginationDots = document.getElementById("paginationDots");
       const detailsBackdrop = document.getElementById("detailsBackdrop");
       const detailsDrawer = document.getElementById("detailsDrawer");
+      const mobileNavBackdrop = document.getElementById("mobileNavBackdrop");
+      const mobileNavSheet = document.getElementById("mobileNavSheet");
 
       function obterIniciais(nome) {
         const partes = String(nome || "RL").trim().split(/\s+/);
@@ -2007,23 +2385,37 @@
             el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
           });
           document.getElementById("maxStarTagEl").innerHTML = `${svg("starFilled")} MAX STAR 2.0`;
+          document.getElementById("mobileMaxStarTag").innerHTML = `${svg("starFilled")} MAX STAR 2.0`;
           document.getElementById("btnVoltarHome").innerHTML = svg("arrowLeft");
+          document.getElementById("btnOpenMobileMenu").innerHTML = svg("menu");
+          document.getElementById("btnCloseMobileMenu").innerHTML = svg("close");
+          document.getElementById("btnMobileVoltarHome").innerHTML = `${svg("arrowLeft")} CENTRAL DE CONTROLE`;
           document.getElementById("heroMainIconBox").innerHTML = svg("shieldUser");
+
           const clockEl = document.getElementById("liveClockTxt");
           const clockText = clockEl ? clockEl.textContent : "Campo Monitorado · --:--";
           document.getElementById("liveBadgeEl").innerHTML = `${svg("satellite")}<span id="liveClockTxt">${clockText}</span>`;
+
           document.getElementById("favStarIcon").innerHTML = svg("starFilled");
           document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          document.getElementById("iconAutoPlayWrapMob").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          document.getElementById("iconEfeitosWrap").innerHTML = svg("sparkles");
+          document.getElementById("iconEfeitosWrapMob").innerHTML = svg("sparkles");
+
           const oculto = document.body.classList.contains("menu-hidden");
           document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
+
           const oldSearch = document.querySelector("#searchBoxWrap svg.search-ico");
           if (oldSearch) oldSearch.remove();
           document.getElementById("searchBoxWrap").insertAdjacentHTML("afterbegin", svg("search"));
+
           const oldKbd = document.querySelector("#kbdHintEl svg.ico-svg");
           if (oldKbd) oldKbd.remove();
           document.getElementById("kbdHintEl").insertAdjacentHTML("afterbegin", svg("keyboard"));
+
           document.getElementById("btnPrevCard").innerHTML = svg("chevronLeft");
           document.getElementById("btnNextCard").innerHTML = svg("chevronRight");
+
           document.querySelectorAll("#footerSysText > span[data-footer-ico]").forEach(n => n.remove());
           document.getElementById("footerSysText").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#64748b;">${svg("shield")}</span>`);
           document.querySelectorAll("#btnFooterSupport > span[data-footer-ico]").forEach(n => n.remove());
@@ -2032,6 +2424,7 @@
           document.getElementById("footerUserWrap").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#34d399;">${svg("userCheck")}</span>`);
           document.querySelectorAll("#btnSairRodape > svg.ico-svg").forEach(n => n.remove());
           document.getElementById("btnSairRodape").insertAdjacentHTML("afterbegin", svg("logout"));
+
           document.getElementById("btnFecharDrawer").innerHTML = svg("close");
           renderizarSaudacaoEHorario();
         } catch (err) {
@@ -2178,11 +2571,10 @@
       function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "") {
         const permitido = usuarioTemAcesso(mod);
         const isFav = favs.includes(mod.key);
-        const relayDelay = `${(slotIdx * 3.2).toFixed(1)}s`;
 
         return `
           <div class="card-3d-wrap ${slotClass} ${permitido ? "" : "sem-acesso"}" data-slot-idx="${slotIdx}" data-mod-key="${mod.key}">
-            <div class="card-surface" style="--relay-delay: ${relayDelay};">
+            <div class="card-surface">
               <div class="card-body">
                 <div class="card-img-banner" style="background-image: url('${mod.imagem}');">
                   <span class="card-badge-tag ${!permitido ? "locked" : (mod.badgeGold ? "gold" : "")}">
@@ -2222,6 +2614,47 @@
         `;
       }
 
+      // ================= GIRO DE BORDA 360° SINCRONIZADO =================
+      function atualizarDestaqueBordaVisiveis() {
+        const wraps = Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap[data-mod-key]"));
+        wraps.forEach(w => w.classList.remove("edge-active"));
+        if (!efeitosAtivos || wraps.length === 0) return;
+
+        if (modoVisualizacao === "3d") {
+          const centro = wraps.find(w => w.classList.contains("slot-center"));
+          if (centro) centro.classList.add("edge-active");
+          return;
+        }
+
+        const elegiveis = wraps.filter(w => !w.classList.contains("sem-acesso"));
+        const lista = elegiveis.length > 0 ? elegiveis : wraps;
+        const idxAtual = indiceBordaVisivel % lista.length;
+        lista[idxAtual].classList.add("edge-active");
+      }
+
+      function iniciarCicloBordaVisiveis(resetar = true) {
+        clearTimeout(timerBordaVisiveis);
+        if (resetar) indiceBordaVisivel = 0;
+        atualizarDestaqueBordaVisiveis();
+
+        if (!efeitosAtivos || modoVisualizacao === "3d") return;
+
+        const wraps = Array.from(cardsWrapper.querySelectorAll(".card-3d-wrap[data-mod-key]"));
+        const elegiveis = wraps.filter(w => !w.classList.contains("sem-acesso"));
+        const total = (elegiveis.length > 0 ? elegiveis : wraps).length;
+        if (total <= 1) return;
+
+        const agendarProximo = () => {
+          timerBordaVisiveis = setTimeout(() => {
+            if (!efeitosAtivos || modoVisualizacao === "3d") return;
+            indiceBordaVisivel = (indiceBordaVisivel + 1) % total;
+            atualizarDestaqueBordaVisiveis();
+            agendarProximo();
+          }, 4200);
+        };
+        agendarProximo();
+      }
+
       function renderizarCards(forcarRebuild = false) {
         const itens = obterItensFiltrados();
         const total = itens.length;
@@ -2241,6 +2674,7 @@
 
         if (total === 0) {
           assinaturaDomAtual = "vazio";
+          clearTimeout(timerBordaVisiveis);
           cardsWrapper.innerHTML = `
             <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
               <div class="card-surface">
@@ -2284,6 +2718,7 @@
             vincularEventosCards();
             aplicarTilt3D();
           }
+          iniciarCicloBordaVisiveis(true);
         } else if (modoVisualizacao === "grade") {
           const novaAssinatura = `grade|${modoIconeAtivo}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
           if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
@@ -2292,6 +2727,7 @@
             vincularEventosCards();
             aplicarTilt3D();
           }
+          iniciarCicloBordaVisiveis(true);
         } else {
           const listaExibida = [];
           for (let i = 0; i < qtdVisivel; i++) {
@@ -2305,6 +2741,7 @@
             vincularEventosCards();
             aplicarTilt3D();
           }
+          iniciarCicloBordaVisiveis(true);
         }
 
         if (mostraSetas) {
@@ -2432,6 +2869,24 @@
         }
       });
 
+      // ================= MENU SUSPENSO MOBILE =================
+      function abrirMenuMobile() {
+        mobileNavBackdrop.classList.add("open");
+        mobileNavSheet.classList.add("open");
+        mobileNavSheet.setAttribute("aria-hidden", "false");
+      }
+
+      function fecharMenuMobile() {
+        mobileNavSheet.classList.remove("open");
+        mobileNavBackdrop.classList.remove("open");
+        mobileNavSheet.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("btnOpenMobileMenu").addEventListener("click", abrirMenuMobile);
+      document.getElementById("btnCloseMobileMenu").addEventListener("click", fecharMenuMobile);
+      mobileNavBackdrop.addEventListener("click", fecharMenuMobile);
+
+      // ================= NAVEGAÇÃO, SWIPE TOUCH, AUTOPLAY E PAUSA DE EFEITOS =================
       function avancarCarrossel(passo) {
         const total = obterItensFiltrados().length;
         if (total <= 1) return;
@@ -2442,27 +2897,94 @@
       document.getElementById("btnPrevCard").addEventListener("click", () => avancarCarrossel(-1));
       document.getElementById("btnNextCard").addEventListener("click", () => avancarCarrossel(1));
 
+      // Suporte a gesto de deslizar (swipe) no mobile/tablet
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const carouselShell = document.getElementById("carouselShell");
+
+      carouselShell.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length === 0) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      carouselShell.addEventListener("touchend", (e) => {
+        if (modoVisualizacao === "grade" || !e.changedTouches || e.changedTouches.length === 0) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          avancarCarrossel(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
       function iniciarAutoPlay() {
         clearInterval(timerCarrossel);
-        document.body.classList.toggle("glow-paused", !autoPlayAtivo);
-        if (!autoPlayAtivo) return;
+        if (!autoPlayAtivo || modoVisualizacao === "grade") return;
+
+        const itens = obterItensFiltrados();
+        const qtdVisivel = Math.min(obterQtdVisivelCarrossel(), itens.length);
+
         if (modoVisualizacao === "3d") {
           timerCarrossel = setInterval(() => avancarCarrossel(1), 5000);
+        } else if (itens.length > qtdVisivel) {
+          timerCarrossel = setInterval(() => avancarCarrossel(1), 5500);
         }
       }
 
       function alternarAutoPlay() {
         autoPlayAtivo = !autoPlayAtivo;
-        document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
-        document.getElementById("txtAutoPlay").textContent = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+        const icone = svg(autoPlayAtivo ? "pause" : "play");
+        const texto = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+
+        document.getElementById("iconAutoPlayWrap").innerHTML = icone;
+        document.getElementById("txtAutoPlay").textContent = texto;
+        document.getElementById("iconAutoPlayWrapMob").innerHTML = icone;
+        document.getElementById("txtAutoPlayMob").textContent = texto;
+
         iniciarAutoPlay();
       }
 
+      function alternarEfeitosVisuais() {
+        efeitosAtivos = !efeitosAtivos;
+        document.body.classList.toggle("glow-paused", !efeitosAtivos);
+
+        const texto = efeitosAtivos ? "EFEITOS: ON" : "EFEITOS: OFF";
+        const btnDesktop = document.getElementById("btnToggleEfeitos");
+        const btnMobile = document.getElementById("btnToggleEfeitosMob");
+
+        document.getElementById("txtEfeitos").textContent = texto;
+        document.getElementById("txtEfeitosMob").textContent = texto;
+        btnDesktop.classList.toggle("paused", !efeitosAtivos);
+        btnMobile.classList.toggle("paused", !efeitosAtivos);
+
+        if (efeitosAtivos) {
+          iniciarCicloBordaVisiveis(false);
+        } else {
+          clearTimeout(timerBordaVisiveis);
+          atualizarDestaqueBordaVisiveis();
+        }
+      }
+
       document.getElementById("btnAutoPlay").addEventListener("click", alternarAutoPlay);
+      document.getElementById("btnAutoPlayMob").addEventListener("click", alternarAutoPlay);
+      document.getElementById("btnToggleEfeitos").addEventListener("click", alternarEfeitosVisuais);
+      document.getElementById("btnToggleEfeitosMob").addEventListener("click", alternarEfeitosVisuais);
 
       document.addEventListener("keydown", (e) => {
         const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
         if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+        if (e.key === "Pause" || e.code === "Pause") {
+          e.preventDefault();
+          alternarEfeitosVisuais();
+          return;
+        }
+
+        if (mobileNavSheet.classList.contains("open")) {
+          if (e.key === "Escape") fecharMenuMobile();
+          return;
+        }
+
         if (detailsDrawer.classList.contains("open")) {
           if (e.key === "Escape") fecharDrawerDetalhes();
           return;
@@ -2483,12 +3005,20 @@
       const btnModoCarrossel = document.getElementById("btnModoCarrossel");
       const btnModoCarrossel3D = document.getElementById("btnModoCarrossel3D");
       const btnModoGrade = document.getElementById("btnModoGrade");
+      const btnModoCarrosselMob = document.getElementById("btnModoCarrosselMob");
+      const btnModoCarrossel3DMob = document.getElementById("btnModoCarrossel3DMob");
+      const btnModoGradeMob = document.getElementById("btnModoGradeMob");
 
       function atualizarBotoesModo(novoModo) {
         modoVisualizacao = novoModo;
         btnModoCarrossel.className = novoModo === "carrossel" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
         btnModoCarrossel3D.className = novoModo === "3d" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
         btnModoGrade.className = novoModo === "grade" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+
+        btnModoCarrosselMob.className = novoModo === "carrossel" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+        btnModoCarrossel3DMob.className = novoModo === "3d" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+        btnModoGradeMob.className = novoModo === "grade" ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+
         renderizarCards(true);
         iniciarAutoPlay();
       }
@@ -2497,11 +3027,16 @@
       btnModoCarrossel3D.addEventListener("click", () => atualizarBotoesModo("3d"));
       btnModoGrade.addEventListener("click", () => atualizarBotoesModo("grade"));
 
+      btnModoCarrosselMob.addEventListener("click", () => { atualizarBotoesModo("carrossel"); fecharMenuMobile(); });
+      btnModoCarrossel3DMob.addEventListener("click", () => { atualizarBotoesModo("3d"); fecharMenuMobile(); });
+      btnModoGradeMob.addEventListener("click", () => { atualizarBotoesModo("grade"); fecharMenuMobile(); });
+
       document.getElementById("btnFiltroFavoritos").addEventListener("click", () => {
         somenteFavoritos = !somenteFavoritos;
         document.getElementById("btnFiltroFavoritos").classList.toggle("active", somenteFavoritos);
         indiceCarrossel = 0;
         renderizarCards(true);
+        iniciarAutoPlay();
       });
 
       document.querySelectorAll("#categoryPills .cat-btn").forEach(btn => {
@@ -2511,12 +3046,14 @@
           categoriaAtiva = btn.getAttribute("data-cat");
           indiceCarrossel = 0;
           renderizarCards(true);
+          iniciarAutoPlay();
         });
       });
 
       document.getElementById("moduleSearch").addEventListener("input", () => {
         indiceCarrossel = 0;
         renderizarCards(true);
+        iniciarAutoPlay();
       });
 
       document.getElementById("btnToggleMenu").addEventListener("click", () => {
@@ -2526,7 +3063,13 @@
       });
 
       window.addEventListener("resize", () => {
-        if (modoVisualizacao === "carrossel") renderizarCards(true);
+        if (window.innerWidth > 760 && mobileNavSheet.classList.contains("open")) {
+          fecharMenuMobile();
+        }
+        if (modoVisualizacao === "carrossel") {
+          renderizarCards(true);
+          iniciarAutoPlay();
+        }
       });
 
       // ================= INICIALIZAÇÃO ORDENADA =================
