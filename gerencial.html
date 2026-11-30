@@ -2923,7 +2923,7 @@
         document.body.classList.toggle("glow-paused", !autoPlayAtivo);
         if (!autoPlayAtivo || document.hidden) return;
         if (modoVisualizacao === "carrossel" || modoVisualizacao === "3d") {
-          const intervaloMs = modoVisualizacao === "3d" ? 5000 : 12000;
+          const intervaloMs = modoVisualizacao === "3d" ? 5000 : 9000;
           timerCarrossel = setInterval(() => {
             if (!autoPlayAtivo || document.hidden || modoVisualizacao === "grade") return;
             const total = obterItensFiltrados().length;
