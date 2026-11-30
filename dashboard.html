@@ -400,24 +400,13 @@
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
     }
 
-    /* Regra de autorização da navbar: link sem permissão */
+    /* Regra de autorização da navbar: link sem permissão (apenas transparente e não clicável) */
     .top-nav-link.nav-sem-acesso,
-    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso {
-      opacity: 0.35;
-      color: #94a3b8 !important;
-      background: rgba(15, 23, 42, 0.42) !important;
-      border-color: rgba(148, 163, 184, 0.16) !important;
-      box-shadow: none !important;
-      cursor: not-allowed;
-      pointer-events: auto;
-    }
-
+    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso,
     .top-nav-link.nav-sem-acesso:hover,
     .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso:hover {
       opacity: 0.35;
-      color: #94a3b8 !important;
-      background: rgba(15, 23, 42, 0.42) !important;
-      border-color: rgba(148, 163, 184, 0.16) !important;
+      pointer-events: none;
     }
 
     /* Botão circular de voltar para aba anterior */
@@ -2362,12 +2351,6 @@
           const href = link.getAttribute("href") || "";
           const autorizado = usuarioTemAcessoNaNavbar(href);
           link.classList.toggle("nav-sem-acesso", !autorizado);
-          link.setAttribute("aria-disabled", String(!autorizado));
-          if (!autorizado) {
-            link.title = "Acesso não autorizado";
-          } else if (link.title === "Acesso não autorizado") {
-            link.removeAttribute("title");
-          }
         });
       }
 
@@ -2450,7 +2433,6 @@
           if (!usuarioTemAcessoNaNavbar(href)) {
             e.preventDefault();
             e.stopPropagation();
-            link.title = "Acesso não autorizado";
             return;
           }
           alternarMenuSuspensoMobile(false);
