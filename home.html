@@ -11,7 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Proteção de sessão: redireciona para o login se não estiver autenticado -->
+  <!-- Guarda central de autenticação e permissões -->
+  <script src="js/auth-guard.js"></script>
   <script>
     if (sessionStorage.getItem('ellca_auth') !== 'true') {
       window.location.replace('login.html');
@@ -20,7 +21,7 @@
 
   <style>
     /* ==========================================================================
-       1. VARIÁVEIS GLOBAIS DE LAYOUT, DIMENSÕES E ANIMAÇÕES
+1. VARIÁVEIS GLOBAIS DE LAYOUT, DIMENSÕES E ANIMAÇÕES
        ========================================================================== */
     :root {
       /* Largura e espaçamento externo da página (barra geral mais comprida no desktop) */
@@ -116,7 +117,7 @@
     }
 
     /* ==========================================================================
-       2. RESET E FUNDO GLOBAL DA PÁGINA
+2. RESET E FUNDO GLOBAL DA PÁGINA
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -149,7 +150,7 @@
     }
 
     /* ==========================================================================
-       3. SISTEMA DE ÍCONES SVG BOLD
+3. SISTEMA DE ÍCONES SVG BOLD
        ========================================================================== */
     .ico-svg {
       width: 1.08em;
@@ -217,7 +218,7 @@
     }
 
     /* ==========================================================================
-       4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
+4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
        ========================================================================== */
     .top-navbar-collapse {
       max-height: clamp(64px, 16vh, 130px);
@@ -400,6 +401,17 @@
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
     }
 
+    /* Estilo aplicado pelo auth-guard.js nos links da navbar sem acesso */
+    .top-nav-link.nav-sem-acesso {
+      opacity: 0.34 !important;
+      filter: saturate(0.2);
+      cursor: not-allowed !important;
+      pointer-events: none;
+      color: #64748b !important;
+      border-color: transparent !important;
+      background: rgba(15, 23, 42, 0.35) !important;
+    }
+
     /* Botão circular de voltar para aba anterior */
     .btn-back-circle {
       position: relative;
@@ -521,7 +533,7 @@
     }
 
     /* ==========================================================================
-       5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL)
+5. HERO BANNER (BLOCO SUPERIOR PRINCIPAL)
        ========================================================================== */
     .hero-banner {
       position: relative;
@@ -789,7 +801,7 @@
     }
 
     /* ==========================================================================
-       6. BARRA DE FILTROS E PESQUISA
+6. BARRA DE FILTROS E PESQUISA
        ========================================================================== */
     .filter-toolbar {
       display: flex;
@@ -870,7 +882,7 @@
     }
 
     /* ==========================================================================
-       7. CONTAINER DO CARROSSEL, GRADE E CARDS
+7. CONTAINER DO CARROSSEL, GRADE E CARDS
        ========================================================================== */
     .carousel-shell {
       position: relative;
@@ -1439,7 +1451,7 @@
     }
 
     /* ==========================================================================
-       8. DRAWER LATERAL DE DETALHES DO MÓDULO
+8. DRAWER LATERAL DE DETALHES DO MÓDULO
        ========================================================================== */
     .details-drawer-backdrop {
       display: none;
@@ -1539,7 +1551,7 @@
     }
 
     /* ==========================================================================
-       9. RODAPÉ OFICIAL
+9. RODAPÉ OFICIAL
        ========================================================================== */
     .ellca-official-footer {
       padding: 2px 2px 0;
@@ -1594,7 +1606,7 @@
     .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
 
     /* ==========================================================================
-       10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
+10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
        ========================================================================== */
     @media (max-width: 1180px) {
       .cards-track {
@@ -1790,7 +1802,7 @@
 
         <!-- Menu de navegação horizontal completo para desktop -->
         <nav class="nav-links-side" aria-label="Menu do Portal">
-          <a href="#" class="top-nav-link active" data-svg="home">HOME</a>
+          <a href="home.html" class="top-nav-link active" data-svg="home">HOME</a>
           <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
           <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
           <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
@@ -1850,8 +1862,8 @@
         <!-- Cartões de métricas rápidas do ambiente -->
         <div class="hero-right-stats tabular">
           <div class="quick-stat-pill">
-            <small>Módulos Ativos</small>
-            <strong id="heroTotalModulos">5 Módulos</strong>
+            <small>Módulos Liberados</small>
+            <strong id="heroTotalModulos">5 de 5 Módulos</strong>
           </div>
           <div class="quick-stat-pill">
             <small>Ambiente</small>
@@ -1967,7 +1979,7 @@
   </aside>
 
   <!-- ==========================================================================
-       7. LÓGICA JAVASCRIPT DO PORTAL ELLCA
+7. LÓGICA JAVASCRIPT DO PORTAL ELLCA
        ========================================================================== -->
   <script>
     (function iniciarHomePortal() {
@@ -2108,38 +2120,11 @@
       }
 
       // ------------------------------------------------------------------------
-      // 7.4 PERMISSÕES DE ACESSO E CATÁLOGO DOS MÓDULOS
+      // 7.4 CATÁLOGO DOS MÓDULOS PRINCIPAIS DA HOME
       // ------------------------------------------------------------------------
-      const PERMISSOES_POR_USUARIO = {
-        "Administrador": ["todos"],
-        "Rodrigo Lopes": ["todos"],
-        "Arioston Paixão": ["todos"],
-        "Jhonattan Alencar": ["todos"],
-        "Adriana Costa": ["almoxarifado"],
-        "Adriano Leite": ["produtividade", "estrutura", "programacao"],
-        "Elenilson Lima": ["produtividade", "estrutura", "programacao"],
-        "Jadison Santos": ["produtividade", "estrutura", "programacao", "backoffice"],
-        "Janilson Vieira": ["produtividade", "estrutura", "programacao"],
-        "José Amiel": ["produtividade", "estrutura", "programacao"],
-        "Júlio Moura": ["produtividade", "estrutura", "programacao"],
-        "Fabio Lima": ["projeto", "programacao"],
-        "Ana Carolina": ["backoffice"],
-        "Danel Pantoja": ["backoffice"],
-        "Gladson Afonso": ["backoffice"],
-        "Suellem Lopes": ["projeto", "programacao"],
-        "Eduarda Ribeiro": ["rh", "dp"],
-        "Alex Sandro": ["frota"],
-        "Andreza Gomes": ["rh", "dp"],
-        "Vanessa Oliveira": ["rh", "dp"],
-        "Wellington Pantoja": ["rh", "dp"],
-        "Jacqueline Pimentel": ["infraestrutura"],
-        "Fernanda Dantas": ["infraestrutura"]
-      };
-
       const MODULOS_HOME = [
         {
           key: "dashboards",
-          setor: null,
           categoria: "BI_DADOS",
           badge: "BI",
           badgeGold: false,
@@ -2154,7 +2139,6 @@
         },
         {
           key: "banco_dados",
-          setor: null,
           categoria: "BI_DADOS",
           badge: "PLANILHA",
           badgeGold: true,
@@ -2169,7 +2153,6 @@
         },
         {
           key: "gerencial",
-          setor: "gerencial",
           categoria: "EXECUTIVO",
           badge: "EXECUTIVO",
           badgeGold: true,
@@ -2184,7 +2167,6 @@
         },
         {
           key: "organograma",
-          setor: "organograma",
           categoria: "EXECUTIVO",
           badge: "EQUIPE",
           badgeGold: false,
@@ -2199,7 +2181,6 @@
         },
         {
           key: "supervisor",
-          setor: "supervisor",
           categoria: "SUPERVISAO",
           badge: "CAMPO",
           badgeGold: false,
@@ -2226,7 +2207,7 @@
       }
 
       // ------------------------------------------------------------------------
-      // 7.5 IDENTIFICAÇÃO DO USUÁRIO LOGADO
+      // 7.5 IDENTIFICAÇÃO DO USUÁRIO LOGADO E CONTROLE DE ACESSO (AUTH-GUARD)
       // ------------------------------------------------------------------------
       function capitalizarPrimeira(texto) {
         const limpo = String(texto || "").trim();
@@ -2250,22 +2231,37 @@
       const usuarioAtual = sessionStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
       const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
 
-      let setoresSessao = null;
-      try {
-        const raw = sessionStorage.getItem("ellca_user_setores");
-        if (raw) setoresSessao = JSON.parse(raw);
-      } catch { setoresSessao = null; }
+      // Verifica permissão de cada módulo usando o auth-guard.js (Controle 1: páginas/navbar)
+      function usuarioTemAcesso(item) {
+        if (!item || !item.url) return false;
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.podeAcessarPagina === "function") {
+          return window.ELLCA_ACCESS.podeAcessarPagina(item.url);
+        }
+        try {
+          const navSalvo = JSON.parse(sessionStorage.getItem("ellca_navbar_permitido") || "null");
+          if (Array.isArray(navSalvo)) {
+            const lista = navSalvo.map(p => String(p).toLowerCase());
+            return lista.includes("*") || lista.includes(String(item.url).toLowerCase());
+          }
+        } catch {}
+        return ["dashboard.html", "planilha.html"].includes(String(item.url).toLowerCase());
+      }
 
       const cardsWrapper = document.getElementById("cardsWrapper");
       const paginationDots = document.getElementById("paginationDots");
       const detailsBackdrop = document.getElementById("detailsBackdrop");
       const detailsDrawer = document.getElementById("detailsDrawer");
 
-      document.getElementById("heroTotalModulos").textContent = `${MODULOS_HOME.length} Módulos`;
+      const totalLiberados = MODULOS_HOME.filter(usuarioTemAcesso).length;
+      document.getElementById("heroTotalModulos").textContent = `${totalLiberados} de ${MODULOS_HOME.length} Módulos`;
       document.getElementById("catTodosCount").textContent = MODULOS_HOME.length;
       document.getElementById("footerUserName").textContent = usuarioAtual;
       document.getElementById("userAvatarInitials").textContent = obterIniciais(usuarioAtual);
       document.getElementById("userAvatarInitials").title = usuarioAtual;
+
+      if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+        window.ELLCA_ACCESS.aplicarNavbar();
+      }
 
       document.getElementById("btnFooterSupport").addEventListener("click", () => {
         alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
@@ -2371,9 +2367,14 @@
       atualizarVisualBotaoVoltar();
 
       document.querySelectorAll(".top-nav-link").forEach(link => {
-        link.addEventListener("click", () => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href") || "";
+          if (link.classList.contains("nav-sem-acesso") || (window.ELLCA_ACCESS && !window.ELLCA_ACCESS.podeAcessarPagina(href))) {
+            e.preventDefault();
+            return;
+          }
           alternarMenuSuspensoMobile(false);
-          registrarVisitaAba(link.getAttribute("href"));
+          registrarVisitaAba(href);
         });
       });
 
@@ -2384,6 +2385,8 @@
         sessionStorage.removeItem("ellca_auth");
         sessionStorage.removeItem("ellca_user_name");
         sessionStorage.removeItem("ellca_user_setores");
+        sessionStorage.removeItem("ellca_navbar_permitido");
+        sessionStorage.removeItem("ellca_cards_permitidos");
         window.location.href = "login.html";
       });
 
@@ -2512,21 +2515,8 @@
       }
 
       // ------------------------------------------------------------------------
-      // 7.9 CONTROLE DE PERMISSÕES, FAVORITOS E FILTROS
+      // 7.9 FAVORITOS, FILTROS E NAVEGAÇÃO DOS CARDS
       // ------------------------------------------------------------------------
-      function obterSetoresPermitidosUsuario() {
-        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
-          return setoresSessao.map(s => String(s).toLowerCase());
-        }
-        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).toLowerCase());
-      }
-
-      function usuarioTemAcesso(item) {
-        if (!item.setor) return true;
-        const permitidos = obterSetoresPermitidosUsuario();
-        return permitidos.includes("todos") || permitidos.includes("*") || permitidos.includes(String(item.setor).toLowerCase());
-      }
-
       function rotaTravada(url) {
         const destino = String(url || "").trim();
         return !destino || destino === "#";
@@ -2607,10 +2597,10 @@
 
                 <div class="card-actions-stack">
                   <div class="acessar-line">
-                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${travado ? "Link pendente (#)" : "Acessar módulo"}">
+                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${!permitido ? "Acesso não autorizado para o seu perfil" : (travado ? "Link pendente (#)" : "Acessar módulo")}">
                       ${permitido ? `ACESSAR ${svg("rocket")}` : `${svg("lock")} BLOQUEADO`}
                     </button>
-                    <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
+                    <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" ${permitido ? "" : "disabled"} title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
                       ${svg("info")}
                     </button>
                   </div>
