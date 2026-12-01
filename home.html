@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ELLCA | CENTRAL DE CONTROLE</title>
+  <title>ELLCA | HOME</title>
 
   <!-- Fonte principal do portal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -57,6 +57,25 @@
     @property --sweep-angle {
       syntax: "<angle>";
       initial-value: 0deg;
+      inherits: false;
+    }
+
+    /* Propriedades animáveis para as cores do feixe nas bordas dos cards */
+    @property --edge-a {
+      syntax: "<color>";
+      initial-value: #38bdf8;
+      inherits: false;
+    }
+
+    @property --edge-b {
+      syntax: "<color>";
+      initial-value: #2563eb;
+      inherits: false;
+    }
+
+    @property --edge-c {
+      syntax: "<color>";
+      initial-value: #bae6fd;
       inherits: false;
     }
 
@@ -2264,7 +2283,18 @@
       }
 
       document.getElementById("btnFooterSupport").addEventListener("click", () => {
-        alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
+        const emailSuporte = "Rodrigo.lopes@ellca2.com.br";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailSuporte).catch(() => {});
+        }
+        const btn = document.getElementById("btnFooterSupport");
+        const textoOriginal = btn.textContent;
+        btn.textContent = "Suporte: Rodrigo.lopes@ellca2.com.br";
+        setTimeout(() => {
+          reaplicarTodosOsIcones();
+          btn.textContent = textoOriginal;
+          document.getElementById("btnFooterSupport").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#38bdf8;">${svg("headset")}</span>`);
+        }, 4000);
       });
 
       // ------------------------------------------------------------------------
@@ -2850,7 +2880,7 @@
         clearInterval(timerCarrossel);
         document.body.classList.toggle("glow-paused", !autoPlayAtivo);
         if (!autoPlayAtivo) return;
-        if (modoVisualizacao === "3d") {
+        if (modoVisualizacao === "3d" || modoVisualizacao === "carrossel") {
           timerCarrossel = setInterval(() => avancarCarrossel(1), 5000);
         }
       }
