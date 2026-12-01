@@ -21,7 +21,7 @@
 
   <style>
     /* ==========================================================================
-       1. VARIÁVEIS GLOBAIS DE LAYOUT, CORES DO GERENCIAL E EFEITOS DO DASHBOARD
+1. VARIÁVEIS GLOBAIS DE LAYOUT, CORES DO GERENCIAL E EFEITOS DO DASHBOARD
        ========================================================================== */
     :root {
       /* Largura e espaçamento externo da página (mesmo padrão do dashboard_2.html) */
@@ -120,7 +120,7 @@
     }
 
     /* ==========================================================================
-       2. RESET E FUNDO GLOBAL (ESTRUTURA DASHBOARD + CORES GERENCIAL)
+2. RESET E FUNDO GLOBAL (ESTRUTURA DASHBOARD + CORES GERENCIAL)
        ========================================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -153,7 +153,7 @@
     }
 
     /* ==========================================================================
-       3. SISTEMA DE ÍCONES SVG BOLD
+3. SISTEMA DE ÍCONES SVG BOLD
        ========================================================================== */
     .ico-svg {
       width: 1.08em;
@@ -219,7 +219,7 @@
     }
 
     /* ==========================================================================
-       4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
+4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
        ========================================================================== */
     .top-navbar-collapse {
       max-height: clamp(64px, 16vh, 130px);
@@ -520,7 +520,7 @@
     }
 
     /* ==========================================================================
-       5. HERO BANNER (ESTRUTURA DASHBOARD + CORES GERENCIAL)
+5. HERO BANNER (ESTRUTURA DASHBOARD + CORES GERENCIAL)
        ========================================================================== */
     .hero-banner {
       position: relative;
@@ -784,7 +784,7 @@
     }
 
     /* ==========================================================================
-       6. BARRA DE FILTROS E PESQUISA
+6. BARRA DE FILTROS E PESQUISA
        ========================================================================== */
     .filter-toolbar {
       display: flex;
@@ -865,7 +865,7 @@
     }
 
     /* ==========================================================================
-       7. CONTAINER DO CARROSSEL, GRADE E CARDS (EFEITOS DO DASHBOARD + CORES GERENCIAL)
+7. CONTAINER DO CARROSSEL, GRADE E CARDS (EFEITOS DO DASHBOARD + CORES GERENCIAL)
        ========================================================================== */
     .carousel-shell {
       position: relative;
@@ -1438,7 +1438,7 @@
     }
 
     /* ==========================================================================
-       8. DRAWER LATERAL DE DETALHES DO MÓDULO
+8. DRAWER LATERAL DE DETALHES DO MÓDULO
        ========================================================================== */
     .details-drawer-backdrop {
       display: none;
@@ -1538,7 +1538,7 @@
     }
 
     /* ==========================================================================
-       9. RODAPÉ OFICIAL
+9. RODAPÉ OFICIAL
        ========================================================================== */
     .ellca-official-footer {
       padding: 2px 2px 0;
@@ -1593,7 +1593,7 @@
     .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
 
     /* ==========================================================================
-       10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
+10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
        ========================================================================== */
     @media (max-width: 1180px) {
       .cards-track {
@@ -1834,7 +1834,7 @@
             </div>
             <h1 class="hero-main-title">GERÊNCIA <span>EXECUTIVA ELLCA</span></h1>
             <p class="hero-subtitle">
-              Indicadores estratégicos e operacionais para uma visão integrada dos resultados da empresa com acesso restrito a perfis autorizados.
+              Indicadores estratégicos e operacionais com dashboards dedicados por visão e acesso restrito a perfis autorizados da gerência.
             </p>
           </div>
         </div>
@@ -1956,7 +1956,7 @@
   </aside>
 
   <!-- ==========================================================================
-       7. LÓGICA JAVASCRIPT (MESMA MECÂNICA DO DASHBOARD + MÓDULOS DO GERENCIAL)
+7. LÓGICA JAVASCRIPT (MESMA MECÂNICA DO DASHBOARD + ACESSO RESTRITO À GERÊNCIA)
        ========================================================================== -->
   <script>
     (function iniciarGerenciaPortal() {
@@ -2138,16 +2138,16 @@
           icone: "building",
           imagem: "img/Card_base_dados.jpg",
           titulo: "BASE",
-          desc: "Gestão operacional das bases, prontidão de recursos, apoio logístico e estrutura local.",
+          desc: "Dashboard dedicado de gestão operacional das bases, prontidão de recursos, apoio logístico e estrutura local.",
           kpi1Ico: "checkCircle",
           kpi1Txt: "96%",
           kpi2Ico: "building",
           kpi2Txt: "Diário",
           kpiResumo: "96% · Diário",
           url: "#",
-          escopoLabel: "Bases Operacionais",
-          searchTags: "base bases operacionais prontidao logistica estrutura",
-          recursos: ["Prontidão operacional das bases", "Controle de apoio e suprimentos", "Acompanhamento de ocorrências"]
+          escopoLabel: "Dashboard · Bases Operacionais",
+          searchTags: "base bases operacionais prontidao logistica estrutura dashboard",
+          recursos: ["Dashboard próprio de bases", "Prontidão operacional e suprimentos", "Acompanhamento de ocorrências"]
         },
         {
           key: "estrutura",
@@ -2158,16 +2158,16 @@
           icone: "sitemap",
           imagem: "img/Card_gerencial.jpg",
           titulo: "ESTRUTURA",
-          desc: "Visão organizacional, hierarquia, liderança setorial e integração das áreas.",
+          desc: "Dashboard próprio de visão organizacional, hierarquia, liderança setorial e integração das áreas.",
           kpi1Ico: "checkCircle",
           kpi1Txt: "100%",
           kpi2Ico: "users",
           kpi2Txt: "Geral",
           kpiResumo: "100% · Geral",
           url: "#",
-          escopoLabel: "Governança Organizacional",
-          searchTags: "estrutura organograma hierarquia lideranca setores",
-          recursos: ["Mapeamento de cargos e setores", "Distribuição de lideranças", "Integração entre áreas"]
+          escopoLabel: "Dashboard · Governança Organizacional",
+          searchTags: "estrutura organograma hierarquia lideranca setores dashboard",
+          recursos: ["Dashboard próprio de estrutura", "Mapeamento de cargos e lideranças", "Integração entre áreas"]
         },
         {
           key: "faturamento",
@@ -2178,16 +2178,16 @@
           icone: "invoiceDollar",
           imagem: "img/Card_dashboard.jpg",
           titulo: "FATURAMENTO",
-          desc: "Acompanhamento de notas emitidas, receita consolidada, glosas e fechamento financeiro.",
+          desc: "Dashboard próprio de notas emitidas, receita consolidada, glosas e fechamento financeiro.",
           kpi1Ico: "arrowUp",
           kpi1Txt: "Consolidado",
           kpi2Ico: "calendar",
           kpi2Txt: "Mensal",
           kpiResumo: "Consolidado · Mensal",
           url: "#",
-          escopoLabel: "Resultado Financeiro",
-          searchTags: "faturamento notas receita financeiro glosas fechamento",
-          recursos: ["Evolução de faturamento por período", "Conferência de pendências e glosas", "Fechamento executivo"]
+          escopoLabel: "Dashboard · Resultado Financeiro",
+          searchTags: "faturamento notas receita financeiro glosas fechamento dashboard",
+          recursos: ["Dashboard próprio de faturamento", "Evolução por período e glosas", "Fechamento executivo"]
         },
         {
           key: "inspecao_campo",
@@ -2198,16 +2198,16 @@
           icone: "clipboardCheck",
           imagem: "img/Card_gerencial.jpg",
           titulo: "INSPEÇÃO DE CAMPO",
-          desc: "Auditoria de execução, qualidade técnica, segurança e conformidade das equipes em campo.",
+          desc: "Dashboard próprio de auditoria de execução, qualidade técnica, segurança e conformidade das equipes em campo.",
           kpi1Ico: "checkCircle",
           kpi1Txt: "94%",
           kpi2Ico: "shield",
           kpi2Txt: "Contínuo",
           kpiResumo: "94% · Contínuo",
           url: "#",
-          escopoLabel: "Qualidade & Campo",
-          searchTags: "inspecao de campo auditoria qualidade seguranca conformidade",
-          recursos: ["Taxa de conformidade em campo", "Tratativa de desvios e não conformidades", "Acompanhamento por equipe"]
+          escopoLabel: "Dashboard · Qualidade & Campo",
+          searchTags: "inspecao de campo auditoria qualidade seguranca conformidade dashboard",
+          recursos: ["Dashboard próprio de inspeção", "Taxa de conformidade em campo", "Tratativa de desvios e equipes"]
         },
         {
           key: "medicao",
@@ -2218,16 +2218,16 @@
           icone: "ruler",
           imagem: "img/Card_dashboard.jpg",
           titulo: "MEDIÇÃO",
-          desc: "Consolidado de serviços medidos, validação de boletins e evolução por contrato.",
+          desc: "Dashboard próprio de serviços medidos, validação de boletins e evolução por contrato.",
           kpi1Ico: "checkCircle",
           kpi1Txt: "92%",
           kpi2Ico: "fileContract",
           kpi2Txt: "Ciclo",
           kpiResumo: "92% · Ciclo",
           url: "#",
-          escopoLabel: "Boletins & Medição",
-          searchTags: "medicao boletins contratos consolidado faturamento",
-          recursos: ["Apuração por ciclo de medição", "Validação de itens medidos", "Comparativo com programação"]
+          escopoLabel: "Dashboard · Boletins & Medição",
+          searchTags: "medicao boletins contratos consolidado faturamento dashboard",
+          recursos: ["Dashboard próprio de medição", "Apuração por ciclo e contratos", "Validação de itens medidos"]
         },
         {
           key: "mobilizacao_diaria",
@@ -2238,16 +2238,16 @@
           icone: "truck",
           imagem: "img/Card_gerencial.jpg",
           titulo: "MOBILIZAÇÃO DIÁRIA",
-          desc: "Disponibilidade de equipes, veículos, kits e saída diária para as frentes de trabalho.",
+          desc: "Dashboard próprio de disponibilidade de equipes, veículos, kits e saída diária para as frentes de trabalho.",
           kpi1Ico: "checkCircle",
           kpi1Txt: "95%",
           kpi2Ico: "clock",
           kpi2Txt: "Diário",
           kpiResumo: "95% · Diário",
           url: "#",
-          escopoLabel: "Saída & Mobilização",
-          searchTags: "mobilizacao diaria equipes veiculos kits saida turno",
-          recursos: ["Presença e formação de equipes", "Disponibilidade de frota e recursos", "Indicador de saída no horário"]
+          escopoLabel: "Dashboard · Saída & Mobilização",
+          searchTags: "mobilizacao diaria equipes veiculos kits saida turno dashboard",
+          recursos: ["Dashboard próprio de mobilização", "Presença, veículos e kits", "Indicador de saída diária"]
         },
         {
           key: "producao",
@@ -2258,16 +2258,16 @@
           icone: "factory",
           imagem: "img/Card_dashboard.jpg",
           titulo: "PRODUÇÃO",
-          desc: "Volume entregue, ordens concluídas e acompanhamento da produção frente às metas.",
+          desc: "Dashboard próprio de volume entregue, ordens concluídas e acompanhamento da produção frente às metas.",
           kpi1Ico: "arrowUp",
           kpi1Txt: "91%",
           kpi2Ico: "chartLine",
           kpi2Txt: "Diário",
           kpiResumo: "91% · Diário",
           url: "#",
-          escopoLabel: "Resultado Operacional",
-          searchTags: "producao volume entregas ordens metas operacao",
-          recursos: ["Produção acumulada vs. meta", "Entregas por frente e região", "Histórico de ritmo diário"]
+          escopoLabel: "Dashboard · Resultado Operacional",
+          searchTags: "producao volume entregas ordens metas operacao dashboard",
+          recursos: ["Dashboard próprio de produção", "Produção acumulada vs. meta", "Entregas por frente e região"]
         },
         {
           key: "produtividade",
@@ -2278,16 +2278,16 @@
           icone: "gauge",
           imagem: "img/Card_dashboard.jpg",
           titulo: "PRODUTIVIDADE",
-          desc: "Eficiência operacional, rendimento por equipe/hora e indicadores de desempenho.",
+          desc: "Dashboard próprio de eficiência operacional, rendimento por equipe/hora e indicadores de desempenho.",
           kpi1Ico: "bullseye",
           kpi1Txt: "89%",
           kpi2Ico: "gauge",
           kpi2Txt: "Eficiência",
           kpiResumo: "89% · Eficiência",
           url: "#",
-          escopoLabel: "Eficiência & Metas",
-          searchTags: "produtividade eficiencia rendimento metas indicadores",
-          recursos: ["Rendimento por equipe e turno", "Comparativo de eficiência", "Identificação de pontos de melhoria"]
+          escopoLabel: "Dashboard · Eficiência & Metas",
+          searchTags: "produtividade eficiencia rendimento metas indicadores dashboard",
+          recursos: ["Dashboard próprio de produtividade", "Rendimento por equipe e turno", "Comparativo de eficiência"]
         },
         {
           key: "programacao",
@@ -2298,16 +2298,16 @@
           icone: "calendarCheck",
           imagem: "img/Card_gerencial.jpg",
           titulo: "PROGRAMAÇÃO",
-          desc: "Planejamento de ordens, roteirização, alocação de recursos e aderência ao plano.",
+          desc: "Dashboard próprio de planejamento de ordens, roteirização, alocação de recursos e aderência ao plano.",
           kpi1Ico: "checkCircle",
           kpi1Txt: "93%",
           kpi2Ico: "route",
           kpi2Txt: "Diário",
           kpiResumo: "93% · Diário",
           url: "#",
-          escopoLabel: "Planejamento Operacional",
-          searchTags: "programacao planejamento ordens roteirizacao aderencia",
-          recursos: ["Aderência à programação diária", "Distribuição de ordens e rotas", "Reprogramações e ajustes"]
+          escopoLabel: "Dashboard · Planejamento Operacional",
+          searchTags: "programacao planejamento ordens roteirizacao aderencia dashboard",
+          recursos: ["Dashboard próprio de programação", "Aderência à programação diária", "Distribuição de ordens e rotas"]
         },
         {
           key: "instalacao_clientes",
@@ -2318,16 +2318,16 @@
           icone: "plugCheck",
           imagem: "img/Card_dashboard.jpg",
           titulo: "INSTALAÇÃO DE CLIENTES",
-          desc: "Acompanhamento de ligações, instalações, prazos de atendimento e conclusão ao cliente.",
+          desc: "Dashboard próprio de ligações, instalações, prazos de atendimento e conclusão ao cliente.",
           kpi1Ico: "checkCircle",
           kpi1Txt: "92%",
           kpi2Ico: "userCheck",
           kpi2Txt: "SLA",
           kpiResumo: "92% · SLA",
           url: "#",
-          escopoLabel: "Atendimento & Instalação",
-          searchTags: "instalacao de clientes ligacoes atendimento sla prazos",
-          recursos: ["Acompanhamento de instalações concluídas", "Cumprimento de prazos e SLA", "Status de pendências com clientes"]
+          escopoLabel: "Dashboard · Atendimento & Instalação",
+          searchTags: "instalacao de clientes ligacoes atendimento sla prazos dashboard",
+          recursos: ["Dashboard próprio de instalação", "Acompanhamento de instalações e SLA", "Status de pendências com clientes"]
         }
       ];
 
@@ -2607,17 +2607,19 @@
         }
       }
 
+      /* Acesso estrito à gerência: apenas perfis com acesso global ("todos"/"*") ou ao setor "gerencial" */
       function obterSetoresPermitidosUsuario() {
         if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
-          return setoresSessao.map(s => String(s).toLowerCase());
+          return setoresSessao.map(s => String(s).trim().toLowerCase());
         }
-        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).toLowerCase());
+        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).trim().toLowerCase());
       }
 
       function usuarioTemAcesso(item) {
-        if (!item.setor) return true;
         const permitidos = obterSetoresPermitidosUsuario();
-        return permitidos.includes("todos") || permitidos.includes("*") || permitidos.includes(String(item.setor).toLowerCase());
+        if (permitidos.includes("todos") || permitidos.includes("*")) return true;
+        const setorExigido = String(item && item.setor ? item.setor : "gerencial").trim().toLowerCase();
+        return permitidos.includes(setorExigido);
       }
 
       function rotaTravada(url) {
@@ -2682,6 +2684,10 @@
         const duracaoPorCard = cicloTotalSeg / qtdSlots;
         const relayDelay = `-${(slotIdx * duracaoPorCard).toFixed(2)}s`;
 
+        const tituloBotao = !permitido
+          ? "Acesso restrito à gerência"
+          : (travado ? "Dashboard pendente de link (#)" : "Acessar dashboard do módulo");
+
         return `
           <div class="card-3d-wrap ${slotClass} ${permitido ? "" : "sem-acesso"}" data-slot-idx="${slotIdx}" data-mod-key="${mod.key}">
             <div class="card-surface" style="--card-count: ${qtdSlots}; --card-turn: ${duracaoPorCard.toFixed(2)}s; --cycle-total: ${cicloTotalSeg.toFixed(2)}s; --relay-delay: ${relayDelay};">
@@ -2707,8 +2713,8 @@
 
                 <div class="card-actions-stack">
                   <div class="acessar-line">
-                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${travado ? "Link pendente (#)" : "Acessar módulo"}">
-                      ${permitido ? `ACESSAR ${svg("arrowRight")}` : `${svg("lock")} BLOQUEADO`}
+                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${tituloBotao}">
+                      ${permitido ? `ACESSAR ${svg("arrowRight")}` : `${svg("lock")} RESTRITO`}
                     </button>
                     <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
                       ${svg("info")}
@@ -2899,7 +2905,7 @@
         document.getElementById("drawerModCat").textContent = mod.categoria;
         document.getElementById("drawerModKpi").textContent = mod.kpiResumo;
         document.getElementById("drawerModRota").textContent = mod.escopoLabel;
-        document.getElementById("drawerModPerm").textContent = permitido ? "AUTORIZADO" : "BLOQUEADO";
+        document.getElementById("drawerModPerm").textContent = permitido ? "GERÊNCIA AUTORIZADA" : "ACESSO RESTRITO";
         document.getElementById("drawerModPerm").style.color = permitido ? "#34d399" : "#f87171";
 
         document.getElementById("drawerModRecursos").innerHTML = (mod.recursos || []).map(rec => `
@@ -2912,8 +2918,8 @@
         btnDrawer.style.opacity = podeClicar ? "1" : "0.45";
         btnDrawer.style.pointerEvents = podeClicar ? "auto" : "none";
         btnDrawer.innerHTML = !permitido
-          ? `${svg("lock")} ACESSO BLOQUEADO`
-          : (travado ? `${svg("lock")} LINK PENDENTE` : `ACESSAR MÓDULO ${svg("arrowRight")}`);
+          ? `${svg("lock")} RESTRITO À GERÊNCIA`
+          : (travado ? `${svg("lock")} LINK PENDENTE` : `ACESSAR DASHBOARD ${svg("arrowRight")}`);
 
         detailsBackdrop.classList.add("open");
         detailsDrawer.classList.add("open");
