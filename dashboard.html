@@ -1858,7 +1858,7 @@
         <div class="hero-right-stats tabular">
           <div class="quick-stat-pill">
             <small>Painéis Ativos</small>
-            <strong id="heroTotalPainéis">5 Painéis</strong>
+            <strong id="heroTotalPainéis">13 Painéis</strong>
           </div>
           <div class="quick-stat-pill">
             <small>Atualização</small>
@@ -1899,10 +1899,13 @@
          ======================================================================== -->
     <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
-        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">5</span>)</button>
+        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">13</span>)</button>
         <button type="button" class="cat-btn" data-cat="OPERACIONAL" data-svg="chart">Operacional</button>
-        <button type="button" class="cat-btn" data-cat="ESTRATEGIAS" data-svg="crown">Estratégico</button>
-        <button type="button" class="cat-btn" data-cat="SUPERVISAO" data-svg="shieldUser">Supervisão</button>
+        <button type="button" class="cat-btn" data-cat="PESSOAS" data-svg="users">Pessoas</button>
+        <button type="button" class="cat-btn" data-cat="ADMINISTRATIVO" data-svg="sheet">Administrativo</button>
+        <button type="button" class="cat-btn" data-cat="SEGURANÇA" data-svg="shield">Segurança</button>
+        <button type="button" class="cat-btn" data-cat="GOVERNANÇA" data-svg="sitemap">Governança</button>
+        <button type="button" class="cat-btn" data-cat="SUPORTE" data-svg="building">Suporte</button>
       </div>
 
       <div class="search-box-wrap" id="searchBoxWrap">
@@ -2020,15 +2023,32 @@
         chart: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4.5"/><line x1="6" y1="20" x2="6" y2="13.5"/></svg>',
         trendUp: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="21.5 7 13.5 15 8.5 10 2.5 16"/><polyline points="15.5 7 21.5 7 21.5 13"/></svg>',
         calendar: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/></svg>',
+        calendarCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/><polyline points="9 15.5 11.2 17.6 15.5 13.4"/></svg>',
+        clock: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.8 12 12 15.5 13.8"/></svg>',
+        rotate: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
         database: '<svg class="ico-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="5.2" rx="8.5" ry="3"/><path d="M20.5 12c0 1.65-3.8 3-8.5 3s-8.5-1.35-8.5-3"/><path d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/></svg>',
         sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
+        invoice: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="12.5" x2="16" y2="12.5"/><line x1="8" y1="16.5" x2="13" y2="16.5"/></svg>',
         crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
         shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
         shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
+        helmetSafety: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 14.5a8 8 0 0 1 16 0v2H4v-2z"/><path d="M2.5 16.5h19"/><path d="M12 6.5v5"/></svg>',
         users: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
+        userPlus: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><line x1="19" y1="8.5" x2="19" y2="14.5"/><line x1="16" y1="11.5" x2="22" y2="11.5"/></svg>',
         userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
         idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.2c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
         clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
+        ruler: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21.2 8.7 15.3 2.8a1.5 1.5 0 0 0-2.1 0L2.8 13.2a1.5 1.5 0 0 0 0 2.1l5.9 5.9a1.5 1.5 0 0 0 2.1 0l10.4-10.4a1.5 1.5 0 0 0 0-2.1z"/><line x1="7.5" y1="8.5" x2="10" y2="11"/><line x1="10.5" y1="5.5" x2="13" y2="8"/><line x1="4.5" y1="11.5" x2="7" y2="14"/></svg>',
+        boxes: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+        truck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="11" rx="1.5"/><polygon points="15 8 19.5 8 22 11.5 22 16 15 16 15 8"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/></svg>',
+        fuel: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15"/><line x1="2" y1="20" x2="17" y2="20"/><line x1="7" y1="8" x2="12" y2="8"/><path d="M15 9h2a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 0 3 0V9.5l-2.5-2.5"/></svg>',
+        building: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="16" y2="7"/><line x1="8" y1="11.5" x2="10" y2="11.5"/><line x1="14" y1="11.5" x2="16" y2="11.5"/><path d="M10 21.5v-4.5h4v4.5"/></svg>',
+        wrench: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+        gauge: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 17A9.5 9.5 0 1 1 20.66 17"/></svg>',
+        target: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8"/></svg>',
+        route: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><path d="M9 19h7.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="2.5"/></svg>',
+        compass: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polygon points="15.8 8.2 13.8 13.8 8.2 15.8 10.2 10.2 15.8 8.2"/></svg>',
+        folderOpen: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
         home: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
         sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="4.8" rx="1.1"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.1"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.1"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
         sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><line x1="1.8" y1="14" x2="7.2" y2="14"/><line x1="9.3" y1="8" x2="14.7" y2="8"/><line x1="16.8" y1="16" x2="22.2" y2="16"/></svg>',
@@ -2057,12 +2077,16 @@
         rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
         rocket: "rocket", arrowLeft: "arrow-left", lock: "lock", layers: "layers",
         pie: "chart-pie", chart: "bar-chart-3", trendUp: "trending-up", calendar: "calendar",
-        database: "database", sheet: "file-spreadsheet", crown: "crown", shield: "shield",
-        shieldUser: "shield-check", users: "users", userCheck: "user-check", idBadge: "contact",
-        clipboardCheck: "clipboard-check", home: "home", sitemap: "network",
-        sliders: "sliders-horizontal", cube: "box", grid: "layout-grid",
-        pause: "pause", play: "play", eyeOff: "eye-off", menu: "menu",
-        search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
+        calendarCheck: "calendar-check", clock: "clock", rotate: "refresh-cw",
+        database: "database", sheet: "file-spreadsheet", invoice: "receipt-text",
+        crown: "crown", shield: "shield", shieldUser: "shield-check", helmetSafety: "hard-hat",
+        users: "users", userPlus: "user-plus", userCheck: "user-check", idBadge: "contact",
+        clipboardCheck: "clipboard-check", ruler: "ruler", boxes: "boxes", truck: "truck",
+        fuel: "fuel", building: "building-2", wrench: "wrench", gauge: "gauge",
+        target: "target", route: "route", compass: "compass", folderOpen: "folder-open",
+        home: "home", sitemap: "network", sliders: "sliders-horizontal", cube: "box",
+        grid: "layout-grid", pause: "pause", play: "play", eyeOff: "eye-off",
+        menu: "menu", search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
         keyboard: "keyboard", close: "x", headset: "headphones", logout: "log-out"
       };
 
@@ -2405,24 +2429,12 @@
 
       function formatarKpiHtml(mod, qual) {
         if (qual === "kpi1") {
-          const map = {
-            produtividade: ["trendUp", "+18%"],
-            medicoes_faturamento: ["checkCircle", "94%"],
-            executivo_bi: ["shield", "Restrito"],
-            frota_infra: ["checkCircle", "89%"],
-            supervisao_campo: ["bolt", "93%"]
-          };
-          const [ico, txt] = map[mod.key] || ["trendUp", "Ativo"];
+          const ico = mod.kpi1Ico || "checkCircle";
+          const txt = mod.kpi1Txt || "Ativo";
           return `<span class="kpi-success">${svg(ico)} ${txt}</span>`;
         }
-        const map2 = {
-          produtividade: ["calendar", "Diário"],
-          medicoes_faturamento: ["chart", "Mensal"],
-          executivo_bi: ["crown", "Diretoria"],
-          frota_infra: ["database", "Frota"],
-          supervisao_campo: ["clipboardCheck", "Turno"]
-        };
-        const [ico2, txt2] = map2[mod.key] || ["chart", "Ativo"];
+        const ico2 = mod.kpi2Ico || "chart";
+        const txt2 = mod.kpi2Txt || "Ativo";
         return `<span>${svg(ico2)} ${txt2}</span>`;
       }
 
@@ -3089,7 +3101,7 @@
         clearInterval(timerCarrossel);
         document.body.classList.toggle("glow-paused", !autoPlayAtivo);
         if (!autoPlayAtivo) return;
-        if (modoVisualizacao === "3d") {
+        if (modoVisualizacao === "3d" || modoVisualizacao === "carrossel") {
           timerCarrossel = setInterval(() => avancarCarrossel(1), 5000);
         }
       }
