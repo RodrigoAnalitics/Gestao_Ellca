@@ -1982,10 +1982,10 @@
   </aside>
 
   <!-- ==========================================================================
-7. LÓGICA JAVASCRIPT DO DASHBOARD ELLCA
+7. LÓGICA JAVASCRIPT DO PORTAL ELLCA
        ========================================================================== -->
   <script>
-    (function iniciarDashboardPortal() {
+    (function iniciarHomePortal() {
       // ------------------------------------------------------------------------
       // 7.1 ESTADO GLOBAL DA INTERFACE
       // ------------------------------------------------------------------------
@@ -1997,7 +1997,7 @@
       let timerCarrossel = null;
       let itemAtualDrawer = null;
       let assinaturaDomAtual = "";
-      const pilhaHistoricoAbas = ["dashboard.html"];
+      const pilhaHistoricoAbas = ["home.html"];
 
       // Controle de ícones (fallback SVG local garantido + atualização via CDN)
       let modoIconeAtivo = "nativo";
@@ -2028,32 +2028,15 @@
         chart: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4.5"/><line x1="6" y1="20" x2="6" y2="13.5"/></svg>',
         trendUp: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="21.5 7 13.5 15 8.5 10 2.5 16"/><polyline points="15.5 7 21.5 7 21.5 13"/></svg>',
         calendar: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/></svg>',
-        calendarCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/><polyline points="9 15.5 11.2 17.6 15.5 13.4"/></svg>',
-        clock: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.8 12 12 15.5 13.8"/></svg>',
-        rotate: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
         database: '<svg class="ico-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="5.2" rx="8.5" ry="3"/><path d="M20.5 12c0 1.65-3.8 3-8.5 3s-8.5-1.35-8.5-3"/><path d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/></svg>',
         sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
-        invoice: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="12.5" x2="16" y2="12.5"/><line x1="8" y1="16.5" x2="13" y2="16.5"/></svg>',
         crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
         shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
         shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
-        helmetSafety: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 14.5a8 8 0 0 1 16 0v2H4v-2z"/><path d="M2.5 16.5h19"/><path d="M12 6.5v5"/></svg>',
         users: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
-        userPlus: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><line x1="19" y1="8.5" x2="19" y2="14.5"/><line x1="16" y1="11.5" x2="22" y2="11.5"/></svg>',
         userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
         idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.2c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
         clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
-        ruler: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21.2 8.7 15.3 2.8a1.5 1.5 0 0 0-2.1 0L2.8 13.2a1.5 1.5 0 0 0 0 2.1l5.9 5.9a1.5 1.5 0 0 0 2.1 0l10.4-10.4a1.5 1.5 0 0 0 0-2.1z"/><line x1="7.5" y1="8.5" x2="10" y2="11"/><line x1="10.5" y1="5.5" x2="13" y2="8"/><line x1="4.5" y1="11.5" x2="7" y2="14"/></svg>',
-        boxes: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
-        truck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="11" rx="1.5"/><polygon points="15 8 19.5 8 22 11.5 22 16 15 16 15 8"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/></svg>',
-        fuel: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15"/><line x1="2" y1="20" x2="17" y2="20"/><line x1="7" y1="8" x2="12" y2="8"/><path d="M15 9h2a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 0 3 0V9.5l-2.5-2.5"/></svg>',
-        building: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="16" y2="7"/><line x1="8" y1="11.5" x2="10" y2="11.5"/><line x1="14" y1="11.5" x2="16" y2="11.5"/><path d="M10 21.5v-4.5h4v4.5"/></svg>',
-        wrench: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-        gauge: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 17A9.5 9.5 0 1 1 20.66 17"/></svg>',
-        target: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8"/></svg>',
-        route: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><path d="M9 19h7.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="2.5"/></svg>',
-        compass: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polygon points="15.8 8.2 13.8 13.8 8.2 15.8 10.2 10.2 15.8 8.2"/></svg>',
-        folderOpen: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
         home: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
         sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="4.8" rx="1.1"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.1"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.1"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
         sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><line x1="1.8" y1="14" x2="7.2" y2="14"/><line x1="9.3" y1="8" x2="14.7" y2="8"/><line x1="16.8" y1="16" x2="22.2" y2="16"/></svg>',
@@ -2082,16 +2065,12 @@
         rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
         rocket: "rocket", arrowLeft: "arrow-left", lock: "lock", layers: "layers",
         pie: "chart-pie", chart: "bar-chart-3", trendUp: "trending-up", calendar: "calendar",
-        calendarCheck: "calendar-check", clock: "clock", rotate: "refresh-cw",
-        database: "database", sheet: "file-spreadsheet", invoice: "receipt-text",
-        crown: "crown", shield: "shield", shieldUser: "shield-check", helmetSafety: "hard-hat",
-        users: "users", userPlus: "user-plus", userCheck: "user-check", idBadge: "contact",
-        clipboardCheck: "clipboard-check", ruler: "ruler", boxes: "boxes", truck: "truck",
-        fuel: "fuel", building: "building-2", wrench: "wrench", gauge: "gauge",
-        target: "target", route: "route", compass: "compass", folderOpen: "folder-open",
-        home: "home", sitemap: "network", sliders: "sliders-horizontal", cube: "box",
-        grid: "layout-grid", pause: "pause", play: "play", eyeOff: "eye-off",
-        menu: "menu", search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
+        database: "database", sheet: "file-spreadsheet", crown: "crown", shield: "shield",
+        shieldUser: "shield-check", users: "users", userCheck: "user-check", idBadge: "contact",
+        clipboardCheck: "clipboard-check", home: "home", sitemap: "network",
+        sliders: "sliders-horizontal", cube: "box", grid: "layout-grid",
+        pause: "pause", play: "play", eyeOff: "eye-off", menu: "menu",
+        search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
         keyboard: "keyboard", close: "x", headset: "headphones", logout: "log-out"
       };
 
@@ -2115,13 +2094,13 @@
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 6000);
         try {
-          const probeResp = await fetch(`${SITE_ICON_CDN}${LUCIDE_NAME_MAP.pie}.svg`, { signal: controller.signal, cache: "force-cache" });
+          const probeResp = await fetch(`${SITE_ICON_CDN}${LUCIDE_NAME_MAP.layers}.svg`, { signal: controller.signal, cache: "force-cache" });
           if (!probeResp.ok) throw new Error("HTTP " + probeResp.status);
-          const parsedProbe = normalizarSvgExterno(await probeResp.text(), "pie");
+          const parsedProbe = normalizarSvgExterno(await probeResp.text(), "layers");
           if (!parsedProbe) throw new Error("SVG inválido");
 
-          cacheIconesSite["pie"] = parsedProbe;
-          const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "pie");
+          cacheIconesSite["layers"] = parsedProbe;
+          const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "layers");
           await Promise.allSettled(
             entries.map(async ([key, slug]) => {
               const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, { signal: controller.signal, cache: "force-cache" });
@@ -2144,307 +2123,94 @@
       }
 
       // ------------------------------------------------------------------------
-      // 7.4 PERMISSÕES DE ACESSO, REGRAS DA NAVBAR E CATÁLOGO DOS PAINÉIS
+      // 7.4 CATÁLOGO DOS MÓDULOS PRINCIPAIS DA HOME
       // ------------------------------------------------------------------------
-      const PERMISSOES_POR_USUARIO = {
-        "Administrador": ["todos"],
-        "Rodrigo Lopes": ["todos"],
-        "Arioston Paixão": ["todos"],
-        "Jhonattan Alencar": ["todos"],
-        "Adriana Costa": ["almoxarifado"],
-        "Adriano Leite": ["produtividade", "estrutura", "programacao"],
-        "Elenilson Lima": ["produtividade", "estrutura", "programacao"],
-        "Jadison Santos": ["produtividade", "estrutura", "programacao", "backoffice"],
-        "Janilson Vieira": ["produtividade", "estrutura", "programacao"],
-        "José Amiel": ["produtividade", "estrutura", "programacao"],
-        "Júlio Moura": ["produtividade", "estrutura", "programacao"],
-        "Fabio Lima": ["projeto", "programacao"],
-        "Ana Carolina": ["backoffice"],
-        "Danel Pantoja": ["backoffice"],
-        "Gladson Afonso": ["backoffice"],
-        "Suellem Lopes": ["projeto", "programacao"],
-        "Eduarda Ribeiro": ["rh", "dp"],
-        "Alex Sandro": ["frota"],
-        "Andreza Gomes": ["rh", "dp"],
-        "Vanessa Oliveira": ["rh", "dp"],
-        "Wellington Pantoja": ["rh", "dp"],
-        "Jacqueline Pimentel": ["infraestrutura"],
-        "Fernanda Dantas": ["infraestrutura"]
-      };
-
-      // Mapeamento de rotas exigidas por cada item da navbar
-      const REGRAS_NAVBAR_POR_ROTA = {
-        "home.html": [],
-        "dashboard.html": [],
-        "planilha.html": [],
-        "supervisor.html": ["supervisor", "produtividade", "estrutura", "programacao", "backoffice", "projeto"],
-        "gerencial.html": ["gerencial", "diretoria", "executivo", "backoffice"],
-        "organograma.html": []
-      };
-
-      const PAINEIS_DASHBOARD = [
+      const MODULOS_HOME = [
         {
-          key: "almox.EPI/EPC",
-          setor: "almoxarifado",
-          categoria: "OPERACIONAL",
-          badge: "EPI/EPC",
+          key: "dashboards",
+          categoria: "BI_DADOS",
+          badge: "BI",
+          badgeGold: false,
+          icone: "chart",
+          imagem: "img/Card_dashboard.jpg",
+          titulo: "DASHBOARDS",
+          desc: "Centralização de dados e indicadores para acompanhamento ágil e visual das informações.",
+          kpiResumo: "+18% · Mensal",
+          url: "dashboard.html",
+          searchTags: "dashboards bi indicadores graficos",
+          recursos: ["Painéis interativos Power BI & Looker", "Filtro por setor e competência", "Exportação rápida de indicadores"]
+        },
+        {
+          key: "banco_dados",
+          categoria: "BI_DADOS",
+          badge: "PLANILHA",
           badgeGold: true,
-          icone: "ruler",
-          imagem: "img/epi_epc.jpg",
-          titulo: "Almox. EPI/EPC",
-          desc: "Controle de estoque, validade, inspeção e entrega de equipamentos de proteção.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "94%",
-          kpi2Ico: "calendar",
-          kpi2Txt: "Mensal",
-          kpiResumo: "94% · Mensal",
-          url: "#",
-          searchTags: "controle de estoque de EPI e EPC validade inspeção entrega",
-          recursos: ["Conferência por período e equipe", "Histórico de entregas e CA", "Validação de validade e estoque"]
+          icone: "database",
+          imagem: "img/Card_base_dados.jpg",
+          titulo: "BANCO DE DADOS",
+          desc: "Controle unificado e planilhas inteligentes para auditoria.",
+          kpiResumo: "92% · Período",
+          url: "planilha.html",
+          searchTags: "banco dados planilhas auditoria registros",
+          recursos: ["Planilhas padronizadas por área", "Base histórica consolidada", "Consulta rápida de registros"]
         },
         {
-          key: "almoxarifado",
-          setor: "almoxarifado",
-          categoria: "OPERACIONAL",
-          badge: "ALMOXARIFADO",
-          badgeGold: false,
-          icone: "boxes",
-          imagem: "img/almoxarifado.jpg",
-          titulo: "Almoxarifado",
-          desc: "Gestão de materiais, recebimento, inventário e suprimento das equipes.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "96%",
-          kpi2Ico: "rotate",
-          kpi2Txt: "Diário",
-          kpiResumo: "96% · Diário",
-          url: "#",
-          searchTags: "almoxarifado estoque recebimento inventário materiais suprimento",
-          recursos: ["Controle de entradas e saídas", "Inventário e giro de itens", "Rastreabilidade de suprimentos"]
-        },
-        {
-          key: "backoffice",
-          setor: "backoffice",
-          categoria: "ADMINISTRATIVO",
-          badge: "BACKOFFICE",
-          badgeGold: false,
-          icone: "invoice",
-          imagem: "img/backoffice.jpg",
-          titulo: "Backoffice",
-          desc: "Suporte administrativo, conferência de processos, medições e faturamento.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "92%",
-          kpi2Ico: "calendar",
-          kpi2Txt: "Mensal",
-          kpiResumo: "92% · Mensal",
-          url: "#",
-          searchTags: "backoffice administrativo conferência processos medições faturamento",
-          recursos: ["Conferência de medições e notas", "Acompanhamento de pendências", "Consolidado de fechamento"]
-        },
-        {
-          key: "dp",
-          setor: "dp",
-          categoria: "PESSOAS",
-          badge: "DP",
-          badgeGold: false,
-          icone: "idBadge",
-          imagem: "img/Card_DP.jpg",
-          titulo: "DP",
-          desc: "Gestão de ponto, folha de pagamento, benefícios, férias e rotinas trabalhistas.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "98%",
-          kpi2Ico: "clock",
-          kpi2Txt: "Mensal",
-          kpiResumo: "98% · Mensal",
-          url: "#",
-          searchTags: "dp departamento pessoal ponto folha benefícios férias trabalhistas",
-          recursos: ["Apuração de ponto e horas", "Controle de férias e afastamentos", "Conferência de benefícios"]
-        },
-        {
-          key: "dsc",
-          setor: "dsc",
-          categoria: "OPERACIONAL",
-          badge: "DSC",
-          badgeGold: false,
-          icone: "clipboardCheck",
-          imagem: "img/DSC.jpg",
-          titulo: "DSC",
-          desc: "Acompanhamento de indicadores, conformidade em campo e controle de desvios.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "91%",
-          kpi2Ico: "trendUp",
-          kpi2Txt: "Semanal",
-          kpiResumo: "91% · Semanal",
-          url: "#",
-          searchTags: "dsc indicadores conformidade campo desvios qualidade",
-          recursos: ["Monitoramento de desvios", "Indicadores de conformidade", "Histórico de planos de ação"]
-        },
-        {
-          key: "estrutura",
-          setor: "estrutura",
-          categoria: "GOVERNANÇA",
-          badge: "ESTRUTURA",
+          key: "gerencial",
+          categoria: "EXECUTIVO",
+          badge: "EXECUTIVO",
           badgeGold: true,
-          icone: "sitemap",
-          imagem: "img/estrutura.jpg",
-          titulo: "Estrutura",
-          desc: "Visão organizacional, hierarquia, liderança setorial e integração das áreas.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "100%",
-          kpi2Ico: "users",
-          kpi2Txt: "Geral",
-          kpiResumo: "100% · Geral",
-          url: "#",
-          searchTags: "estrutura organograma hierarquia liderança setores equipes",
-          recursos: ["Mapeamento de cargos e setores", "Distribuição de lideranças", "Integração intersetorial"]
+          icone: "crown",
+          imagem: "img/Card_gerencial.jpg",
+          titulo: "GERÊNCIA 🏆",
+          desc: "Indicadores estratégicos e operacionais para uma visão integrada dos resultados da empresa.",
+          kpiResumo: "Restrito · Diretoria",
+          url: "gerencial.html",
+          searchTags: "gerencial diretoria executivo resultados metas",
+          recursos: ["Resumo executivo consolidado", "Aderência às metas mensais", "Governança e relatórios da diretoria"]
         },
         {
-          key: "frota",
-          setor: "frota",
-          categoria: "OPERACIONAL",
-          badge: "FROTA",
-          badgeGold: false,
-          icone: "truck",
-          imagem: "img/frota.jpg",
-          titulo: "Frota",
-          desc: "Controle de veículos, manutenções preventivas/corretivas, combustível e rastreio.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "93%",
-          kpi2Ico: "fuel",
-          kpi2Txt: "Diário",
-          kpiResumo: "93% · Diário",
-          url: "#",
-          searchTags: "frota veículos manutenção preventiva corretiva combustível rastreio",
-          recursos: ["Controle de manutenções", "Consumo e abastecimento", "Disponibilidade de veículos"]
-        },
-        {
-          key: "infraestrutura",
-          setor: "infraestrutura",
-          categoria: "SUPORTE",
-          badge: "INFRAESTRUTURA",
-          badgeGold: false,
-          icone: "building",
-          imagem: "img/infraestrutura.jpg",
-          titulo: "Infraestrutura",
-          desc: "Manutenção predial, bases operacionais, energia e serviços de apoio.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "95%",
-          kpi2Ico: "wrench",
-          kpi2Txt: "Contínuo",
-          kpiResumo: "95% · Contínuo",
-          url: "#",
-          searchTags: "infraestrutura predial bases operacionais energia manutenção apoio",
-          recursos: ["Acompanhamento de bases", "Manutenção predial e utilidades", "Chamados de serviços gerais"]
-        },
-        {
-          key: "produtividade",
-          setor: "produtividade",
-          categoria: "OPERACIONAL",
-          badge: "PRODUTIVIDADE",
-          badgeGold: true,
-          icone: "gauge",
-          imagem: "img/Card_Produtividade.jpg",
-          titulo: "Produtividade",
-          desc: "Monitoramento de rendimento, metas operacionais, indicadores e eficiência.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "89%",
-          kpi2Ico: "target",
-          kpi2Txt: "Diário",
-          kpiResumo: "89% · Diário",
-          url: "#",
-          searchTags: "produtividade rendimento metas indicadores eficiência desempenho",
-          recursos: ["Acompanhamento de metas", "Comparativo por equipe e período", "Indicadores de eficiência"]
-        },
-        {
-          key: "programacao",
-          setor: "programacao",
-          categoria: "OPERACIONAL",
-          badge: "PROGRAMAÇÃO",
-          badgeGold: false,
-          icone: "calendarCheck",
-          imagem: "img/Programacao.jpg",
-          titulo: "Programação",
-          desc: "Planejamento diário, roteirização de ordens de serviço e alocação de equipes.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "95%",
-          kpi2Ico: "route",
-          kpi2Txt: "Diário",
-          kpiResumo: "95% · Diário",
-          url: "#",
-          searchTags: "programação planejamento roteirização ordens de serviço equipes",
-          recursos: ["Distribuição de ordens de serviço", "Roteirização e agenda diária", "Acompanhamento de execução"]
-        },
-        {
-          key: "projeto",
-          setor: "projeto",
-          categoria: "OPERACIONAL",
-          badge: "PROJETO",
-          badgeGold: false,
-          icone: "compass",
-          imagem: "img/Card_Projeto.jpg",
-          titulo: "Projeto",
-          desc: "Análise técnica, levantamentos, desenhos e acompanhamento de obras e projetos.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "90%",
-          kpi2Ico: "folderOpen",
-          kpi2Txt: "Etapas",
-          kpiResumo: "90% · Etapas",
-          url: "#",
-          searchTags: "projeto análise técnica levantamentos desenhos obras acompanhamento",
-          recursos: ["Controle de etapas técnicas", "Levantamentos e especificações", "Status de entregas e obras"]
-        },
-        {
-          key: "rh",
-          setor: "rh",
-          categoria: "PESSOAS",
-          badge: "RH",
+          key: "organograma",
+          categoria: "EXECUTIVO",
+          badge: "EQUIPE",
           badgeGold: false,
           icone: "users",
-          imagem: "img/Card_RH.jpg",
-          titulo: "RH",
-          desc: "Recrutamento e seleção, integração, treinamentos, desenvolvimento e clima.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "94%",
-          kpi2Ico: "userPlus",
-          kpi2Txt: "Mensal",
-          kpiResumo: "94% · Mensal",
-          url: "#",
-          searchTags: "rh recursos humanos recrutamento seleção integração treinamentos clima",
-          recursos: ["Controle de vagas e admissões", "Matriz de treinamentos", "Acompanhamento de equipes"]
+          imagem: "img/Card_Organograma.jpg",
+          titulo: "ORGANOGRAMA",
+          desc: "Gestão centralizada de informações, acessos e cadastros dos colaboradores da empresa.",
+          kpiResumo: "Ativo · Cadastros",
+          url: "organograma.html",
+          searchTags: "colaboradores equipe rh dp acessos cadastros",
+          recursos: ["Cadastro e status de equipes", "Controle de perfis e permissões", "Histórico operacional por colaborador"]
         },
         {
-          key: "sesmt",
-          setor: "sesmt",
-          categoria: "SEGURANÇA",
-          badge: "SESMT",
-          badgeGold: true,
-          icone: "helmetSafety",
-          imagem: "img/sesmt.jpg",
-          titulo: "SESMT",
-          desc: "Segurança do trabalho, prevenção de riscos, normas regulamentadoras e saúde ocupacional.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "97%",
-          kpi2Ico: "shield",
-          kpi2Txt: "Contínuo",
-          kpiResumo: "97% · Contínuo",
-          url: "#",
-          searchTags: "sesmt segurança do trabalho prevenção riscos normas saúde ocupacional",
-          recursos: ["Inspeções e normas regulamentadoras", "Prevenção e controle de riscos", "Indicadores de segurança"]
+          key: "supervisor",
+          categoria: "SUPERVISAO",
+          badge: "CAMPO",
+          badgeGold: false,
+          icone: "shieldUser",
+          imagem: "img/Card_supervisor.jpg",
+          titulo: "SUPERVISOR",
+          desc: "Acompanhamento de equipes, rotinas operacionais e metas da supervisão em campo.",
+          kpiResumo: "93% · Turno",
+          url: "supervisor.html",
+          searchTags: "supervisor campo equipes produtividade programacao",
+          recursos: ["Monitoramento de produtividade diária", "Programação de equipes em campo", "Acompanhamento de ocorrências"]
         }
       ];
 
       function formatarKpiHtml(mod, qual) {
         if (qual === "kpi1") {
-          const ico = mod.kpi1Ico || "checkCircle";
-          const txt = mod.kpi1Txt || "Ativo";
+          const map = { dashboards: ["trendUp", "+18%"], banco_dados: ["checkCircle", "92%"], gerencial: ["shield", "Restrito"], organograma: ["userCheck", "Ativo"], supervisor: ["bolt", "93%"] };
+          const [ico, txt] = map[mod.key] || ["trendUp", "Ativo"];
           return `<span class="kpi-success">${svg(ico)} ${txt}</span>`;
         }
-        const ico2 = mod.kpi2Ico || "chart";
-        const txt2 = mod.kpi2Txt || "Ativo";
+        const map2 = { dashboards: ["chart", "Mensal"], banco_dados: ["calendar", "Período"], gerencial: ["crown", "Diretoria"], organograma: ["idBadge", "Cadastros"], supervisor: ["clipboardCheck", "Turno"] };
+        const [ico2, txt2] = map2[mod.key] || ["chart", "Ativo"];
         return `<span>${svg(ico2)} ${txt2}</span>`;
       }
 
       // ------------------------------------------------------------------------
-      // 7.5 IDENTIFICAÇÃO DO USUÁRIO LOGADO
+      // 7.5 IDENTIFICAÇÃO DO USUÁRIO LOGADO E CONTROLE DE ACESSO (AUTH-GUARD)
       // ------------------------------------------------------------------------
       function capitalizarPrimeira(texto) {
         const limpo = String(texto || "").trim();
@@ -2468,22 +2234,37 @@
       const usuarioAtual = sessionStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
       const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
 
-      let setoresSessao = null;
-      try {
-        const raw = sessionStorage.getItem("ellca_user_setores");
-        if (raw) setoresSessao = JSON.parse(raw);
-      } catch { setoresSessao = null; }
+      // Verifica permissão de cada módulo usando o auth-guard.js (Controle 1: páginas/navbar)
+      function usuarioTemAcesso(item) {
+        if (!item || !item.url) return false;
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.podeAcessarPagina === "function") {
+          return window.ELLCA_ACCESS.podeAcessarPagina(item.url);
+        }
+        try {
+          const navSalvo = JSON.parse(sessionStorage.getItem("ellca_navbar_permitido") || "null");
+          if (Array.isArray(navSalvo)) {
+            const lista = navSalvo.map(p => String(p).toLowerCase());
+            return lista.includes("*") || lista.includes(String(item.url).toLowerCase());
+          }
+        } catch {}
+        return ["dashboard.html", "planilha.html"].includes(String(item.url).toLowerCase());
+      }
 
       const cardsWrapper = document.getElementById("cardsWrapper");
       const paginationDots = document.getElementById("paginationDots");
       const detailsBackdrop = document.getElementById("detailsBackdrop");
       const detailsDrawer = document.getElementById("detailsDrawer");
 
-      document.getElementById("heroTotalPainéis").textContent = `${PAINEIS_DASHBOARD.length} Painéis`;
-      document.getElementById("catTodosCount").textContent = PAINEIS_DASHBOARD.length;
+      const totalLiberados = MODULOS_HOME.filter(usuarioTemAcesso).length;
+      document.getElementById("heroTotalModulos").textContent = `${totalLiberados} de ${MODULOS_HOME.length} Módulos`;
+      document.getElementById("catTodosCount").textContent = MODULOS_HOME.length;
       document.getElementById("footerUserName").textContent = usuarioAtual;
       document.getElementById("userAvatarInitials").textContent = obterIniciais(usuarioAtual);
       document.getElementById("userAvatarInitials").title = usuarioAtual;
+
+      if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+        window.ELLCA_ACCESS.aplicarNavbar();
+      }
 
       document.getElementById("btnFooterSupport").addEventListener("click", () => {
         alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
@@ -2513,40 +2294,15 @@
       mobileDropdownBackdrop.addEventListener("click", () => alternarMenuSuspensoMobile(false));
 
       // ------------------------------------------------------------------------
-      // 7.7 HISTÓRICO, AUTORIZAÇÃO DA NAVBAR E BOTÃO VOLTAR
+      // 7.7 HISTÓRICO DE NAVEGAÇÃO ENTRE ABAS E BOTÃO VOLTAR
       // ------------------------------------------------------------------------
-      const btnVoltarPortal = document.getElementById("btnVoltarDash");
+      const btnVoltarPortal = document.getElementById("btnVoltarHome");
       const btnVoltarMobile = document.getElementById("btnVoltarMobile");
-
-      function obterSetoresPermitidosUsuario() {
-        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
-          return setoresSessao.map(s => String(s).toLowerCase());
-        }
-        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).toLowerCase());
-      }
-
-      function usuarioTemAcessoNaNavbar(href) {
-        const rota = String(href || "").split("/").pop().split("?")[0].split("#")[0].toLowerCase();
-        if (!rota || rota === "#") return true;
-        const exigidos = (REGRAS_NAVBAR_POR_ROTA[rota] || []).map(s => String(s).toLowerCase());
-        if (exigidos.length === 0) return true;
-        const permitidos = obterSetoresPermitidosUsuario();
-        if (permitidos.includes("todos") || permitidos.includes("*")) return true;
-        return exigidos.some(req => permitidos.includes(req));
-      }
-
-      function aplicarAutorizacaoNavbar() {
-        document.querySelectorAll(".top-nav-link").forEach(link => {
-          const href = link.getAttribute("href") || "";
-          const autorizado = usuarioTemAcessoNaNavbar(href);
-          link.classList.toggle("nav-sem-acesso", !autorizado);
-        });
-      }
 
       function obterAbaAtual() {
         const path = window.location.pathname || "";
         const nomeArquivo = path.split("/").pop();
-        return nomeArquivo || "dashboard.html";
+        return nomeArquivo || "home.html";
       }
 
       function sincronizarHistoricoAbas() {
@@ -2577,20 +2333,20 @@
         for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
           if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) return pilhaHistoricoAbas[i];
         }
-        return "#";
+        return "home.html";
       }
 
       function sincronizarLinkAtivoMenu() {
         const atual = obterAbaAtual().toLowerCase();
         document.querySelectorAll(".top-nav-link").forEach(link => {
           const destino = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
-          link.classList.toggle("active", destino === atual || (atual.includes("dashboard") && link.textContent.trim().includes("DASHBOARD")));
+          link.classList.toggle("active", destino === atual);
         });
       }
 
       function atualizarVisualBotaoVoltar() {
         const abaAnterior = descobrirAbaAnterior();
-        const labelAnterior = abaAnterior === "#" ? "ANTERIOR" : abaAnterior.replace(".html", "").toUpperCase();
+        const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
         [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
           if (!btn) return;
           btn.dataset.prevTab = abaAnterior;
@@ -2598,7 +2354,6 @@
           btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
         });
         sincronizarLinkAtivoMenu();
-        aplicarAutorizacaoNavbar();
       }
 
       function executarVoltarAba() {
@@ -2606,11 +2361,9 @@
         while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
           pilhaHistoricoAbas.pop();
         }
-        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "#";
+        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "home.html";
         try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
-        if (abaAnterior && abaAnterior !== "#") {
-          window.location.href = abaAnterior;
-        }
+        window.location.href = abaAnterior;
       }
 
       sincronizarHistoricoAbas();
@@ -2619,9 +2372,8 @@
       document.querySelectorAll(".top-nav-link").forEach(link => {
         link.addEventListener("click", (e) => {
           const href = link.getAttribute("href") || "";
-          if (!usuarioTemAcessoNaNavbar(href)) {
+          if (link.classList.contains("nav-sem-acesso") || (window.ELLCA_ACCESS && !window.ELLCA_ACCESS.podeAcessarPagina(href))) {
             e.preventDefault();
-            e.stopPropagation();
             return;
           }
           alternarMenuSuspensoMobile(false);
@@ -2636,6 +2388,8 @@
         sessionStorage.removeItem("ellca_auth");
         sessionStorage.removeItem("ellca_user_name");
         sessionStorage.removeItem("ellca_user_setores");
+        sessionStorage.removeItem("ellca_navbar_permitido");
+        sessionStorage.removeItem("ellca_cards_permitidos");
         window.location.href = "login.html";
       });
 
@@ -2666,8 +2420,8 @@
         const ss = String(now.getSeconds()).padStart(2, "0");
         const saudacao = obterSaudacaoPorHorario(h);
 
-        document.getElementById("dashGreetingIconWrap").innerHTML = svg(estadoClima.icone);
-        document.getElementById("dashGreetingText").innerHTML = `
+        document.getElementById("homeGreetingIconWrap").innerHTML = svg(estadoClima.icone);
+        document.getElementById("homeGreetingText").innerHTML = `
           <span class="pill-item">Olá, ${saudacao}, ${nomeExibicao}</span>
           <span class="pill-sep">•</span>
           <span class="pill-item">${svg("pin")}${estadoClima.cidade}</span>
@@ -2677,7 +2431,7 @@
           <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
         `;
         const liveClockTxt = document.getElementById("liveClockTxt");
-        if (liveClockTxt) liveClockTxt.textContent = `Dashboard ativo · ${hh}:${mm}`;
+        if (liveClockTxt) liveClockTxt.textContent = `Portal ativo · ${hh}:${mm}`;
       }
 
       function reaplicarTodosOsIcones() {
@@ -2687,12 +2441,12 @@
             if (antiga) antiga.remove();
             el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
           });
-          document.getElementById("btnVoltarDash").innerHTML = svg("arrowLeft");
+          document.getElementById("btnVoltarHome").innerHTML = svg("arrowLeft");
           document.getElementById("btnVoltarMobile").innerHTML = svg("arrowLeft");
           document.getElementById("iconMobileMenuBtn").innerHTML = svg(mobileDropdownPanel.classList.contains("open") ? "close" : "menu");
-          document.getElementById("heroMainIconBox").innerHTML = svg("pie");
+          document.getElementById("heroMainIconBox").innerHTML = svg("layers");
           const clockEl = document.getElementById("liveClockTxt");
-          const clockText = clockEl ? clockEl.textContent : "Dashboard ativo · --:--";
+          const clockText = clockEl ? clockEl.textContent : "Portal ativo · --:--";
           document.getElementById("liveBadgeEl").innerHTML = `${svg("checkCircle")}<span id="liveClockTxt">${clockText}</span>`;
           document.getElementById("favStarIcon").innerHTML = svg("starFilled");
           document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
@@ -2717,7 +2471,6 @@
           document.getElementById("btnSairRodape").insertAdjacentHTML("afterbegin", svg("logout"));
           document.getElementById("btnFecharDrawer").innerHTML = svg("close");
           renderizarSaudacaoEHorario();
-          aplicarAutorizacaoNavbar();
         } catch (err) {
           console.warn("Aviso ao aplicar ícones:", err);
         }
@@ -2765,14 +2518,8 @@
       }
 
       // ------------------------------------------------------------------------
-      // 7.9 CONTROLE DE PERMISSÕES, FAVORITOS E FILTROS
+      // 7.9 FAVORITOS, FILTROS E NAVEGAÇÃO DOS CARDS
       // ------------------------------------------------------------------------
-      function usuarioTemAcesso(item) {
-        if (!item.setor) return true;
-        const permitidos = obterSetoresPermitidosUsuario();
-        return permitidos.includes("todos") || permitidos.includes("*") || permitidos.includes(String(item.setor).toLowerCase());
-      }
-
       function rotaTravada(url) {
         const destino = String(url || "").trim();
         return !destino || destino === "#";
@@ -2785,20 +2532,20 @@
       }
 
       function obterFavoritos() {
-        try { return JSON.parse(localStorage.getItem("ellca_dashboard_favs") || "[]"); }
+        try { return JSON.parse(localStorage.getItem("ellca_home_favs") || "[]"); }
         catch { return []; }
       }
 
       function salvarFavoritos(lista) {
-        localStorage.setItem("ellca_dashboard_favs", JSON.stringify(lista));
+        localStorage.setItem("ellca_home_favs", JSON.stringify(lista));
         document.getElementById("favCountTxt").textContent = lista.length;
       }
       document.getElementById("favCountTxt").textContent = obterFavoritos().length;
 
       function obterItensFiltrados() {
-        const termo = document.getElementById("dashboardSearch").value.trim().toLowerCase();
+        const termo = document.getElementById("moduleSearch").value.trim().toLowerCase();
         const favs = obterFavoritos();
-        return PAINEIS_DASHBOARD
+        return MODULOS_HOME
           .map((mod, idx) => ({ ...mod, origIdx: idx }))
           .filter(mod => {
             const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
@@ -2853,10 +2600,10 @@
 
                 <div class="card-actions-stack">
                   <div class="acessar-line">
-                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${travado ? "Link pendente (#)" : "Acessar painel"}">
+                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${!permitido ? "Acesso não autorizado para o seu perfil" : (travado ? "Link pendente (#)" : "Acessar módulo")}">
                       ${permitido ? `ACESSAR ${svg("rocket")}` : `${svg("lock")} BLOQUEADO`}
                     </button>
-                    <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
+                    <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" ${permitido ? "" : "disabled"} title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
                       ${svg("info")}
                     </button>
                   </div>
@@ -2885,7 +2632,7 @@
 
         const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
         document.getElementById("carouselStatusLabel").innerHTML =
-          `${svg("pie")} EXIBINDO ${total} DE ${PAINEIS_DASHBOARD.length} PAINÉIS · USUÁRIO: ${usuarioAtual.toUpperCase()} · ${nomeModo}`;
+          `${svg("layers")} EXIBINDO ${total} DE ${MODULOS_HOME.length} MÓDULOS · USUÁRIO: ${usuarioAtual.toUpperCase()} · ${nomeModo}`;
 
         if (total === 0) {
           assinaturaDomAtual = "vazio";
@@ -2893,7 +2640,7 @@
             <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
               <div class="card-surface">
                 <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
-                  <strong style="color:#7dd3fc; font-size:15px;">Nenhum painel encontrado para o filtro atual.</strong>
+                  <strong style="color:#7dd3fc; font-size:15px;">Nenhum módulo encontrado para o filtro atual.</strong>
                   <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
                 </div>
               </div>
@@ -2971,7 +2718,7 @@
         cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const mod = PAINEIS_DASHBOARD.find(m => m.key === btn.getAttribute("data-key"));
+            const mod = MODULOS_HOME.find(m => m.key === btn.getAttribute("data-key"));
             navegarParaModulo(mod);
           });
         });
@@ -3031,7 +2778,7 @@
       // 7.11 DRAWER LATERAL DE DETALHES
       // ------------------------------------------------------------------------
       function abrirDrawerDetalhes(key) {
-        const mod = PAINEIS_DASHBOARD.find(m => m.key === key);
+        const mod = MODULOS_HOME.find(m => m.key === key);
         if (!mod) return;
         itemAtualDrawer = mod;
         const permitido = usuarioTemAcesso(mod);
@@ -3056,7 +2803,7 @@
         btnDrawer.style.pointerEvents = podeClicar ? "auto" : "none";
         btnDrawer.innerHTML = !permitido
           ? `${svg("lock")} ACESSO BLOQUEADO`
-          : (travado ? `${svg("lock")} LINK PENDENTE` : `ACESSAR PAINEL ${svg("rocket")}`);
+          : (travado ? `${svg("lock")} LINK PENDENTE` : `ACESSAR MÓDULO ${svg("rocket")}`);
 
         detailsBackdrop.classList.add("open");
         detailsDrawer.classList.add("open");
@@ -3106,7 +2853,7 @@
         clearInterval(timerCarrossel);
         document.body.classList.toggle("glow-paused", !autoPlayAtivo);
         if (!autoPlayAtivo) return;
-        if (modoVisualizacao === "3d" || modoVisualizacao === "carrossel") {
+        if (modoVisualizacao === "3d") {
           timerCarrossel = setInterval(() => avancarCarrossel(1), 5000);
         }
       }
@@ -3193,7 +2940,7 @@
         });
       });
 
-      document.getElementById("dashboardSearch").addEventListener("input", () => {
+      document.getElementById("moduleSearch").addEventListener("input", () => {
         indiceCarrossel = 0;
         renderizarCards(true);
       });
@@ -3226,3 +2973,4 @@
 </body>
 
 </html>
+
