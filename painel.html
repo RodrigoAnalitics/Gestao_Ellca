@@ -1,438 +1,3385 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELLCA | PAINEL SETORIAL</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ELLCA | PLANILHAS</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="styles_index.css">
+  <!-- Fonte principal do portal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-    <style>
-        .painel-wrapper {
-            width: 100%;
-            max-width: 1380px;
-            margin: 0 auto;
-            padding: 95px 24px 75px 24px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            height: 100vh;
-            height: 100dvh;
-            box-sizing: border-box;
-        }
+  <!-- Proteção de sessão: redireciona para o login se não estiver autenticado -->
+  <script>
+    if (sessionStorage.getItem('ellca_auth') !== 'true') {
+      window.location.replace('login.html');
+    }
+  </script>
 
-        .painel-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 14px 20px;
-            border-radius: 16px;
-            background: linear-gradient(135deg, rgba(4, 9, 20, 0.85) 0%, rgba(12, 36, 84, 0.72) 100%);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(0, 212, 255, 0.35);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
-        }
+  <style>
+    /* ==========================================================================
+       1. VARIÁVEIS GLOBAIS DE LAYOUT, DIMENSÕES E ANIMAÇÕES
+       ========================================================================== */
+    :root {
+      --page-max-w: clamp(300px, 99vw, 1780px);
+      --page-pad-y: clamp(8px, 1.5vh, 18px);
+      --page-pad-x: clamp(8px, 1.1vw, 18px);
+      --page-gap: clamp(8px, 1.2vh, 13px);
 
-        .painel-title-group {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-        }
+      --card-w: clamp(236px, 21vw, 336px);
+      --card-h: clamp(282px, 38.5vh, 352px);
+      --card-img-h: clamp(102px, 13.4vh, 158px);
 
-        .painel-icon-box {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: rgba(0, 212, 255, 0.14);
-            border: 1px solid rgba(0, 212, 255, 0.45);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 18px;
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
-        }
+      --card-3d-w: clamp(216px, 20.5vw, 296px);
+      --card-3d-h: clamp(296px, 40.5vh, 360px);
 
-        .painel-title-group h1 {
-            font-size: 18px;
-            font-weight: 900;
-            letter-spacing: 1.2px;
-            color: #fff;
-            margin: 0;
-            text-transform: uppercase;
-        }
+      --card-img-gap: clamp(8px, 1.1vh, 13px);
+      --btn-acessar-h: clamp(29px, 3.5vh, 35px);
+      --btn-detalhes-h: clamp(27px, 3.3vh, 33px);
 
-        .painel-title-group p {
-            font-size: 11px;
-            color: #94a3b8;
-            margin: 2px 0 0 0;
-        }
+      --card-turn: 3.2s;
+      --card-count: 5;
+      --cycle-total: calc(var(--card-turn) * var(--card-count));
+    }
 
-        .painel-actions {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    @property --sweep-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
 
-        .btn-exec {
-            padding: 9px 15px;
-            border-radius: 9px;
-            border: 1px solid rgba(0, 212, 255, 0.4);
-            background: rgba(0, 212, 255, 0.12);
-            color: #fff;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            transition: all 0.25s ease;
-            text-decoration: none;
-        }
+    @keyframes borderSweepContinuous {
+      from { --sweep-angle: 0deg; }
+      to { --sweep-angle: 360deg; }
+    }
 
-        .btn-exec:hover {
-            background: var(--primary);
-            color: #000;
-            box-shadow: 0 0 18px rgba(0, 212, 255, 0.45);
-        }
+    @keyframes cardGlowRelay {
+      0%, 100% {
+        opacity: 0.78;
+        background: linear-gradient(160deg, rgba(17, 35, 68, 0.46) 0%, rgba(7, 15, 32, 0.58) 100%);
+        border-color: rgba(147, 197, 253, 0.20);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+      3%, 13% {
+        opacity: 1;
+        background: linear-gradient(160deg, rgba(24, 52, 98, 0.74) 0%, rgba(9, 21, 44, 0.82) 100%);
+        border-color: rgba(125, 211, 252, 0.78);
+        box-shadow:
+          0 20px 44px rgba(0, 0, 0, 0.68),
+          0 0 32px rgba(56, 189, 248, 0.36),
+          0 0 12px rgba(125, 211, 252, 0.26),
+          inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      }
+      18% {
+        opacity: 0.78;
+        background: linear-gradient(160deg, rgba(17, 35, 68, 0.46) 0%, rgba(7, 15, 32, 0.58) 100%);
+        border-color: rgba(147, 197, 253, 0.20);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      }
+    }
 
-        .btn-exec.gold {
-            border-color: rgba(245, 158, 11, 0.5);
-            background: rgba(245, 158, 11, 0.14);
-            color: #fcd34d;
-        }
+    @keyframes borderBeamRelay {
+      0%, 100% { opacity: 0; }
+      2.5%, 13.5% { opacity: 1; }
+      17.5% { opacity: 0; }
+    }
 
-        .btn-exec.gold:hover {
-            background: #f59e0b;
-            color: #000;
-            box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
-        }
+    @keyframes paletteCycle360 {
+      0%, 24.99% { --edge-a: #38bdf8; --edge-b: #2563eb; --edge-c: #bae6fd; }
+      25%, 49.99% { --edge-a: #facc15; --edge-b: #f59e0b; --edge-c: #fef08a; }
+      50%, 74.99% { --edge-a: #34d399; --edge-b: #0284c7; --edge-c: #a7f3d0; }
+      75%, 100% { --edge-a: #818cf8; --edge-b: #06b6d4; --edge-c: #e0e7ff; }
+    }
 
-        .report-frame-container {
-            flex: 1;
-            width: 100%;
-            border-radius: 18px;
-            overflow: hidden;
-            position: relative;
-            background: rgba(3, 7, 16, 0.85);
-            border: 1px solid rgba(0, 212, 255, 0.35);
-            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.85);
-        }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
 
-        .report-frame-container iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-            display: block;
-        }
+    @keyframes card3dTurnIn {
+      0% { transform: translate3d(0, 6px, 0) scale(0.95); }
+      100% { transform: translate3d(0, 0, 0) scale(1); }
+    }
 
-        @media (max-width: 768px) {
-            .painel-wrapper {
-                padding: 80px 12px 65px 12px;
-            }
-            .painel-title-group h1 {
-                font-size: 15px;
-            }
-        }
-    </style>
+    /* ==========================================================================
+       2. RESET E FUNDO GLOBAL DA PÁGINA
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    html, body { min-height: 100%; }
+
+    body {
+      background-color: #050811;
+      background-image:
+        radial-gradient(ellipse 75% 55% at 15% 4%, rgba(37, 99, 235, 0.25) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 48% at 88% 12%, rgba(56, 189, 248, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 65% 50% at 50% 55%, rgba(29, 78, 216, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 75% 50% at 50% 98%, rgba(30, 64, 175, 0.18) 0%, transparent 65%);
+      color: #f8fafc;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding:
+        calc(var(--page-pad-y) + env(safe-area-inset-top, 0px))
+        calc(var(--page-pad-x) + env(safe-area-inset-right, 0px))
+        calc(var(--page-pad-y) + env(safe-area-inset-bottom, 0px))
+        calc(var(--page-pad-x) + env(safe-area-inset-left, 0px));
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       3. SISTEMA DE ÍCONES SVG BOLD
+       ========================================================================== */
+    .ico-svg {
+      width: 1.08em;
+      height: 1.08em;
+      display: inline-block;
+      vertical-align: -0.16em;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.45;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      shape-rendering: geometricPrecision;
+      overflow: visible;
+    }
+
+    .hero-icon-box .ico-svg,
+    .hero-btn .ico-svg,
+    .cat-btn .ico-svg,
+    .btn-primary-card .ico-svg,
+    .btn-info-aba .ico-svg,
+    .carousel-arrow .ico-svg,
+    .carousel-status-label .ico-svg,
+    .btn-back-circle .ico-svg {
+      stroke-width: 2.65;
+    }
+
+    .hero-icon-box .ico-svg {
+      width: clamp(18px, 2vw, 24px);
+      height: clamp(18px, 2vw, 24px);
+      filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.45));
+    }
+
+    .kpi-pill-item .ico-svg,
+    .btn-fav-card .ico-svg,
+    .hero-greeting-pill .ico-svg,
+    .card-badge-tag .ico-svg,
+    .top-nav-link .ico-svg {
+      stroke-width: 2.25;
+    }
+
+    .kpi-pill-item .ico-svg {
+      color: #38bdf8;
+      filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.35));
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050811; }
+    ::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.38); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.65); }
+
+    .page-container {
+      max-width: var(--page-max-w);
+      width: 100%;
+      min-height: calc(100dvh - (var(--page-pad-y) * 2));
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--page-gap);
+    }
+
+    /* ==========================================================================
+       4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
+       ========================================================================== */
+    .top-navbar-collapse {
+      max-height: clamp(64px, 16vh, 130px);
+      opacity: 1;
+      transform: translateY(0);
+      overflow: hidden;
+      flex-shrink: 0;
+      transition: max-height 0.28s ease, opacity 0.22s ease, transform 0.25s ease, margin 0.25s ease;
+    }
+
+    body.menu-hidden .top-navbar-collapse {
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      margin-bottom: -10px;
+    }
+
+    .top-navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.8vw, 10px);
+      padding: clamp(1px, 0.25vh, 3px) 2px;
+      width: 100%;
+    }
+
+    .nav-brand-side {
+      display: flex;
+      align-items: center;
+      gap: clamp(5px, 0.8vw, 10px);
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(5px, 0.7vw, 8px);
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(14px, 1.5vw, 18px);
+      flex-shrink: 0;
+    }
+
+    .brand-logo img {
+      height: clamp(22px, 2.8vw, 32px);
+      width: auto;
+      max-width: clamp(92px, 14vw, 140px);
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: clamp(14px, 1.5vw, 18px);
+      color: #60a5fa;
+    }
+
+    .module-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.5vw, 6px);
+      padding: clamp(2.5px, 0.4vh, 4.5px) clamp(6px, 0.85vw, 11px);
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      color: #38bdf8;
+      font-size: clamp(7.5px, 0.8vw, 9.5px);
+      font-weight: 800;
+      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .module-pill .dot {
+      width: clamp(4.5px, 0.5vw, 6px);
+      height: clamp(4.5px, 0.5vw, 6px);
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: pulseDot 2s infinite;
+      flex-shrink: 0;
+    }
+
+    .user-avatar-ring {
+      width: clamp(24px, 2.5vw, 30px);
+      height: clamp(24px, 2.5vw, 30px);
+      border-radius: 50%;
+      border: 1.5px solid #38bdf8;
+      background: rgba(15, 23, 42, 0.85);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      font-size: clamp(8.5px, 0.9vw, 10.5px);
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-actions {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .btn-mobile-dropdown {
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.32), rgba(15, 23, 42, 0.92));
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
+      transition: all 0.2s ease;
+    }
+
+    .btn-mobile-dropdown.open {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #bae6fd;
+      color: #040d1e;
+    }
+
+    .nav-links-side {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(2px, 0.4vw, 5px);
+    }
+
+    .top-nav-link {
+      text-decoration: none;
+      color: #cbd5e1;
+      font-size: clamp(8px, 0.84vw, 10px);
+      font-weight: 700;
+      letter-spacing: clamp(0.1px, 0.03vw, 0.3px);
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(3px, 0.4vw, 5px);
+      padding: clamp(3px, 0.45vh, 5px) clamp(5px, 0.65vw, 8px);
+      border: 1px solid transparent;
+      border-radius: clamp(5px, 0.6vw, 8px);
+      white-space: nowrap;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .top-nav-link:hover {
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .top-nav-link.active {
+      color: #7dd3fc !important;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.28), rgba(56, 189, 248, 0.16)) !important;
+      border: 1px solid rgba(56, 189, 248, 0.62) !important;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(186, 230, 253, 0.28) !important;
+    }
+
+    .top-nav-link.active .ico-svg {
+      color: #38bdf8 !important;
+      filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
+    }
+
+    .top-nav-link.nav-sem-acesso,
+    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso,
+    .top-nav-link.nav-sem-acesso:hover,
+    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso:hover {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .btn-back-circle {
+      position: relative;
+      overflow: hidden;
+      width: clamp(24px, 2.6vw, 32px);
+      height: clamp(24px, 2.6vw, 32px);
+      border-radius: 50%;
+      border: 1px solid rgba(56, 189, 248, 0.72);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.28), rgba(15, 23, 42, 0.94));
+      color: #7dd3fc;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(186, 230, 253, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: clamp(9px, 0.95vw, 11px);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease, color 0.2s ease;
+    }
+
+    .btn-back-circle::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(186, 230, 253, 0.45) 50%, transparent 80%);
+      transform: translateX(-140%);
+      transition: transform 0.52s ease;
+      pointer-events: none;
+    }
+
+    .btn-back-circle:hover:not(:disabled) {
+      transform: translateX(-2px) scale(1.06);
+      border-color: #e0f2fe;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #040d1e;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.62), 0 6px 18px rgba(37, 99, 235, 0.38);
+    }
+
+    .btn-back-circle:hover:not(:disabled)::before { transform: translateX(140%); }
+    .btn-back-circle:active:not(:disabled) { transform: translateX(-1px) scale(0.95); }
+
+    /* ==========================================================================
+       4B. PAINEL SUSPENSO MOBILE
+       ========================================================================== */
+    .mobile-dropdown-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9970;
+      background: rgba(2, 6, 15, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .mobile-dropdown-backdrop.open { display: block; }
+
+    .mobile-dropdown-panel {
+      display: none;
+      position: fixed;
+      top: calc(48px + env(safe-area-inset-top, 0px));
+      left: 10px;
+      right: 10px;
+      z-index: 9980;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(13, 24, 48, 0.98) 0%, rgba(6, 12, 26, 0.99) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: 12px;
+      flex-direction: column;
+      gap: 10px;
+      transform: translateY(-10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .mobile-dropdown-panel.open {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-dd-section-title {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      padding-left: 2px;
+    }
+
+    .mobile-dd-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-nav-grid .top-nav-link {
+      justify-content: flex-start;
+      padding: 8px 10px;
+      font-size: 10px;
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+
+    .mobile-dd-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .mobile-dd-controls-grid .hero-btn {
+      width: 100%;
+      justify-content: center;
+      height: 31px;
+      font-size: 9px;
+    }
+
+    /* ==========================================================================
+       5. HERO BANNER
+       ========================================================================== */
+    .hero-banner {
+      position: relative;
+      min-height: clamp(132px, 19vh, 184px);
+      border-radius: clamp(10px, 1.3vw, 16px);
+      padding: clamp(14px, 2.2vh, 24px) clamp(14px, 1.9vw, 26px);
+      background:
+        linear-gradient(135deg, rgba(14, 32, 66, 0.82) 0%, rgba(9, 17, 36, 0.86) 55%, rgba(15, 32, 64, 0.80) 100%),
+        url('img/Card_planilhas.jpg') center/cover no-repeat;
+      backdrop-filter: blur(20px) saturate(145%);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      border: 1px solid rgba(96, 165, 250, 0.32);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(10px, 1.5vh, 16px);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-banner::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: clamp(160px, 22vw, 280px);
+      height: clamp(120px, 16vw, 200px);
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.20) 0%, rgba(37, 99, 235, 0.16) 45%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .hero-top-split {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(8px, 1.3vw, 18px);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(9px, 1.2vw, 16px);
+      max-width: clamp(260px, 72vw, 1180px);
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .hero-title-col {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .hero-icon-box {
+      width: clamp(36px, 3.8vw, 48px);
+      height: clamp(36px, 3.8vw, 48px);
+      border-radius: clamp(9px, 1.1vw, 14px);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.32), rgba(14, 165, 233, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #7dd3fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(15px, 1.6vw, 20px);
+      flex-shrink: 0;
+    }
+
+    .hero-greeting-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: clamp(4px, 0.65vw, 9px);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      min-height: clamp(24px, 3.2vh, 32px);
+      font-size: clamp(8.5px, 0.98vw, 11.5px);
+      font-weight: 700;
+      letter-spacing: 0.08px;
+      color: #fef08a;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      padding: clamp(3.5px, 0.55vh, 6.5px) clamp(8px, 1.2vw, 15px);
+      border-radius: 999px;
+      margin-bottom: clamp(4px, 0.65vh, 8px);
+    }
+
+    .hero-greeting-pill::-webkit-scrollbar { display: none; }
+
+    #planGreetingText {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: inherit;
+      white-space: nowrap;
+    }
+
+    .hero-greeting-pill .pill-sep { opacity: 0.55; color: #cbd5e1; margin: 0; flex-shrink: 0; }
+    .hero-greeting-pill .pill-item { display: inline-flex; align-items: center; gap: clamp(2px, 0.3vw, 4px); flex-shrink: 0; }
+    .hero-greeting-pill .pill-temp { color: #7dd3fc; }
+    .hero-greeting-pill .pill-clock { color: #6ee7b7; }
+
+    .hero-main-title {
+      font-size: clamp(13px, 1.42vw, 17.5px);
+      font-weight: 800;
+      letter-spacing: 0.25px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .hero-main-title span { color: #38bdf8; }
+
+    .hero-subtitle {
+      font-size: clamp(9.5px, 1vw, 12px);
+      color: #cbd5e1;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .hero-right-stats {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(5px, 0.85vw, 11px);
+    }
+
+    .quick-stat-pill {
+      padding: clamp(6px, 0.95vh, 10px) clamp(9px, 1.25vw, 16px);
+      border-radius: clamp(8px, 1vw, 12px);
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px) saturate(150%);
+      -webkit-backdrop-filter: blur(14px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      min-width: clamp(78px, 9.5vw, 120px);
+    }
+
+    .quick-stat-pill small {
+      display: block;
+      font-size: clamp(7.2px, 0.78vw, 9px);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #cbd5e1;
+    }
+
+    .quick-stat-pill strong {
+      display: block;
+      font-size: clamp(8.8px, 0.92vw, 11px);
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .hero-actions-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.65vw, 8px);
+      padding-top: clamp(7px, 1vh, 11px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    .live-badge {
+      height: clamp(25px, 3.1vh, 30px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.38);
+      color: #34d399;
+      font-size: clamp(8.5px, 0.88vw, 10.5px);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.45vw, 6px);
+    }
+
+    .hero-btn {
+      height: clamp(25px, 3.1vh, 30px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      font-size: clamp(8px, 0.86vw, 10px);
+      font-weight: 800;
+      letter-spacing: clamp(0.15px, 0.03vw, 0.4px);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(3.5px, 0.45vw, 6px);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .hero-btn-blue {
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #93c5fd;
+    }
+
+    .hero-btn-blue:hover,
+    .hero-btn-blue.active {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #7dd3fc;
+      color: #040d1e;
+    }
+
+    .hero-btn-cyan {
+      background: rgba(14, 165, 233, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #bae6fd;
+    }
+
+    .hero-btn-cyan:hover,
+    .hero-btn-cyan.active {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #7dd3fc;
+      color: #040d1e;
+    }
+
+    .hero-btn-gold {
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+    }
+
+    .hero-btn-gold:hover,
+    .hero-btn-gold.active {
+      background: rgba(234, 179, 8, 0.30);
+      color: #fef08a;
+    }
+
+    .hero-btn-menu-toggle {
+      background: #34d399;
+      border: 1px solid #6ee7b7;
+      color: #042f2e;
+      box-shadow: 0 4px 14px rgba(52, 211, 153, 0.28);
+      margin-left: auto;
+    }
+
+    body.menu-hidden .hero-btn-menu-toggle {
+      background: rgba(30, 58, 138, 0.48);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      color: #e0f2fe;
+      box-shadow: none;
+    }
+
+    /* ==========================================================================
+       6. BARRA DE FILTROS E PESQUISA
+       ========================================================================== */
+    .filter-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(5px, 0.9vw, 10px);
+      padding: clamp(5px, 0.85vh, 8px) clamp(8px, 1.2vw, 16px);
+      border-radius: clamp(8px, 1.1vw, 13px);
+      background: rgba(13, 19, 34, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(16px);
+      flex-shrink: 0;
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: clamp(3.5px, 0.55vw, 6px);
+    }
+
+    .cat-btn {
+      height: clamp(23px, 2.9vh, 28px);
+      padding: 0 clamp(7px, 0.95vw, 11px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(6, 10, 20, 0.72);
+      color: #94a3b8;
+      font-size: clamp(8.5px, 0.9vw, 10.5px);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.45vw, 6px);
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn:hover { color: #e0f2fe; border-color: rgba(56, 189, 248, 0.38); }
+    .cat-btn.active {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #7dd3fc;
+      color: #040d1e;
+      font-weight: 800;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      min-width: clamp(160px, 22vw, 240px);
+      flex: 0 1 clamp(220px, 28vw, 340px);
+    }
+
+    .search-box-wrap .search-ico {
+      position: absolute;
+      left: clamp(8px, 0.95vw, 11px);
+      top: 50%;
+      transform: translateY(-50%);
+      color: #38bdf8;
+      font-size: clamp(10.5px, 1.05vw, 12.5px);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: clamp(25px, 3.1vh, 31px);
+      padding: 0 clamp(8px, 1vw, 12px) 0 clamp(24px, 2.6vw, 32px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      background: rgba(5, 10, 22, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.30);
+      color: #f8fafc;
+      font-size: clamp(10px, 0.98vw, 12px);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.18);
+    }
+
+    /* ==========================================================================
+       7. CONTAINER DO CARROSSEL, GRADE E CARDS
+       ========================================================================== */
+    .carousel-shell {
+      position: relative;
+      border-radius: clamp(10px, 1.3vw, 16px);
+      background: rgba(10, 16, 30, 0.65);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      padding: clamp(8px, 1.2vh, 13px) clamp(9px, 1.5vw, 20px);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.52);
+      flex: 1 1 auto;
+      min-height: clamp(304px, 41vh, 390px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(6px, 0.9vh, 10px);
+    }
+
+    .carousel-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.7vw, 8px);
+      flex-shrink: 0;
+    }
+
+    .carousel-status-label {
+      font-size: clamp(8.5px, 0.92vw, 11px);
+      font-weight: 800;
+      letter-spacing: clamp(0.2px, 0.04vw, 0.5px);
+      text-transform: uppercase;
+      color: #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.6vw, 8px);
+    }
+
+    .kbd-hint {
+      font-size: clamp(8px, 0.8vw, 9.5px);
+      font-weight: 600;
+      color: #94a3b8;
+      text-transform: none;
+      letter-spacing: 0.2px;
+      padding: 2px clamp(5px, 0.65vw, 8px);
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .carousel-nav-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.55vw, 7px);
+    }
+
+    .carousel-arrow {
+      width: clamp(24px, 2.5vw, 30px);
+      height: clamp(24px, 2.5vw, 30px);
+      border-radius: clamp(6px, 0.75vw, 9px);
+      border: 1px solid rgba(56, 189, 248, 0.38);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e0f2fe;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-arrow:hover {
+      background: #2563eb;
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    .cards-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 20px);
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+      flex: 1 1 auto;
+      width: 100%;
+      padding: 2px 0;
+      touch-action: pan-y;
+    }
+
+    .cards-track .card-3d-wrap {
+      width: 100%;
+      min-width: 0;
+      max-width: var(--card-w);
+      height: var(--card-h);
+      min-height: var(--card-h);
+      max-height: var(--card-h);
+      perspective: 1400px;
+      margin: 0 auto;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cards-track .card-img-banner { height: var(--card-img-h); }
+
+    .cards-track.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(clamp(220px, 21vw, 290px), var(--card-w)));
+      gap: clamp(10px, 1.4vw, 20px);
+      justify-content: center;
+      align-items: center;
+      align-content: center;
+      padding: 4px 2px 8px;
+    }
+
+    @media (max-width: 1180px) {
+      .cards-track.grid-mode {
+        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
+      }
+    }
+
+    .cards-track.mode-3d {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: clamp(304px, 41vh, 390px);
+      overflow: hidden;
+      padding: clamp(6px, 1vh, 12px) 0;
+      touch-action: pan-y;
+    }
+
+    .cards-track.mode-3d .card-3d-wrap {
+      position: absolute;
+      width: var(--card-3d-w);
+      min-width: var(--card-3d-w);
+      max-width: var(--card-3d-w);
+      height: var(--card-3d-h);
+      min-height: var(--card-3d-h);
+      max-height: var(--card-3d-h);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, z-index 0.2s ease;
+    }
+
+    .cards-track.mode-3d .card-img-banner { height: var(--card-img-h); }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-center {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 1;
+      filter: blur(0px);
+      z-index: 5;
+      pointer-events: auto;
+      animation: card3dTurnIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-left {
+      transform: translate3d(-86%, 0, 0) scale(0.86);
+      opacity: 0.48;
+      z-index: 2;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-right {
+      transform: translate3d(86%, 0, 0) scale(0.86);
+      opacity: 0.48;
+      z-index: 2;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-left:hover,
+    .cards-track.mode-3d .card-3d-wrap.slot-right:hover { opacity: 0.68; }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-left .card-surface,
+    .cards-track.mode-3d .card-3d-wrap.slot-right .card-surface {
+      animation: none !important;
+      opacity: 1;
+      background: linear-gradient(155deg, rgba(186, 230, 253, 0.16) 0%, rgba(56, 189, 248, 0.08) 50%, rgba(15, 23, 42, 0.24) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border-color: rgba(186, 230, 253, 0.30);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-left .card-surface::before,
+    .cards-track.mode-3d .card-3d-wrap.slot-right .card-surface::before {
+      animation: none !important;
+      opacity: 0 !important;
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface {
+      animation: paletteCycle360 48s steps(1, end) infinite;
+      opacity: 1;
+      background: linear-gradient(160deg, rgba(24, 52, 98, 0.74) 0%, rgba(9, 21, 44, 0.82) 100%);
+      border-color: rgba(125, 211, 252, 0.78);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(56, 189, 248, 0.36),
+        0 0 12px rgba(125, 211, 252, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-center .card-surface::before {
+      opacity: 1;
+      animation: borderSweepContinuous var(--card-turn) linear infinite;
+    }
+
+    .cards-track.mode-3d .card-3d-wrap.slot-hidden {
+      transform: translate3d(0, 8px, 0) scale(0.72);
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .card-3d-wrap.sem-acesso .card-surface {
+      opacity: 0.30 !important;
+      filter: saturate(0.28) brightness(0.72);
+      border-color: rgba(148, 163, 184, 0.18);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-3d-wrap.sem-acesso .card-surface::before { opacity: 0.10 !important; }
+
+    .card-3d-wrap.sem-acesso .btn-primary-card,
+    .card-3d-wrap.sem-acesso .btn-info-aba {
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+      border-color: rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.45);
+      color: #94a3b8;
+      box-shadow: none;
+    }
+
+    .card-surface {
+      --sweep-angle: 0deg;
+      --edge-a: #38bdf8;
+      --edge-b: #2563eb;
+      --edge-c: #bae6fd;
+      --relay-delay: 0s;
+      position: relative;
+      border-radius: clamp(11px, 1.3vw, 16px);
+      background: linear-gradient(160deg, rgba(17, 35, 68, 0.46) 0%, rgba(7, 15, 32, 0.58) 100%);
+      backdrop-filter: blur(22px) saturate(155%);
+      -webkit-backdrop-filter: blur(22px) saturate(155%);
+      border: 1px solid rgba(147, 197, 253, 0.20);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      opacity: 0.78;
+      transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.35s ease-out, background 0.35s ease, opacity 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      animation:
+        paletteCycle360 48s steps(1, end) infinite,
+        cardGlowRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+    }
+
+    .card-surface::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: clamp(11px, 1.3vw, 16px);
+      padding: 2.5px;
+      background: conic-gradient(
+        from var(--sweep-angle),
+        transparent 0deg,
+        transparent 195deg,
+        var(--edge-b) 258deg,
+        var(--edge-a) 315deg,
+        var(--edge-c) 352deg,
+        transparent 360deg
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 4;
+      animation:
+        borderSweepContinuous var(--card-turn) linear infinite,
+        borderBeamRelay var(--cycle-total) ease-in-out var(--relay-delay) infinite;
+    }
+
+    .card-surface:hover {
+      opacity: 1 !important;
+      background: linear-gradient(160deg, rgba(24, 52, 98, 0.74) 0%, rgba(9, 21, 44, 0.82) 100%) !important;
+      border-color: rgba(125, 211, 252, 0.82) !important;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(56, 189, 248, 0.40),
+        0 0 12px rgba(125, 211, 252, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
+    }
+
+    .card-surface:hover::before { opacity: 1 !important; }
+
+    body.glow-paused .card-surface,
+    body.glow-paused .card-surface::before { animation-play-state: paused !important; }
+
+    .card-body {
+      position: relative;
+      z-index: 2;
+      padding: clamp(8px, 1.1vw, 13px) clamp(10px, 1.3vw, 15px) clamp(9px, 1.2vw, 14px);
+      border-radius: clamp(10px, 1.2vw, 15px);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(4px, 0.6vh, 7px);
+    }
+
+    .card-img-banner {
+      position: relative;
+      width: 100%;
+      height: var(--card-img-h);
+      border-radius: clamp(7px, 0.85vw, 10px);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .card-badge-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 2;
+      padding: 2px clamp(5px, 0.75vw, 8px);
+      border-radius: 5px;
+      font-size: clamp(7px, 0.74vw, 8.5px);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: rgba(14, 165, 233, 0.88);
+      border: 1px solid rgba(186, 230, 253, 0.65);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-badge-tag.gold {
+      background: rgba(234, 179, 8, 0.92);
+      border-color: rgba(254, 240, 138, 0.75);
+      color: #1c1402;
+    }
+
+    .card-badge-tag.locked {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: rgba(148, 163, 184, 0.45);
+      color: #cbd5e1;
+    }
+
+    .btn-fav-card {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 2;
+      width: clamp(22px, 2.3vw, 26px);
+      height: clamp(22px, 2.3vw, 26px);
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(5, 10, 22, 0.72);
+      color: #cbd5e1;
+      font-size: clamp(9.5px, 0.95vw, 11px);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-fav-card:hover { border-color: #facc15; color: #fde047; }
+    .btn-fav-card.favorited {
+      background: rgba(234, 179, 8, 0.92);
+      border-color: #fef08a;
+      color: #1c1402;
+    }
+
+    .card-copy-block { margin-top: var(--card-img-gap); }
+
+    .card-title-txt {
+      font-size: clamp(10.5px, 1.05vw, 12px);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .card-desc-txt {
+      font-size: clamp(8.8px, 0.85vw, 10px);
+      line-height: 1.3;
+      color: #cbd5e1;
+      margin-top: 2px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .kpi-pills-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 0.5vw, 6px);
+      flex-wrap: wrap;
+    }
+
+    .kpi-pill-item {
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(3px, 0.4vw, 5px);
+      padding: 2px clamp(5px, 0.65vw, 8px);
+      border-radius: 5px;
+      background: rgba(6, 16, 36, 0.68);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      font-size: clamp(8px, 0.82vw, 9.5px);
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .kpi-success { color: #34d399 !important; border-color: rgba(52, 211, 153, 0.35) !important; }
+    .kpi-success .ico-svg { color: #34d399 !important; filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.35)); }
+
+    .card-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(4px, 0.5vh, 6px);
+      margin-top: auto;
+    }
+
+    .acessar-line {
+      display: flex;
+      align-items: center;
+      gap: clamp(4px, 0.55vw, 6px);
+      width: 100%;
+      height: var(--btn-acessar-h);
+    }
+
+    .btn-primary-card {
+      flex: 1 1 auto;
+      width: 100%;
+      height: var(--btn-acessar-h);
+      min-height: var(--btn-acessar-h);
+      max-height: var(--btn-acessar-h);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      border: 1px solid rgba(56, 189, 248, 0.58);
+      background: linear-gradient(180deg, rgba(14, 165, 233, 0.32) 0%, rgba(2, 132, 199, 0.20) 100%);
+      color: #ffffff;
+      font-size: clamp(8px, 0.86vw, 10px);
+      font-weight: 800;
+      letter-spacing: clamp(0.25px, 0.04vw, 0.5px);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(4px, 0.45vw, 6px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-card:hover:not(:disabled) {
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-color: #bae6fd;
+      color: #040d1e;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-primary-card:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-glass-card {
+      flex: 0 0 var(--btn-detalhes-h);
+      width: 100%;
+      height: var(--btn-detalhes-h);
+      min-height: var(--btn-detalhes-h);
+      max-height: var(--btn-detalhes-h);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      background: rgba(15, 29, 58, 0.52);
+      color: #e2e8f0;
+      font-size: clamp(7.8px, 0.82vw, 9.5px);
+      font-weight: 800;
+      letter-spacing: clamp(0.25px, 0.04vw, 0.5px);
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-glass-card:hover {
+      border-color: #38bdf8;
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.16);
+    }
+
+    .btn-info-aba {
+      width: var(--btn-acessar-h);
+      height: var(--btn-acessar-h);
+      min-height: var(--btn-acessar-h);
+      max-height: var(--btn-acessar-h);
+      flex-shrink: 0;
+      background: rgba(6, 18, 42, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: clamp(6px, 0.7vw, 8px);
+      color: #38bdf8;
+      font-size: clamp(11px, 1.1vw, 13px);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .btn-info-aba:hover:not(:disabled) {
+      background: #38bdf8;
+      border-color: #ffffff;
+      color: #02060f;
+    }
+
+    .btn-info-aba:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .pagination-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(4px, 0.55vw, 6px);
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+
+    .p-dot {
+      width: clamp(5.5px, 0.65vw, 7px);
+      height: clamp(5.5px, 0.65vw, 7px);
+      border-radius: 999px;
+      border: none;
+      background: rgba(148, 163, 184, 0.35);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .p-dot.active {
+      width: clamp(16px, 2vw, 24px);
+      background: #38bdf8;
+      box-shadow: 0 0 10px #38bdf8;
+    }
+
+    /* ==========================================================================
+       7B. VISUALIZADOR EMBUTIDO DA PLANILHA SELECIONADA
+       ========================================================================== */
+    .sheet-viewer-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      border-radius: clamp(10px, 1.3vw, 16px);
+      background: rgba(8, 14, 28, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.36);
+      padding: clamp(10px, 1.4vw, 16px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.68);
+      flex: 1 1 auto;
+      min-height: clamp(340px, 48vh, 520px);
+    }
+
+    .sheet-viewer-panel.open { display: flex; }
+
+    .sheet-viewer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .sheet-viewer-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sheet-viewer-title-group h2 {
+      font-size: clamp(12px, 1.2vw, 14.5px);
+      font-weight: 800;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .sheet-viewer-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sheet-frame-box {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: clamp(270px, 38vh, 430px);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #040814;
+      border: 1px solid rgba(56, 189, 248, 0.24);
+    }
+
+    .sheet-frame-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .sheet-placeholder-notice {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 8px;
+      color: #cbd5e1;
+      font-size: 12px;
+    }
+
+    /* ==========================================================================
+       8. DRAWER LATERAL DE DETALHES
+       ========================================================================== */
+    .details-drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      background: rgba(2, 6, 15, 0.72);
+      backdrop-filter: blur(6px);
+    }
+
+    .details-drawer-backdrop.open { display: block; }
+
+    .details-drawer {
+      position: fixed;
+      top: 0;
+      right: -105%;
+      width: 100%;
+      max-width: clamp(280px, 90vw, 410px);
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9995;
+      background: linear-gradient(170deg, rgba(13, 22, 42, 0.98) 0%, rgba(5, 10, 22, 0.99) 100%);
+      border-left: 1px solid rgba(56, 189, 248, 0.38);
+      box-shadow: -16px 0 42px rgba(0, 0, 0, 0.75);
+      padding: clamp(12px, 2vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: clamp(8px, 1.3vh, 14px);
+      transition: right 0.3s ease;
+      overflow-y: auto;
+    }
+
+    .details-drawer.open { right: 0; }
+
+    .details-drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: clamp(8px, 1.2vh, 12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .details-drawer-top h3 { font-size: clamp(13.5px, 1.45vw, 16.5px); font-weight: 800; color: #ffffff; }
+
+    .details-drawer-close {
+      width: clamp(26px, 2.8vw, 32px);
+      height: clamp(26px, 2.8vw, 32px);
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e2e8f0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .details-meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(6px, 0.9vw, 10px); }
+
+    .details-meta-box {
+      padding: clamp(6px, 0.95vh, 10px) clamp(8px, 1.1vw, 12px);
+      border-radius: 9px;
+      background: rgba(5, 10, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .details-meta-box small {
+      display: block;
+      font-size: clamp(7.5px, 0.8vw, 9.5px);
+      color: #94a3b8;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .details-meta-box strong { display: block; font-size: clamp(10px, 1.05vw, 12px); color: #f8fafc; margin-top: 2px; }
+
+    .details-sublist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.8vh, 8px);
+      overflow-y: auto;
+      max-height: 44vh;
+    }
+
+    .details-sublist li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: clamp(6px, 0.95vh, 10px) clamp(8px, 1.1vw, 12px);
+      border-radius: 9px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      font-size: clamp(9.5px, 0.95vw, 11.5px);
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* ==========================================================================
+       9. RODAPÉ OFICIAL
+       ========================================================================== */
+    .ellca-official-footer {
+      padding: 2px 2px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: clamp(5px, 0.85vw, 10px);
+      font-size: clamp(8.8px, 0.95vw, 11.5px);
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+
+    .footer-system-text { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); color: #94a3b8; }
+    .footer-system-text strong { color: #f8fafc; font-weight: 700; }
+    .footer-right-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: clamp(4px, 0.7vw, 8px); }
+
+    .btn-footer-support {
+      height: clamp(22px, 2.8vh, 28px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #cbd5e1;
+      font-size: clamp(8.5px, 0.9vw, 11px);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.45vw, 6px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-support:hover { border-color: #38bdf8; color: #ffffff; background: rgba(56, 189, 248, 0.14); }
+
+    .btn-footer-sair {
+      height: clamp(22px, 2.8vh, 28px);
+      padding: 0 clamp(8px, 1vw, 12px);
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fca5a5;
+      font-size: clamp(8.5px, 0.9vw, 11px);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: clamp(4px, 0.45vw, 6px);
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-sair:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
+
+    /* ==========================================================================
+       10. RESPONSIVIDADE E MODO MOBILE CLEAN COM MENU SUSPENSO
+       ========================================================================== */
+    @media (max-width: 1180px) {
+      .cards-track {
+        grid-template-columns: repeat(2, minmax(clamp(220px, 42vw, 300px), var(--card-w)));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .top-navbar { gap: clamp(3px, 0.6vw, 6px); }
+      .nav-brand-side { gap: clamp(4px, 0.7vw, 6px); }
+      .nav-links-side { gap: clamp(2px, 0.35vw, 3px); }
+      .top-nav-link { padding: 3px clamp(4px, 0.8vw, 6px); font-size: clamp(7.5px, 1.45vw, 9px); }
+      .kbd-hint { display: none; }
+    }
+
+    @media (max-width: 760px) {
+      .cards-track.mode-3d .card-3d-wrap {
+        width: clamp(190px, 66vw, 270px);
+        min-width: clamp(190px, 66vw, 270px);
+        max-width: clamp(190px, 66vw, 270px);
+      }
+      .cards-track.mode-3d .card-3d-wrap.slot-left { transform: translate3d(-66%, 0, 0) scale(0.76); }
+      .cards-track.mode-3d .card-3d-wrap.slot-right { transform: translate3d(66%, 0, 0) scale(0.76); }
+    }
+
+    @media (max-width: 640px) {
+      body.menu-hidden .top-navbar-collapse {
+        max-height: 60px;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        margin-bottom: 0;
+      }
+
+      .nav-links-side { display: none; }
+      .mobile-menu-actions { display: inline-flex; }
+      .mobile-dropdown-panel { display: flex; }
+
+      .module-pill {
+        max-width: 145px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 7.5px;
+        padding: 3px 8px;
+      }
+
+      .hero-banner {
+        min-height: auto;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .hero-icon-box { display: none; }
+      .hero-subtitle { display: none; }
+
+      .hero-greeting-pill {
+        display: flex;
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 4px;
+        padding: 3px 8px;
+        font-size: clamp(7px, 1.95vw, 8.6px);
+        margin-bottom: 5px;
+      }
+
+      .hero-main-title { font-size: 14px; }
+
+      .hero-top-split { align-items: flex-start; gap: 6px; }
+      .hero-right-stats { width: 100%; gap: 5px; }
+      .quick-stat-pill {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 5px 7px;
+      }
+      .quick-stat-pill strong { font-size: clamp(9.5px, 2.5vw, 11.5px); }
+
+      .hero-actions-row { padding-top: 6px; gap: 6px; }
+      .hero-actions-row .desktop-only-control { display: none !important; }
+      .hero-actions-row #btnFiltroFavoritos { margin-left: auto; }
+
+      .filter-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 7px 9px;
+        gap: 6px;
+      }
+
+      .category-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 1px;
+      }
+      .category-pills::-webkit-scrollbar { display: none; }
+      .cat-btn { flex-shrink: 0; }
+
+      .search-box-wrap {
+        width: 100%;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+
+      .cards-track {
+        grid-template-columns: minmax(clamp(200px, 76vw, 290px), 1fr);
+        padding: 4px clamp(20px, 7vw, 36px);
+        gap: 8px;
+      }
+
+      .cards-track.grid-mode {
+        grid-template-columns: repeat(2, minmax(clamp(126px, 42vw, 178px), 1fr));
+        padding: 4px 2px 8px;
+        gap: 8px;
+      }
+
+      .cards-track .card-3d-wrap {
+        max-width: clamp(220px, 80vw, 304px);
+        height: clamp(276px, 38vh, 314px);
+        min-height: clamp(276px, 38vh, 314px);
+        max-height: clamp(276px, 38vh, 314px);
+      }
+
+      .cards-track.grid-mode .card-3d-wrap {
+        max-width: clamp(148px, 44vw, 178px);
+        height: clamp(256px, 35vh, 290px);
+        min-height: clamp(256px, 35vh, 290px);
+        max-height: clamp(256px, 35vh, 290px);
+      }
+
+      .card-img-banner { height: clamp(86px, 11vh, 108px); }
+      .ellca-official-footer { font-size: clamp(8px, 2vw, 9.5px); }
+      .btn-footer-support, .btn-footer-sair {
+        height: 23px;
+        padding: 0 9px;
+        font-size: 8.5px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .module-pill { display: none; }
+      .hero-greeting-pill { font-size: clamp(6.5px, 1.85vw, 7.6px); padding: 2.5px 6px; }
+      .cards-track {
+        grid-template-columns: minmax(clamp(185px, 75vw, 256px), 1fr);
+        padding: 4px clamp(16px, 6vw, 26px);
+      }
+      .cards-track .card-3d-wrap {
+        max-width: clamp(196px, 78vw, 260px);
+        height: clamp(264px, 36vh, 296px);
+        min-height: clamp(264px, 36vh, 296px);
+        max-height: clamp(264px, 36vh, 296px);
+      }
+    }
+  </style>
 </head>
 
 <body>
-    <div class="desktop-view">
-        <!-- NAVBAR -->
-        <nav class="navbar">
-            <div class="logo">
-                <a href="index.html">
-                    <img src="img/logo_ellca.png" alt="Logo ELLCA" class="logo-img">
-                </a>
-            </div>
+  <div class="page-container">
 
-            <div class="mobile-header-actions">
-                <button class="btn-voltar btn-voltar-mobile" data-destino="dashboard.html" title="Voltar aos Dashboards">
-                    <i class="fa-solid fa-arrow-left"></i>
-                </button>
-                <button class="menu-mobile-btn" aria-label="Abrir Menu">
-                    <i class="fa-solid fa-bars"></i>
-                </button>
-            </div>
+    <!-- ========================================================================
+         BLOCO 1: BARRA SUPERIOR DE NAVEGAÇÃO (DESKTOP + BOTÃO SUSPENSO MOBILE)
+         ======================================================================== -->
+    <div class="top-navbar-collapse">
+      <header class="top-navbar">
+        <div class="nav-brand-side">
+          <a href="#" class="brand-logo" title="ELLCA">
+            <img src="img/logo_ellca.png" alt="Logo ELLCA"
+                 onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
+            <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
+          </a>
 
-            <div class="nav-content">
-                <div class="nav-status">
-                    <span class="pulse-dot"></span>
-                    <span class="status-text" id="navSetorStatus">PAINEL SETORIAL • ONLINE</span>
-                </div>
+          <span class="module-pill">
+            <span class="dot"></span>
+            REDES ONLINE • 12ms · PLANILHAS
+          </span>
 
-                <div class="nav-links">
-                    <a href="home.html" class="nav-item">HOME <i class="fa-solid fa-house-user"></i></a>
-                    <a href="dashboard.html" class="nav-item active">DASHBOARD <i class="fa-solid fa-chart-pie"></i></a>
-                    <a href="planilha.html" class="nav-item">PLANILHAS <i class="fa-solid fa-file-excel"></i></a>
-                    <a href="gerencial.html" class="nav-item">GERENCIAL <i class="fa-solid fa-crown"></i></a>
-
-                    <div class="nav-actions-group">
-                        <button class="btn-voltar btn-voltar-desktop" data-destino="dashboard.html" title="Voltar aos Dashboards">
-                            <i class="fa-solid fa-arrow-left"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </nav>
-
-        <!-- FUNDO E ÁREA DO PAINEL -->
-        <div class="container">
-            <div class="item active" id="painelBgItem" style="background-image: linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.72)), url('img/dashboards.jpg');">
-                <div class="painel-wrapper">
-                    <div class="painel-header">
-                        <div class="painel-title-group">
-                            <div class="painel-icon-box">
-                                <i class="fa-solid fa-chart-column" id="painelIcon"></i>
-                            </div>
-                            <div>
-                                <h1 id="painelTitulo">Carregando Painel...</h1>
-                                <p id="painelSubtitulo">Indicadores operacionais integrados ao Portal ELLCA</p>
-                            </div>
-                        </div>
-
-                        <div class="painel-actions">
-                            <button type="button" class="btn-exec" id="btnFullscreenPainel" title="Expandir em Tela Cheia">
-                                <i class="fa-solid fa-expand"></i> Tela Cheia
-                            </button>
-                            <a href="#" target="_blank" class="btn-exec gold" id="btnAbrirExterno">
-                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Externo
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="report-frame-container" id="reportFrameBox">
-                        <iframe 
-                            id="painelIframe"
-                            src="about:blank"
-                            loading="lazy"
-                            allowfullscreen 
-                            sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
-                        </iframe>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RODAPÉ -->
-            <footer class="footer-bar">
-                <div class="footer-info">
-                    <span><i class="fa-solid fa-shield-halved"></i> Sistema ELLCA <strong>v2.4.0</strong></span>
-                    <span class="separator">•</span>
-                    <span>Módulo: <strong id="footerModulo">Painel Setorial</strong></span>
-                </div>
-                <div class="footer-actions">
-                    <button class="footer-btn" title="Rodrigo.lopes@ellca2.com.br" onclick="alert('E-mail de suporte: Rodrigo.lopes@ellca2.com.br')">
-                        <i class="fa-solid fa-headset"></i> Suporte
-                    </button>
-                </div>
-            </footer>
+          <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
         </div>
+
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn-back-circle" id="btnVoltarMobile" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+          <button type="button" class="btn-mobile-dropdown" id="btnToggleMobileDropdown" aria-expanded="false" aria-controls="mobileDropdownPanel">
+            <span id="iconMobileMenuBtn"></span>
+            <span>Menu</span>
+          </button>
+        </div>
+
+        <nav class="nav-links-side" aria-label="Menu do Portal">
+          <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
+          <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+          <a href="#" class="top-nav-link active" data-svg="sheet">PLANILHAS</a>
+          <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+          <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+          <button type="button" class="btn-back-circle" id="btnVoltarPlan" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
+        </nav>
+      </header>
     </div>
 
-    <script>
-        (function carregarPainelSetor() {
-            if (sessionStorage.getItem('ellca_auth') !== 'true') {
-                window.location.replace('login.html');
-                return;
+    <!-- ========================================================================
+         BLOCO 1B: MENU SUSPENSO MOBILE
+         ======================================================================== -->
+    <div class="mobile-dropdown-backdrop" id="mobileDropdownBackdrop"></div>
+    <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
+      <div class="mobile-dd-section-title">Navegação do Portal</div>
+      <div class="mobile-dd-nav-grid">
+        <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="#" class="top-nav-link active" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+      </div>
+
+      <div class="mobile-dd-section-title">Modo de Exibição</div>
+      <div class="mobile-dd-controls-grid">
+        <button type="button" class="hero-btn hero-btn-cyan active" id="btnModoCarrosselMob" data-svg="sliders">CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoCarrossel3DMob" data-svg="cube">CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnModoGradeMob" data-svg="grid">MODO GRADE</button>
+        <button type="button" class="hero-btn hero-btn-blue" id="btnAutoPlayMob">
+          <span id="iconAutoPlayWrapMob"></span> <span id="txtAutoPlayMob">AUTOPLAY: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 2: HERO BANNER
+         ======================================================================== -->
+    <section class="hero-banner" id="heroBanner">
+      <div class="hero-top-split">
+        <div class="hero-title-row">
+          <div class="hero-icon-box" id="heroMainIconBox"></div>
+          <div class="hero-title-col">
+            <div class="hero-greeting-pill tabular" id="planGreetingPill">
+              <span id="planGreetingIconWrap"></span>
+              <span id="planGreetingText">Olá, Rodrigo Lopes • Carregando local e clima...</span>
+            </div>
+            <h1 class="hero-main-title">CENTRAL DE <span>PLANILHAS ELLCA</span></h1>
+            <p class="hero-subtitle">
+              Acesso centralizado às bases de dados, controles operacionais, medições e planilhas de acompanhamento por área.
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-right-stats tabular">
+          <div class="quick-stat-pill">
+            <small>Planilhas Ativas</small>
+            <strong id="heroTotalPlanilhas">13 Planilhas</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Sincronização</small>
+            <strong style="color:#7dd3fc;">Nuvem / Sheets</strong>
+          </div>
+          <div class="quick-stat-pill">
+            <small>Status</small>
+            <strong style="color:#6ee7b7;">Online</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-actions-row">
+        <span class="live-badge tabular" id="liveBadgeEl"></span>
+
+        <button type="button" class="hero-btn hero-btn-cyan active desktop-only-control" id="btnModoCarrossel" data-svg="sliders">MODO CARROSSEL</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoCarrossel3D" data-svg="cube">MODO CARROSSEL 3D</button>
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnModoGrade" data-svg="grid">MODO GRADE</button>
+
+        <button type="button" class="hero-btn hero-btn-gold" id="btnFiltroFavoritos">
+          <span id="favStarIcon"></span> FAVORITOS (<span id="favCountTxt">0</span>)
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-blue desktop-only-control" id="btnAutoPlay">
+          <span id="iconAutoPlayWrap"></span> <span id="txtAutoPlay">AUTOPLAY: ON</span>
+        </button>
+
+        <button type="button" class="hero-btn hero-btn-menu-toggle desktop-only-control" id="btnToggleMenu">
+          <span id="iconToggleMenuWrap"></span>
+          <span id="txtToggleMenu">OCULTAR MENU</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BLOCO 3: BARRA DE FILTROS E PESQUISA
+         ======================================================================== -->
+    <div class="filter-toolbar">
+      <div class="category-pills" id="categoryPills">
+        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (<span id="catTodosCount">13</span>)</button>
+        <button type="button" class="cat-btn" data-cat="OPERACIONAL" data-svg="chart">Operacional</button>
+        <button type="button" class="cat-btn" data-cat="PESSOAS" data-svg="users">Pessoas</button>
+        <button type="button" class="cat-btn" data-cat="ADMINISTRATIVO" data-svg="sheet">Administrativo</button>
+        <button type="button" class="cat-btn" data-cat="SEGURANÇA" data-svg="shield">Segurança</button>
+        <button type="button" class="cat-btn" data-cat="GOVERNANÇA" data-svg="sitemap">Governança</button>
+        <button type="button" class="cat-btn" data-cat="SUPORTE" data-svg="building">Suporte</button>
+      </div>
+
+      <div class="search-box-wrap" id="searchBoxWrap">
+        <input type="text" id="planilhaSearch" class="search-input" placeholder="Pesquisar planilha por setor ou controle..." />
+      </div>
+    </div>
+
+    <!-- ========================================================================
+         BLOCO 4: ÁREA DOS CARDS E VISUALIZADOR DE PLANILHA
+         ======================================================================== -->
+    <section class="carousel-shell" id="carouselSection">
+      <div class="carousel-header-bar">
+        <span class="carousel-status-label" id="carouselStatusLabel"></span>
+
+        <div class="carousel-nav-controls" id="carouselNavControls">
+          <span class="kbd-hint" id="kbdHintEl" title="Use as setas do teclado para navegar e Espaço para pausar">
+            ← → Navegar · Espaço Pausar
+          </span>
+          <button type="button" class="carousel-arrow" id="btnPrevCard" title="Anterior (Seta Esquerda)" aria-label="Anterior"></button>
+          <button type="button" class="carousel-arrow" id="btnNextCard" title="Próximo (Seta Direita)" aria-label="Próximo"></button>
+        </div>
+      </div>
+
+      <div class="cards-track" id="cardsWrapper"></div>
+      <div class="pagination-dots" id="paginationDots"></div>
+    </section>
+
+    <section class="sheet-viewer-panel" id="sheetViewerPanel" aria-hidden="true">
+      <div class="sheet-viewer-top">
+        <div class="sheet-viewer-title-group">
+          <span style="color:#38bdf8;" id="viewerSheetIcon"></span>
+          <h2 id="viewerSheetTitle">Planilha Selecionada</h2>
+        </div>
+        <div class="sheet-viewer-actions">
+          <button type="button" class="hero-btn hero-btn-blue" id="btnVoltarCatalogoPlanilhas">
+            <span id="iconBackCatalogo"></span> VOLTAR AO CATÁLOGO
+          </button>
+          <button type="button" class="hero-btn hero-btn-cyan" id="btnFullscreenSheet">
+            <span id="iconExpandSheet"></span> TELA CHEIA
+          </button>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn-gold" id="btnAbrirSheetExterno">
+            <span id="iconExtSheet"></span> ABRIR EXTERNO
+          </a>
+        </div>
+      </div>
+      <div class="sheet-frame-box" id="sheetFrameBox">
+        <iframe
+          id="sheetIframe"
+          src="about:blank"
+          loading="lazy"
+          allowfullscreen
+          sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         BLOCO 5: RODAPÉ DO SISTEMA
+         ======================================================================== -->
+    <footer class="ellca-official-footer">
+      <div class="footer-system-text" id="footerSysText">
+        <span>Sistema ELLCA <strong>v2.5.0</strong></span>
+        <span>•</span>
+        <span>Módulo: <strong>Central de Planilhas</strong></span>
+      </div>
+
+      <div class="footer-right-actions">
+        <button type="button" class="btn-footer-support" id="btnFooterSupport" title="Rodrigo.lopes@ellca2.com.br">Suporte</button>
+        <span style="color:#cbd5e1;" id="footerUserWrap">Olá, <strong id="footerUserName" style="color:#fff;">Rodrigo Lopes</strong></span>
+        <button type="button" class="btn-footer-sair" id="btnSairRodape" title="Sair do sistema">Sair</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- ==========================================================================
+       BLOCO 6: GAVETA LATERAL (DRAWER) DE DETALHES DA PLANILHA
+       ========================================================================== -->
+  <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
+  <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
+    <div class="details-drawer-top">
+      <h3 id="drawerModTitulo">Planilha</h3>
+      <button type="button" class="details-drawer-close" id="btnFecharDrawer" title="Fechar Detalhes" aria-label="Fechar Detalhes"></button>
+    </div>
+    <p id="drawerModDesc" style="font-size:12px; color:#cbd5e1; line-height:1.55;"></p>
+    <div class="details-meta-grid">
+      <div class="details-meta-box"><small>Categoria</small><strong id="drawerModCat">OPERACIONAL</strong></div>
+      <div class="details-meta-box"><small>Frequência / Status</small><strong id="drawerModKpi">Ativo</strong></div>
+      <div class="details-meta-box"><small>Origem / Rota</small><strong id="drawerModRota">#</strong></div>
+      <div class="details-meta-box"><small>Permissão</small><strong id="drawerModPerm">AUTORIZADO</strong></div>
+    </div>
+    <div style="font-size:10px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">
+      Controles e Abas da Planilha
+    </div>
+    <ul class="details-sublist" id="drawerModRecursos"></ul>
+    <button type="button" class="btn-primary-card" id="btnDrawerAcessar" style="margin-top:auto; height:38px; min-height:38px; max-height:38px;"></button>
+  </aside>
+
+  <!-- ==========================================================================
+       7. LÓGICA JAVASCRIPT DA CENTRAL DE PLANILHAS ELLCA
+       ========================================================================== -->
+  <script>
+    (function iniciarPlanilhasPortal() {
+      let modoVisualizacao = "carrossel"; // "carrossel" | "3d" | "grade"
+      let categoriaAtiva = "TODOS";
+      let somenteFavoritos = false;
+      let indiceCarrossel = 0;
+      let autoPlayAtivo = true;
+      let timerCarrossel = null;
+      let itemAtualDrawer = null;
+      let assinaturaDomAtual = "";
+      const pilhaHistoricoAbas = ["planilha.html"];
+
+      let modoIconeAtivo = "nativo";
+      const cacheIconesSite = {};
+      let siteCdnDisponivel = null;
+
+      const SVG_MAP = {
+        info: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.2"/><circle cx="12" cy="8.2" r="0.6" fill="currentColor" stroke="none"/></svg>',
+        star: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
+        starFilled: '<svg class="ico-svg" style="fill:currentColor;" viewBox="0 0 24 24"><polygon points="12 2.4 15 8.5 21.7 9.5 16.85 14.2 18 20.9 12 17.75 6 20.9 7.15 14.2 2.3 9.5 9 8.5 12 2.4"/></svg>',
+        pin: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.5 10c0 6.8-8.5 12.2-8.5 12.2S3.5 16.8 3.5 10a8.5 8.5 0 0 1 17 0z"/><circle cx="12" cy="10" r="2.8"/></svg>',
+        sun: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55"/></svg>',
+        moon: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.5 13.2A8.8 8.8 0 1 1 10.8 3.5a7 7 0 0 0 9.7 9.7z"/></svg>',
+        cloudSun: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 2.5v2M5.2 5.2l1.4 1.4M19.8 12h2M18.8 5.2l-1.4 1.4"/><path d="M15.8 12.5a3.8 3.8 0 0 0-5.6-3.9"/><path d="M13 21.5H7.2a4.8 4.8 0 1 1 4.7-5.8H13a2.9 2.9 0 0 1 0 5.8Z"/></svg>',
+        cloud: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a6.8 6.8 0 1 1 6.5-8.8h2a4.4 4.4 0 1 1 0 8.8Z"/></svg>',
+        rain: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4.5 14.8A6.8 6.8 0 1 1 15.6 8.2h1.9a4.4 4.4 0 0 1 2.3 8.1"/><path d="M16 14.5v5.5M8 14.5v5.5M12 16.5v5.5"/></svg>',
+        bolt: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="13 2.2 3.5 13.8 11.8 13.8 11 21.8 20.5 10.2 12.2 10.2 13 2.2"/></svg>',
+        checkCircle: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21.5 11.2V12a9.5 9.5 0 1 1-5.6-8.7"/><polyline points="21.5 4.5 12 14 9 11"/></svg>',
+        check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20 6.5 9.5 17 4.5 12"/></svg>',
+        rocket: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4.8 16.2c-1.4 1.2-1.8 4.6-1.8 4.6s3.4-.4 4.6-1.8c.65-.8.65-2-.08-2.72a2.05 2.05 0 0 0-2.72-.08z"/><path d="m12 15-3-3a21 21 0 0 1 2-3.8A12.5 12.5 0 0 1 21.5 2.5c0 2.6-.75 7.2-5.7 10.5a21 21 0 0 1-3.8 2z"/><path d="M9 12H4.5s.5-2.8 1.9-3.8c1.5-1 4.6 0 4.6 0"/><path d="M12 15v4.5s2.8-.5 3.8-1.9c1-1.5 0-4.6 0-4.6"/></svg>',
+        arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+        lock: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.5" y="11" width="17" height="10.5" rx="2.2"/><path d="M7.5 11V7.2a4.5 4.5 0 0 1 9 0V11"/></svg>',
+        layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
+        pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
+        chart: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4.5"/><line x1="6" y1="20" x2="6" y2="13.5"/></svg>',
+        trendUp: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="21.5 7 13.5 15 8.5 10 2.5 16"/><polyline points="15.5 7 21.5 7 21.5 13"/></svg>',
+        calendar: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/></svg>',
+        calendarCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/><polyline points="9 15.5 11.2 17.6 15.5 13.4"/></svg>',
+        clock: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.8 12 12 15.5 13.8"/></svg>',
+        rotate: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>',
+        database: '<svg class="ico-svg" viewBox="0 0 24 24"><ellipse cx="12" cy="5.2" rx="8.5" ry="3"/><path d="M20.5 12c0 1.65-3.8 3-8.5 3s-8.5-1.35-8.5-3"/><path d="M3.5 5.2v13.6c0 1.65 3.8 3 8.5 3s8.5-1.35 8.5-3V5.2"/></svg>',
+        sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
+        invoice: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="12.5" x2="16" y2="12.5"/><line x1="8" y1="16.5" x2="13" y2="16.5"/></svg>',
+        crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
+        shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
+        shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
+        helmetSafety: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 14.5a8 8 0 0 1 16 0v2H4v-2z"/><path d="M2.5 16.5h19"/><path d="M12 6.5v5"/></svg>',
+        users: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
+        userPlus: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><line x1="19" y1="8.5" x2="19" y2="14.5"/><line x1="16" y1="11.5" x2="22" y2="11.5"/></svg>',
+        userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
+        idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.2c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
+        clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
+        ruler: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21.2 8.7 15.3 2.8a1.5 1.5 0 0 0-2.1 0L2.8 13.2a1.5 1.5 0 0 0 0 2.1l5.9 5.9a1.5 1.5 0 0 0 2.1 0l10.4-10.4a1.5 1.5 0 0 0 0-2.1z"/><line x1="7.5" y1="8.5" x2="10" y2="11"/><line x1="10.5" y1="5.5" x2="13" y2="8"/><line x1="4.5" y1="11.5" x2="7" y2="14"/></svg>',
+        boxes: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+        truck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="11" rx="1.5"/><polygon points="15 8 19.5 8 22 11.5 22 16 15 16 15 8"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="18.5" cy="18" r="2.2"/></svg>',
+        fuel: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15"/><line x1="2" y1="20" x2="17" y2="20"/><line x1="7" y1="8" x2="12" y2="8"/><path d="M15 9h2a2 2 0 0 1 2 2v4.5a1.5 1.5 0 0 0 3 0V9.5l-2.5-2.5"/></svg>',
+        building: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="1.5"/><line x1="8" y1="7" x2="10" y2="7"/><line x1="14" y1="7" x2="16" y2="7"/><line x1="8" y1="11.5" x2="10" y2="11.5"/><line x1="14" y1="11.5" x2="16" y2="11.5"/><path d="M10 21.5v-4.5h4v4.5"/></svg>',
+        wrench: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+        gauge: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 14l4-4"/><path d="M3.34 17A9.5 9.5 0 1 1 20.66 17"/></svg>',
+        target: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8"/></svg>',
+        route: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><path d="M9 19h7.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="2.5"/></svg>',
+        compass: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polygon points="15.8 8.2 13.8 13.8 8.2 15.8 10.2 10.2 15.8 8.2"/></svg>',
+        folderOpen: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',
+        home: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
+        sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="4.8" rx="1.1"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.1"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.1"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
+        sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><line x1="1.8" y1="14" x2="7.2" y2="14"/><line x1="9.3" y1="8" x2="14.7" y2="8"/><line x1="16.8" y1="16" x2="22.2" y2="16"/></svg>',
+        cube: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M20.8 16V8a2 2 0 0 0-1-1.73l-6.8-3.9a2 2 0 0 0-2 0l-6.8 3.9A2 2 0 0 0 3.2 8v8a2 2 0 0 0 1 1.73l6.8 3.9a2 2 0 0 0 2 0l6.8-3.9a2 2 0 0 0 1-1.73z"/><polyline points="3.5 7.1 12 12 20.5 7.1"/><line x1="12" y1="21.8" x2="12" y2="12"/></svg>',
+        grid: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="7" height="7" rx="1.1"/><rect x="13.8" y="3.2" width="7" height="7" rx="1.1"/><rect x="13.8" y="13.8" width="7" height="7" rx="1.1"/><rect x="3.2" y="13.8" width="7" height="7" rx="1.1"/></svg>',
+        pause: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="6" y="4" width="4.2" height="16" rx="1"/><rect x="13.8" y="4" width="4.2" height="16" rx="1"/></svg>',
+        play: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="5.5 3.5 19.5 12 5.5 20.5 5.5 3.5"/></svg>',
+        eyeOff: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M17.9 17.9A10 10 0 0 1 12 20c-6.8 0-10.5-8-10.5-8a18 18 0 0 1 4.9-5.8M9.9 4.3A9 9 0 0 1 12 4c6.8 0 10.5 8 10.5 8a18 18 0 0 1-2.1 3.1m-6.6-1a3 3 0 1 1-4.2-4.2"/><line x1="2" y1="2" x2="22" y2="22"/></svg>',
+        menu: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
+        search: '<svg class="ico-svg search-ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><line x1="20.8" y1="20.8" x2="16.4" y2="16.4"/></svg>',
+        chevronLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>',
+        chevronRight: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',
+        keyboard: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="2.2" y="4.2" width="19.6" height="15.6" rx="2.2"/><path d="M6.2 8.2h.01M10 8.2h.01M14 8.2h.01M17.8 8.2h.01M8 12h.01M12 12h.01M16 12h.01M7.2 15.8h9.6"/></svg>',
+        close: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+        headset: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3.2 18v-6a8.8 8.8 0 0 1 17.6 0v6"/><path d="M20.8 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3.2 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3.2z"/></svg>',
+        logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M9.2 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
+        expand: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
+        externalLink: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>'
+      };
+
+      const SITE_ICON_CDN = "https://unpkg.com/lucide-static@0.469.0/icons/";
+      const LUCIDE_NAME_MAP = {
+        info: "info", star: "star", starFilled: "star", pin: "map-pin",
+        sun: "sun", moon: "moon", cloudSun: "cloud-sun", cloud: "cloud",
+        rain: "cloud-rain", bolt: "zap", checkCircle: "circle-check", check: "check",
+        rocket: "rocket", arrowLeft: "arrow-left", lock: "lock", layers: "layers",
+        pie: "chart-pie", chart: "bar-chart-3", trendUp: "trending-up", calendar: "calendar",
+        calendarCheck: "calendar-check", clock: "clock", rotate: "refresh-cw",
+        database: "database", sheet: "file-spreadsheet", invoice: "receipt-text",
+        crown: "crown", shield: "shield", shieldUser: "shield-check", helmetSafety: "hard-hat",
+        users: "users", userPlus: "user-plus", userCheck: "user-check", idBadge: "contact",
+        clipboardCheck: "clipboard-check", ruler: "ruler", boxes: "boxes", truck: "truck",
+        fuel: "fuel", building: "building-2", wrench: "wrench", gauge: "gauge",
+        target: "target", route: "route", compass: "compass", folderOpen: "folder-open",
+        home: "home", sitemap: "network", sliders: "sliders-horizontal", cube: "box",
+        grid: "layout-grid", pause: "pause", play: "play", eyeOff: "eye-off",
+        menu: "menu", search: "search", chevronLeft: "chevron-left", chevronRight: "chevron-right",
+        keyboard: "keyboard", close: "x", headset: "headphones", logout: "log-out",
+        expand: "maximize-2", externalLink: "external-link"
+      };
+
+      function svg(name) {
+        if (modoIconeAtivo === "site" && siteCdnDisponivel === true && cacheIconesSite[name]) {
+          return cacheIconesSite[name];
+        }
+        return SVG_MAP[name] || SVG_MAP.info;
+      }
+
+      function normalizarSvgExterno(rawSvg, name) {
+        if (!rawSvg || !rawSvg.includes("<svg")) return null;
+        const extraClass = name === "search" ? "ico-svg search-ico" : "ico-svg";
+        const filledStyle = name === "starFilled" ? ' style="fill:currentColor;"' : "";
+        const innerMatch = rawSvg.match(/<svg[^>]*>([\s\S]*?)<\/svg>/i);
+        if (!innerMatch) return null;
+        return `<svg class="${extraClass}"${filledStyle} viewBox="0 0 24 24">${innerMatch[1]}</svg>`;
+      }
+
+      async function tentarAtivarIconesDoSite() {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 6000);
+        try {
+          const probeResp = await fetch(`${SITE_ICON_CDN}${LUCIDE_NAME_MAP.sheet}.svg`, { signal: controller.signal, cache: "force-cache" });
+          if (!probeResp.ok) throw new Error("HTTP " + probeResp.status);
+          const parsedProbe = normalizarSvgExterno(await probeResp.text(), "sheet");
+          if (!parsedProbe) throw new Error("SVG inválido");
+
+          cacheIconesSite["sheet"] = parsedProbe;
+          const entries = Object.entries(LUCIDE_NAME_MAP).filter(([k]) => k !== "sheet");
+          await Promise.allSettled(
+            entries.map(async ([key, slug]) => {
+              const r = await fetch(`${SITE_ICON_CDN}${slug}.svg`, { signal: controller.signal, cache: "force-cache" });
+              if (!r.ok) return;
+              const clean = normalizarSvgExterno(await r.text(), key);
+              if (clean) cacheIconesSite[key] = clean;
+            })
+          );
+
+          clearTimeout(timer);
+          siteCdnDisponivel = true;
+          modoIconeAtivo = "site";
+          reaplicarTodosOsIcones();
+          renderizarCards(true);
+        } catch {
+          clearTimeout(timer);
+          siteCdnDisponivel = false;
+          modoIconeAtivo = "nativo";
+        }
+      }
+
+      const PERMISSOES_POR_USUARIO = {
+        "Administrador": ["todos"],
+        "Rodrigo Lopes": ["todos"],
+        "Arioston Paixão": ["todos"],
+        "Jhonattan Alencar": ["todos"],
+        "Adriana Costa": ["almoxarifado"],
+        "Adriano Leite": ["produtividade", "estrutura", "programacao"],
+        "Elenilson Lima": ["produtividade", "estrutura", "programacao"],
+        "Jadison Santos": ["produtividade", "estrutura", "programacao", "backoffice"],
+        "Janilson Vieira": ["produtividade", "estrutura", "programacao"],
+        "José Amiel": ["produtividade", "estrutura", "programacao"],
+        "Júlio Moura": ["produtividade", "estrutura", "programacao"],
+        "Fabio Lima": ["projeto", "programacao"],
+        "Ana Carolina": ["backoffice"],
+        "Danel Pantoja": ["backoffice"],
+        "Gladson Afonso": ["backoffice"],
+        "Suellem Lopes": ["projeto", "programacao"],
+        "Eduarda Ribeiro": ["rh", "dp"],
+        "Alex Sandro": ["frota"],
+        "Andreza Gomes": ["rh", "dp"],
+        "Vanessa Oliveira": ["rh", "dp"],
+        "Wellington Pantoja": ["rh", "dp"],
+        "Jacqueline Pimentel": ["infraestrutura"],
+        "Fernanda Dantas": ["infraestrutura"]
+      };
+
+      const REGRAS_NAVBAR_POR_ROTA = {
+        "home.html": [],
+        "dashboard.html": [],
+        "planilha.html": [],
+        "supervisor.html": ["supervisor", "produtividade", "estrutura", "programacao", "backoffice", "projeto"],
+        "gerencial.html": ["gerencial", "diretoria", "executivo", "backoffice"],
+        "organograma.html": []
+      };
+
+      const PLANILHAS_ELLCA = [
+        {
+          key: "almoxarifado_epi",
+          aliases: ["almox.EPI/EPC", "almox-epi-epc"],
+          setor: "almoxarifado",
+          categoria: "OPERACIONAL",
+          badge: "EPI/EPC",
+          badgeGold: true,
+          icone: "ruler",
+          imagem: "img/epi_epc.jpg",
+          titulo: "Planilha Almox. EPI/EPC",
+          desc: "Controle de entregas, fichas de EPI/EPC, validades de CA e movimentação de estoque.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "calendar",
+          kpi2Txt: "Mensal",
+          kpiResumo: "Sincronizada · Mensal",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha epi epc ficha entrega ca estoque validade almoxarifado",
+          recursos: ["Ficha de entrega e assinatura", "Validade de CA e lotes", "Saldo consolidado por equipe"]
+        },
+        {
+          key: "almoxarifado",
+          aliases: [],
+          setor: "almoxarifado",
+          categoria: "OPERACIONAL",
+          badge: "ALMOXARIFADO",
+          badgeGold: false,
+          icone: "boxes",
+          imagem: "img/almoxarifado.jpg",
+          titulo: "Planilha Almoxarifado",
+          desc: "Lançamento de entradas, requisições de campo, inventário físico e posição de materiais.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "rotate",
+          kpi2Txt: "Diário",
+          kpiResumo: "Sincronizada · Diário",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha almoxarifado materiais entrada saida inventario requisicao",
+          recursos: ["Requisição e baixa de materiais", "Inventário e conferência de saldo", "Histórico de movimentações"]
+        },
+        {
+          key: "backoffice",
+          aliases: [],
+          setor: "backoffice",
+          categoria: "ADMINISTRATIVO",
+          badge: "BACKOFFICE",
+          badgeGold: false,
+          icone: "invoice",
+          imagem: "img/backoffice.jpg",
+          titulo: "Planilha Backoffice",
+          desc: "Controle de medições, faturamento, emissão de documentos e acompanhamento administrativo.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "calendar",
+          kpi2Txt: "Mensal",
+          kpiResumo: "Sincronizada · Mensal",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha backoffice medicao faturamento administrativo controle notas",
+          recursos: ["Controle de medições e boletins", "Status de faturamento e pendências", "Fechamento administrativo"]
+        },
+        {
+          key: "dp",
+          aliases: [],
+          setor: "dp",
+          categoria: "PESSOAS",
+          badge: "DP",
+          badgeGold: false,
+          icone: "idBadge",
+          imagem: "img/Card_DP.jpg",
+          titulo: "Planilha DP",
+          desc: "Apuração de horas, banco de horas, férias, afastamentos e rotinas de departamento pessoal.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "clock",
+          kpi2Txt: "Mensal",
+          kpiResumo: "Sincronizada · Mensal",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha dp departamento pessoal horas ponto ferias afastamento",
+          recursos: ["Controle de horas e ocorrências", "Escala de férias e licenças", "Conferência mensal de DP"]
+        },
+        {
+          key: "dsc",
+          aliases: [],
+          setor: "dsc",
+          categoria: "OPERACIONAL",
+          badge: "DSC",
+          badgeGold: false,
+          icone: "clipboardCheck",
+          imagem: "img/DSC.jpg",
+          titulo: "Planilha DSC",
+          desc: "Registro de Diálogos Semanais do Cliente, planos de ação, prazos e evidências de campo.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "trendUp",
+          kpi2Txt: "Semanal",
+          kpiResumo: "Sincronizada · Semanal",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha dsc dialogo semanal cliente plano de acao campo",
+          recursos: ["Registro de reuniões e pautas", "Acompanhamento de planos de ação", "Status de tratativas"]
+        },
+        {
+          key: "estrutura",
+          aliases: [],
+          setor: "estrutura",
+          categoria: "GOVERNANÇA",
+          badge: "ESTRUTURA",
+          badgeGold: true,
+          icone: "sitemap",
+          imagem: "img/estrutura.jpg",
+          titulo: "Planilha Estrutura",
+          desc: "Mapeamento de cargos, centros de custo, equipes, lideranças e estrutura organizacional.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "users",
+          kpi2Txt: "Geral",
+          kpiResumo: "Sincronizada · Geral",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha estrutura cargos setores centros de custo equipes lideranca",
+          recursos: ["Quadro de cargos e lotação", "Vínculo por centro de custo", "Atualização de lideranças"]
+        },
+        {
+          key: "frota",
+          aliases: [],
+          setor: "frota",
+          categoria: "OPERACIONAL",
+          badge: "FROTA",
+          badgeGold: false,
+          icone: "truck",
+          imagem: "img/frota.jpg",
+          titulo: "Planilha Frota",
+          desc: "Registro de quilometragem, abastecimentos, revisões preventivas e manutenção de veículos.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "fuel",
+          kpi2Txt: "Diário",
+          kpiResumo: "Sincronizada · Diário",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha frota veiculos abastecimento combustivel manutencao km",
+          recursos: ["Controle de KM e abastecimentos", "Cronograma de revisões", "Ocorrências de veículos"]
+        },
+        {
+          key: "infraestrutura",
+          aliases: [],
+          setor: "infraestrutura",
+          categoria: "SUPORTE",
+          badge: "INFRAESTRUTURA",
+          badgeGold: false,
+          icone: "building",
+          imagem: "img/infraestrutura.jpg",
+          titulo: "Planilha Infraestrutura",
+          desc: "Controle de chamados prediais, ativos de TI, bases operacionais e manutenções de apoio.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "wrench",
+          kpi2Txt: "Contínuo",
+          kpiResumo: "Sincronizada · Contínuo",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha infraestrutura bases predial manutencao ti ativos",
+          recursos: ["Controle de bases e unidades", "Chamados de manutenção e TI", "Inventário de equipamentos"]
+        },
+        {
+          key: "produtividade",
+          aliases: [],
+          setor: "produtividade",
+          categoria: "OPERACIONAL",
+          badge: "PRODUTIVIDADE",
+          badgeGold: true,
+          icone: "gauge",
+          imagem: "img/Card_Produtividade.jpg",
+          titulo: "Planilha Produtividade",
+          desc: "Apuração diária de produção, metas por equipe, indicadores de desempenho e entregas.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "target",
+          kpi2Txt: "Diário",
+          kpiResumo: "Sincronizada · Diário",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha produtividade producao metas equipes desempenho diario",
+          recursos: ["Apuração diária por equipe", "Comparativo meta x realizado", "Consolidado de produção"]
+        },
+        {
+          key: "programacao",
+          aliases: [],
+          setor: "programacao",
+          categoria: "OPERACIONAL",
+          badge: "PROGRAMAÇÃO",
+          badgeGold: false,
+          icone: "calendarCheck",
+          imagem: "img/Programacao.jpg",
+          titulo: "Planilha Programação",
+          desc: "Escala de serviços, programação diária de turmas, ordens de serviço e alocação.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "route",
+          kpi2Txt: "Diário",
+          kpiResumo: "Sincronizada · Diário",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha programacao escala ordens de servico turmas agenda",
+          recursos: ["Programação diária de ordens", "Alocação de equipes e rotas", "Status de execução"]
+        },
+        {
+          key: "projeto",
+          aliases: [],
+          setor: "projeto",
+          categoria: "OPERACIONAL",
+          badge: "PROJETO",
+          badgeGold: false,
+          icone: "compass",
+          imagem: "img/Card_Projeto.jpg",
+          titulo: "Planilha Projeto",
+          desc: "Acompanhamento de cronogramas, levantamentos técnicos, etapas de obra e pendências.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "folderOpen",
+          kpi2Txt: "Etapas",
+          kpiResumo: "Sincronizada · Etapas",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha projeto cronograma etapas obra levantamento tecnico",
+          recursos: ["Controle de etapas e marcos", "Levantamento e pendências técnicas", "Acompanhamento de entregas"]
+        },
+        {
+          key: "rh",
+          aliases: [],
+          setor: "rh",
+          categoria: "PESSOAS",
+          badge: "RH",
+          badgeGold: false,
+          icone: "users",
+          imagem: "img/Card_RH.jpg",
+          titulo: "Planilha RH",
+          desc: "Controle de admissões, desligamentos, matriz de capacitações e gestão de colaboradores.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "userPlus",
+          kpi2Txt: "Mensal",
+          kpiResumo: "Sincronizada · Mensal",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha rh recursos humanos admissao desligamento treinamentos equipe",
+          recursos: ["Controle de admissões e desligamentos", "Registro de treinamentos", "Base de colaboradores"]
+        },
+        {
+          key: "sesmt",
+          aliases: [],
+          setor: "sesmt",
+          categoria: "SEGURANÇA",
+          badge: "SESMT",
+          badgeGold: true,
+          icone: "helmetSafety",
+          imagem: "img/sesmt.jpg",
+          titulo: "Planilha SESMT",
+          desc: "Registros de inspeções de segurança, APR/DDS, normas regulamentadoras e ocorrências.",
+          kpi1Ico: "checkCircle",
+          kpi1Txt: "Sincronizada",
+          kpi2Ico: "shield",
+          kpi2Txt: "Contínuo",
+          kpiResumo: "Sincronizada · Contínuo",
+          embedUrl: "#",
+          externoUrl: "#",
+          searchTags: "planilha sesmt seguranca do trabalho inspecao nr apr dds riscos",
+          recursos: ["Inspeções de segurança e NRs", "Controle de DDS e treinamentos", "Tratativa de ocorrências"]
+        }
+      ];
+
+      function localizarPlanilhaPorChave(chave) {
+        const alvo = String(chave || "").trim().toLowerCase();
+        if (!alvo) return null;
+        return PLANILHAS_ELLCA.find(p =>
+          p.key.toLowerCase() === alvo ||
+          (Array.isArray(p.aliases) && p.aliases.some(a => a.toLowerCase() === alvo))
+        ) || null;
+      }
+
+      function formatarKpiHtml(mod, qual) {
+        if (qual === "kpi1") {
+          const ico = mod.kpi1Ico || "checkCircle";
+          const txt = mod.kpi1Txt || "Ativo";
+          return `<span class="kpi-success">${svg(ico)} ${txt}</span>`;
+        }
+        const ico2 = mod.kpi2Ico || "sheet";
+        const txt2 = mod.kpi2Txt || "Ativo";
+        return `<span>${svg(ico2)} ${txt2}</span>`;
+      }
+
+      function capitalizarPrimeira(texto) {
+        const limpo = String(texto || "").trim();
+        if (!limpo) return "";
+        return limpo.charAt(0).toUpperCase() + limpo.slice(1).toLowerCase();
+      }
+
+      function formatarNomeSobrenome(nomeCompleto) {
+        const partes = String(nomeCompleto || "Rodrigo Lopes").trim().split(/\s+/).filter(Boolean);
+        if (partes.length === 0) return "Rodrigo Lopes";
+        if (partes.length === 1) return capitalizarPrimeira(partes[0]);
+        return `${capitalizarPrimeira(partes[0])} ${capitalizarPrimeira(partes[partes.length - 1])}`;
+      }
+
+      function obterIniciais(nome) {
+        const partes = String(nome || "RL").trim().split(/\s+/);
+        if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+        return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+      }
+
+      const usuarioAtual = sessionStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
+      const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
+
+      let setoresSessao = null;
+      try {
+        const raw = sessionStorage.getItem("ellca_user_setores");
+        if (raw) setoresSessao = JSON.parse(raw);
+      } catch { setoresSessao = null; }
+
+      const cardsWrapper = document.getElementById("cardsWrapper");
+      const paginationDots = document.getElementById("paginationDots");
+      const detailsBackdrop = document.getElementById("detailsBackdrop");
+      const detailsDrawer = document.getElementById("detailsDrawer");
+      const carouselSection = document.getElementById("carouselSection");
+      const sheetViewerPanel = document.getElementById("sheetViewerPanel");
+
+      document.getElementById("heroTotalPlanilhas").textContent = `${PLANILHAS_ELLCA.length} Planilhas`;
+      document.getElementById("catTodosCount").textContent = PLANILHAS_ELLCA.length;
+      document.getElementById("footerUserName").textContent = usuarioAtual;
+      document.getElementById("userAvatarInitials").textContent = obterIniciais(usuarioAtual);
+      document.getElementById("userAvatarInitials").title = usuarioAtual;
+
+      document.getElementById("btnFooterSupport").addEventListener("click", () => {
+        alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
+      });
+
+      const btnToggleMobileDropdown = document.getElementById("btnToggleMobileDropdown");
+      const mobileDropdownPanel = document.getElementById("mobileDropdownPanel");
+      const mobileDropdownBackdrop = document.getElementById("mobileDropdownBackdrop");
+
+      function alternarMenuSuspensoMobile(forcarEstado = null) {
+        const abrir = forcarEstado !== null
+          ? forcarEstado
+          : !mobileDropdownPanel.classList.contains("open");
+
+        mobileDropdownPanel.classList.toggle("open", abrir);
+        mobileDropdownBackdrop.classList.toggle("open", abrir);
+        btnToggleMobileDropdown.classList.toggle("open", abrir);
+        btnToggleMobileDropdown.setAttribute("aria-expanded", String(abrir));
+        mobileDropdownPanel.setAttribute("aria-hidden", String(!abrir));
+        document.getElementById("iconMobileMenuBtn").innerHTML = svg(abrir ? "close" : "menu");
+      }
+
+      btnToggleMobileDropdown.addEventListener("click", () => alternarMenuSuspensoMobile());
+      mobileDropdownBackdrop.addEventListener("click", () => alternarMenuSuspensoMobile(false));
+
+      const btnVoltarPortal = document.getElementById("btnVoltarPlan");
+      const btnVoltarMobile = document.getElementById("btnVoltarMobile");
+
+      function obterSetoresPermitidosUsuario() {
+        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
+          return setoresSessao.map(s => String(s).toLowerCase());
+        }
+        return (PERMISSOES_POR_USUARIO[usuarioAtual] || []).map(s => String(s).toLowerCase());
+      }
+
+      function usuarioTemAcessoNaNavbar(href) {
+        const rota = String(href || "").split("/").pop().split("?")[0].split("#")[0].toLowerCase();
+        if (!rota || rota === "#") return true;
+        const exigidos = (REGRAS_NAVBAR_POR_ROTA[rota] || []).map(s => String(s).toLowerCase());
+        if (exigidos.length === 0) return true;
+        const permitidos = obterSetoresPermitidosUsuario();
+        if (permitidos.includes("todos") || permitidos.includes("*")) return true;
+        return exigidos.some(req => permitidos.includes(req));
+      }
+
+      function aplicarAutorizacaoNavbar() {
+        document.querySelectorAll(".top-nav-link").forEach(link => {
+          const href = link.getAttribute("href") || "";
+          const autorizado = usuarioTemAcessoNaNavbar(href);
+          link.classList.toggle("nav-sem-acesso", !autorizado);
+        });
+      }
+
+      function obterAbaAtual() {
+        const path = window.location.pathname || "";
+        const nomeArquivo = path.split("/").pop();
+        return nomeArquivo || "planilha.html";
+      }
+
+      function sincronizarHistoricoAbas() {
+        try {
+          const salvo = JSON.parse(sessionStorage.getItem("ellca_tab_history") || "null");
+          if (Array.isArray(salvo) && salvo.length > 0) {
+            pilhaHistoricoAbas.splice(0, pilhaHistoricoAbas.length, ...salvo);
+          }
+        } catch {}
+        const atual = obterAbaAtual();
+        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) {
+          pilhaHistoricoAbas.push(atual);
+        }
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+      }
+
+      function registrarVisitaAba(destinoHref) {
+        if (!destinoHref || destinoHref === "#" || destinoHref.startsWith("#") || destinoHref.startsWith("javascript:")) return;
+        const destino = destinoHref.split("/").pop();
+        const atual = obterAbaAtual();
+        if (pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== atual) pilhaHistoricoAbas.push(atual);
+        if (destino && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] !== destino) pilhaHistoricoAbas.push(destino);
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+      }
+
+      function descobrirAbaAnterior() {
+        const atual = obterAbaAtual();
+        for (let i = pilhaHistoricoAbas.length - 1; i >= 0; i--) {
+          if (pilhaHistoricoAbas[i] && pilhaHistoricoAbas[i] !== atual) return pilhaHistoricoAbas[i];
+        }
+        return "#";
+      }
+
+      function sincronizarLinkAtivoMenu() {
+        const atual = obterAbaAtual().toLowerCase();
+        document.querySelectorAll(".top-nav-link").forEach(link => {
+          const destino = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
+          link.classList.toggle("active", destino === atual || (atual.includes("planilha") && link.textContent.trim().includes("PLANILHAS")));
+        });
+      }
+
+      function atualizarVisualBotaoVoltar() {
+        const abaAnterior = descobrirAbaAnterior();
+        const labelAnterior = abaAnterior === "#" ? "ANTERIOR" : abaAnterior.replace(".html", "").toUpperCase();
+        [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
+          if (!btn) return;
+          btn.dataset.prevTab = abaAnterior;
+          btn.title = `Voltar para a aba anterior (${labelAnterior})`;
+          btn.setAttribute("aria-label", `Voltar para a aba anterior (${labelAnterior})`);
+        });
+        sincronizarLinkAtivoMenu();
+        aplicarAutorizacaoNavbar();
+      }
+
+      function executarVoltarAba() {
+        if (sheetViewerPanel.classList.contains("open")) {
+          fecharVisualizadorPlanilha();
+          return;
+        }
+        const atual = obterAbaAtual();
+        while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
+          pilhaHistoricoAbas.pop();
+        }
+        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "#";
+        try { sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas)); } catch {}
+        if (abaAnterior && abaAnterior !== "#") {
+          window.location.href = abaAnterior;
+        }
+      }
+
+      sincronizarHistoricoAbas();
+      atualizarVisualBotaoVoltar();
+
+      document.querySelectorAll(".top-nav-link").forEach(link => {
+        link.addEventListener("click", (e) => {
+          const href = link.getAttribute("href") || "";
+          if (!usuarioTemAcessoNaNavbar(href)) {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+          }
+          alternarMenuSuspensoMobile(false);
+          registrarVisitaAba(href);
+        });
+      });
+
+      btnVoltarPortal.addEventListener("click", executarVoltarAba);
+      btnVoltarMobile.addEventListener("click", executarVoltarAba);
+
+      document.getElementById("btnSairRodape").addEventListener("click", () => {
+        sessionStorage.removeItem("ellca_auth");
+        sessionStorage.removeItem("ellca_user_name");
+        sessionStorage.removeItem("ellca_user_setores");
+        window.location.href = "login.html";
+      });
+
+      const estadoClima = { cidade: "Ananindeua - PA", temperatura: "--°C", icone: "cloudSun" };
+
+      function obterSaudacaoPorHorario(hora) {
+        if (hora >= 5 && hora < 12) return "Bom dia";
+        if (hora >= 12 && hora < 18) return "Boa tarde";
+        return "Boa noite";
+      }
+
+      function mapearIconeClima(weatherCode, isDay) {
+        if (weatherCode === 0) return isDay ? "sun" : "moon";
+        if ([1, 2, 3].includes(weatherCode)) return isDay ? "cloudSun" : "moon";
+        if ([51, 53, 55, 61, 63, 65, 80, 81, 82].includes(weatherCode)) return "rain";
+        if ([95, 96, 99].includes(weatherCode)) return "bolt";
+        return "cloud";
+      }
+
+      function renderizarSaudacaoEHorario() {
+        const now = new Date();
+        const h = now.getHours();
+        const hh = String(h).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        const ss = String(now.getSeconds()).padStart(2, "0");
+        const saudacao = obterSaudacaoPorHorario(h);
+
+        document.getElementById("planGreetingIconWrap").innerHTML = svg(estadoClima.icone);
+        document.getElementById("planGreetingText").innerHTML = `
+          <span class="pill-item">Olá, ${saudacao}, ${nomeExibicao}</span>
+          <span class="pill-sep">•</span>
+          <span class="pill-item">${svg("pin")}${estadoClima.cidade}</span>
+          <span class="pill-sep">•</span>
+          <span class="pill-item pill-temp">${estadoClima.temperatura}</span>
+          <span class="pill-sep">•</span>
+          <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
+        `;
+        const liveClockTxt = document.getElementById("liveClockTxt");
+        if (liveClockTxt) liveClockTxt.textContent = `Planilhas ativas · ${hh}:${mm}`;
+      }
+
+      function reaplicarTodosOsIcones() {
+        try {
+          document.querySelectorAll("[data-svg]").forEach(el => {
+            const antiga = el.querySelector("svg.ico-svg");
+            if (antiga) antiga.remove();
+            el.insertAdjacentHTML("afterbegin", svg(el.getAttribute("data-svg")));
+          });
+          document.getElementById("btnVoltarPlan").innerHTML = svg("arrowLeft");
+          document.getElementById("btnVoltarMobile").innerHTML = svg("arrowLeft");
+          document.getElementById("iconMobileMenuBtn").innerHTML = svg(mobileDropdownPanel.classList.contains("open") ? "close" : "menu");
+          document.getElementById("heroMainIconBox").innerHTML = svg("sheet");
+          const clockEl = document.getElementById("liveClockTxt");
+          const clockText = clockEl ? clockEl.textContent : "Planilhas ativas · --:--";
+          document.getElementById("liveBadgeEl").innerHTML = `${svg("checkCircle")}<span id="liveClockTxt">${clockText}</span>`;
+          document.getElementById("favStarIcon").innerHTML = svg("starFilled");
+          document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          document.getElementById("iconAutoPlayWrapMob").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
+          const oculto = document.body.classList.contains("menu-hidden");
+          document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
+          const oldSearch = document.querySelector("#searchBoxWrap svg.search-ico");
+          if (oldSearch) oldSearch.remove();
+          document.getElementById("searchBoxWrap").insertAdjacentHTML("afterbegin", svg("search"));
+          const oldKbd = document.querySelector("#kbdHintEl svg.ico-svg");
+          if (oldKbd) oldKbd.remove();
+          document.getElementById("kbdHintEl").insertAdjacentHTML("afterbegin", svg("keyboard"));
+          document.getElementById("btnPrevCard").innerHTML = svg("chevronLeft");
+          document.getElementById("btnNextCard").innerHTML = svg("chevronRight");
+          document.getElementById("iconBackCatalogo").innerHTML = svg("arrowLeft");
+          document.getElementById("iconExpandSheet").innerHTML = svg("expand");
+          document.getElementById("iconExtSheet").innerHTML = svg("externalLink");
+          document.querySelectorAll("#footerSysText > span[data-footer-ico]").forEach(n => n.remove());
+          document.getElementById("footerSysText").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#64748b;">${svg("shield")}</span>`);
+          document.querySelectorAll("#btnFooterSupport > span[data-footer-ico]").forEach(n => n.remove());
+          document.getElementById("btnFooterSupport").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#38bdf8;">${svg("headset")}</span>`);
+          document.querySelectorAll("#footerUserWrap > span[data-footer-ico]").forEach(n => n.remove());
+          document.getElementById("footerUserWrap").insertAdjacentHTML("afterbegin", `<span data-footer-ico="1" style="color:#34d399;">${svg("userCheck")}</span>`);
+          document.querySelectorAll("#btnSairRodape > svg.ico-svg").forEach(n => n.remove());
+          document.getElementById("btnSairRodape").insertAdjacentHTML("afterbegin", svg("logout"));
+          document.getElementById("btnFecharDrawer").innerHTML = svg("close");
+          renderizarSaudacaoEHorario();
+          aplicarAutorizacaoNavbar();
+        } catch (err) {
+          console.warn("Aviso ao aplicar ícones:", err);
+        }
+      }
+
+      async function buscarClimaELocalizacao(lat, lon, cidadePadrao = null) {
+        try {
+          const meteoResp = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code,is_day&timezone=auto`);
+          if (meteoResp.ok) {
+            const meteoData = await meteoResp.json();
+            if (meteoData.current) {
+              estadoClima.temperatura = `${Math.round(meteoData.current.temperature_2m)}°C`;
+              estadoClima.icone = mapearIconeClima(meteoData.current.weather_code, meteoData.current.is_day === 1);
             }
-
-            // ===================== CATÁLOGO COM TODOS OS LINKS DO LOOKER STUDIO =====================
-            const PAINEIS_ELLCA = {
-                almoxarifado: {
-                    titulo: 'Dashboard Almoxarifado',
-                    permissao: 'almoxarifado',
-                    subtitulo: 'Controle de estoque, entradas, saídas e inventário de materiais',
-                    icone: 'fa-boxes-stacked',
-                    bg: 'img/almoxarifado.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/8370a5a7-ee0a-4167-b9d4-a5021aefabef/page/7Gm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/8370a5a7-ee0a-4167-b9d4-a5021aefabef'
-                },
-                almoxarifado_epi: {
-                    titulo: 'Dashboard Almox. EPI/EPC',
-                    permissao: 'almoxarifado_epi',
-                    subtitulo: 'Controle de estoque e entrega de Equipamentos de Proteção',
-                    icone: 'fa-helmet-safety',
-                    bg: 'img/epi_epc.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/0bf16d9c-192a-4db0-9805-73dbf9a72d1d/page/PIm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/0bf16d9c-192a-4db0-9805-73dbf9a72d1d/page/PIm7F'
-                },
-                'almox-epi-epc': {
-                    titulo: 'Dashboard Almox. EPI/EPC',
-                    permissao: 'almoxarifado_epi',
-                    subtitulo: 'Controle de estoque e entrega de Equipamentos de Proteção',
-                    icone: 'fa-helmet-safety',
-                    bg: 'img/epi_epc.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/0bf16d9c-192a-4db0-9805-73dbf9a72d1d/page/PIm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/0bf16d9c-192a-4db0-9805-73dbf9a72d1d/page/PIm7F'
-                },
-                backoffice: {
-                    titulo: 'Dashboard Backoffice',
-                    permissao: 'backoffice',
-                    subtitulo: 'Indicadores de suporte administrativo e controle de processos internos',
-                    icone: 'fa-briefcase',
-                    bg: 'img/backoffice.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/edb98a46-591b-48f8-a5b5-264d40524756/page/ZFm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/edb98a46-591b-48f8-a5b5-264d40524756'
-                },
-                dp: {
-                    titulo: 'Dashboard Departamento Pessoal',
-                    permissao: 'dp',
-                    subtitulo: 'Departamento pessoal, folha de pagamento, benefícios e ponto eletrônico',
-                    icone: 'fa-file-invoice-dollar',
-                    bg: 'img/Card_DP.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/3510f169-6cbe-4d38-bfad-24dbb4964675/page/VHm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/3510f169-6cbe-4d38-bfad-24dbb4964675'
-                },
-                dsc: {
-                    titulo: 'Dashboard DSC',
-                    permissao: 'dsc',
-                    subtitulo: 'Registros e histórico dos Diálogos Semanais do Cliente',
-                    icone: 'fa-hard-hat',
-                    bg: 'img/DSC.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/d7f172f9-562a-4cb6-a70a-effcdf64ee31/page/Vjm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/d7f172f9-562a-4cb6-a70a-effcdf64ee31/page/Vjm7F'
-                },
-                estrutura: {
-                    titulo: 'Dashboard Estrutura',
-                    permissao: 'estrutura',
-                    subtitulo: 'Gestão da estrutura física, patrimonial e organizacional da empresa',
-                    icone: 'fa-sitemap',
-                    bg: 'img/estrutura.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/8e7e6849-5e2a-4e2a-aad7-83d4735c05cd/page/5jm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/8e7e6849-5e2a-4e2a-aad7-83d4735c05cd/page/5jm7F'
-                },
-                frota: {
-                    titulo: 'Dashboard Frota',
-                    permissao: 'frota',
-                    subtitulo: 'Gestão de veículos, manutenções preventivas, rotas e consumo de combustível',
-                    icone: 'fa-truck-fast',
-                    bg: 'img/frota.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/61bc72c0-da72-421c-bc27-fac2c1fd0c58/page/p_lv328th58d',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/61bc72c0-da72-421c-bc27-fac2c1fd0c58/page/PHm7F'
-                },
-                infraestrutura: {
-                    titulo: 'Dashboard Infraestrutura',
-                    permissao: 'infraestrutura',
-                    subtitulo: 'Monitoramento de servidores, redes, hardware e suporte técnico',
-                    icone: 'fa-server',
-                    bg: 'img/infraestrutura.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/f6ba133f-2494-43fc-abf2-e3fdc7b7a772/page/fHm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/f6ba133f-2494-43fc-abf2-e3fdc7b7a772'
-                },
-                produtividade: {
-                    titulo: 'Dashboard Produtividade',
-                    permissao: 'produtividade',
-                    subtitulo: 'Análise de eficiência operacional, rendimento de equipes e metas',
-                    icone: 'fa-gauge-high',
-                    bg: 'img/Card_Produtividade.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/1636b76d-f0fd-449f-90ef-75192face508/page/0lm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/1636b76d-f0fd-449f-90ef-75192face508/page/0lm7F'
-                },
-                programacao: {
-                    titulo: 'Dashboard Programação',
-                    permissao: 'programacao',
-                    subtitulo: 'Planejamento e agendamento de serviços operacionais e equipes',
-                    icone: 'fa-calendar-check',
-                    bg: 'img/Programacao.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/1a3ebe48-0bc9-4432-8b9d-8961657df087/page/tkm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/1a3ebe48-0bc9-4432-8b9d-8961657df087/page/tkm7F'
-                },
-                projeto: {
-                    titulo: 'Dashboard Projeto',
-                    permissao: 'projeto',
-                    subtitulo: 'Acompanhamento de cronogramas, escopos e entregas de projetos',
-                    icone: 'fa-diagram-project',
-                    bg: 'img/Card_Projeto.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/ab2ae67d-b2f1-41bc-9393-5abf5147ab45/page/xGm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/ab2ae67d-b2f1-41bc-9393-5abf5147ab45/page/xGm7F'
-                },
-                rh: {
-                    titulo: 'Dashboard Recursos Humanos',
-                    permissao: 'rh',
-                    subtitulo: 'Gestão de talentos, recrutamento, seleções e clima organizacional',
-                    icone: 'fa-user-tie',
-                    bg: 'img/Card_RH.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/ad35fd89-5143-470f-bb41-65d0094ae625/page/lJm7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/ad35fd89-5143-470f-bb41-65d0094ae625/page/lJm7F'
-                },
-                sesmt: {
-                    titulo: 'Dashboard SESMT',
-                    permissao: 'sesmt',
-                    subtitulo: 'Segurança do trabalho, EPIs, inspeções de campo e prevenção de riscos',
-                    icone: 'fa-shield-halved',
-                    bg: 'img/sesmt.jpg',
-                    embedUrl: 'https://lookerstudio.google.com/embed/reporting/dca58365-f4b5-4c8b-b54f-65fcd8801303/page/GOd7F',
-                    externoUrl: 'https://lookerstudio.google.com/reporting/dca58365-f4b5-4c8b-b54f-65fcd8801303/page/GOd7F'
-                }
-            };
-
-            const params = new URLSearchParams(window.location.search);
-            const setorKey = (params.get('setor') || '').toLowerCase().trim();
-            const dados = PAINEIS_ELLCA[setorKey];
-
-            if (!dados) {
-                window.location.replace('dashboard.html');
-                return;
+          }
+          if (!cidadePadrao) {
+            const geoResp = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
+            if (geoResp.ok) {
+              const geoData = await geoResp.json();
+              const cidade = capitalizarPrimeira(geoData.city || geoData.locality || "Ananindeua");
+              const uf = (geoData.principalSubdivisionCode || "BR-PA").replace("BR-", "").toUpperCase();
+              estadoClima.cidade = `${cidade} - ${uf}`;
             }
+          } else {
+            estadoClima.cidade = cidadePadrao;
+          }
+        } catch (err) {
+          console.warn("Falha ao buscar clima/localização:", err);
+        } finally {
+          renderizarSaudacaoEHorario();
+        }
+      }
 
-            // Validação de permissão do usuário logado
-            let setoresPermitidos = [];
-            try {
-                setoresPermitidos = JSON.parse(sessionStorage.getItem('ellca_user_setores') || '[]')
-                    .map(s => s.toLowerCase().trim());
-            } catch (e) {
-                setoresPermitidos = [];
-            }
+      function iniciarLocalizacaoClima() {
+        const defaultLat = -1.3656, defaultLon = -48.3722;
+        if ("geolocation" in navigator) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => buscarClimaELocalizacao(pos.coords.latitude, pos.coords.longitude),
+            () => buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA"),
+            { timeout: 6000, maximumAge: 600000 }
+          );
+        } else {
+          buscarClimaELocalizacao(defaultLat, defaultLon, "Ananindeua - PA");
+        }
+      }
 
-            const temAcesso =
-                setoresPermitidos.includes('todos') ||
-                setoresPermitidos.includes(setorKey) ||
-                setoresPermitidos.includes(dados.permissao) ||
-                (dados.permissao === 'almoxarifado_epi' && setoresPermitidos.includes('almoxarifado'));
+      function usuarioTemAcesso(item) {
+        if (!item.setor) return true;
+        const permitidos = obterSetoresPermitidosUsuario();
+        return permitidos.includes("todos") || permitidos.includes("*") || permitidos.includes(String(item.setor).toLowerCase());
+      }
 
-            if (!temAcesso) {
-                alert('Você não possui permissão para acessar este setor.');
-                window.location.replace('dashboard.html');
-                return;
-            }
+      function linkConfigurado(url) {
+        const destino = String(url || "").trim();
+        return Boolean(destino && destino !== "#" && destino !== "about:blank");
+      }
 
-            // Preenche a interface dinamicamente
-            document.title = `ELLCA | ${dados.titulo.toUpperCase()}`;
-            document.getElementById('painelTitulo').textContent = dados.titulo;
-            document.getElementById('painelSubtitulo').textContent = dados.subtitulo;
-            document.getElementById('footerModulo').textContent = dados.titulo;
-            document.getElementById('navSetorStatus').textContent = `${dados.titulo.replace('Dashboard ', '').toUpperCase()} • ONLINE`;
-            document.getElementById('painelIcon').className = `fa-solid ${dados.icone}`;
-            document.getElementById('painelBgItem').style.backgroundImage =
-                `linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.72)), url('${dados.bg}')`;
+      function extrairUrlLimpa(rawUrl) {
+        const matchSrc = String(rawUrl || "").match(/src=["']([^"']+)["']/i);
+        return (matchSrc ? matchSrc[1] : String(rawUrl || "")).replace("google.com:/", "google.com/").trim();
+      }
 
-            // Extrai apenas a URL limpa, mesmo que futuramente seja colada uma tag <iframe> inteira
-            const matchSrc = dados.embedUrl.match(/src=["']([^"']+)["']/i);
-            const urlLimpa = (matchSrc ? matchSrc[1] : dados.embedUrl).replace('google.com:/', 'google.com/');
-            document.getElementById('painelIframe').src = urlLimpa;
+      function abrirVisualizadorPlanilha(plan) {
+        if (!plan || !usuarioTemAcesso(plan)) return;
+        fecharDrawerDetalhes();
+        clearInterval(timerCarrossel);
 
-            document.getElementById('btnAbrirExterno').href = dados.externoUrl;
+        const embedClean = extrairUrlLimpa(plan.embedUrl);
+        const extClean = extrairUrlLimpa(plan.externoUrl) || embedClean;
 
-            // Botão Tela Cheia
-            document.getElementById('btnFullscreenPainel')?.addEventListener('click', () => {
-                const box = document.getElementById('reportFrameBox');
-                if (!document.fullscreenElement) {
-                    box.requestFullscreen?.().catch(err => console.warn(err));
-                } else {
-                    document.exitFullscreen?.();
-                }
+        document.title = `ELLCA | ${plan.titulo.toUpperCase()}`;
+        document.getElementById("viewerSheetIcon").innerHTML = svg(plan.icone || "sheet");
+        document.getElementById("viewerSheetTitle").textContent = `${plan.titulo} — ${plan.desc}`;
+
+        const btnExt = document.getElementById("btnAbrirSheetExterno");
+        const frameBox = document.getElementById("sheetFrameBox");
+
+        if (linkConfigurado(extClean)) {
+          btnExt.href = extClean;
+          btnExt.style.opacity = "1";
+          btnExt.style.pointerEvents = "auto";
+        } else {
+          btnExt.href = "#";
+          btnExt.style.opacity = "0.45";
+          btnExt.style.pointerEvents = "none";
+        }
+
+        if (linkConfigurado(embedClean)) {
+          frameBox.innerHTML = `
+            <iframe
+              id="sheetIframe"
+              src="${embedClean}"
+              loading="lazy"
+              allowfullscreen
+              sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
+            </iframe>
+          `;
+        } else {
+          frameBox.innerHTML = `
+            <div class="sheet-placeholder-notice">
+              <div style="color:#38bdf8; font-size:22px;">${svg(plan.icone || "sheet")}</div>
+              <strong style="color:#ffffff; font-size:14px;">${plan.titulo}</strong>
+              <p style="max-width:460px; color:#94a3b8;">
+                O link desta planilha ainda está pendente de configuração no catálogo. Assim que a URL do Google Sheets / base for vinculada, ela será exibida aqui automaticamente.
+              </p>
+            </div>
+          `;
+        }
+
+        carouselSection.style.display = "none";
+        sheetViewerPanel.classList.add("open");
+        sheetViewerPanel.setAttribute("aria-hidden", "false");
+      }
+
+      function fecharVisualizadorPlanilha() {
+        sheetViewerPanel.classList.remove("open");
+        sheetViewerPanel.setAttribute("aria-hidden", "true");
+        document.title = "ELLCA | PLANILHAS";
+        carouselSection.style.display = "flex";
+        iniciarAutoPlay();
+      }
+
+      document.getElementById("btnVoltarCatalogoPlanilhas").addEventListener("click", fecharVisualizadorPlanilha);
+
+      document.getElementById("btnFullscreenSheet").addEventListener("click", () => {
+        const box = document.getElementById("sheetFrameBox");
+        if (!document.fullscreenElement) {
+          box.requestFullscreen?.().catch(err => console.warn(err));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      function obterFavoritos() {
+        try { return JSON.parse(localStorage.getItem("ellca_planilhas_favs") || "[]"); }
+        catch { return []; }
+      }
+
+      function salvarFavoritos(lista) {
+        localStorage.setItem("ellca_planilhas_favs", JSON.stringify(lista));
+        document.getElementById("favCountTxt").textContent = lista.length;
+      }
+      document.getElementById("favCountTxt").textContent = obterFavoritos().length;
+
+      function obterItensFiltrados() {
+        const termo = document.getElementById("planilhaSearch").value.trim().toLowerCase();
+        const favs = obterFavoritos();
+        return PLANILHAS_ELLCA
+          .map((mod, idx) => ({ ...mod, origIdx: idx }))
+          .filter(mod => {
+            const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
+            const okFav = !somenteFavoritos || favs.includes(mod.key);
+            const okBusca = !termo || `${mod.titulo} ${mod.desc} ${mod.searchTags}`.toLowerCase().includes(termo);
+            return okCat && okFav && okBusca;
+          })
+          .sort((a, b) => {
+            const aFav = favs.includes(a.key) ? 0 : 1;
+            const bFav = favs.includes(b.key) ? 0 : 1;
+            return aFav !== bFav ? aFav - bFav : a.origIdx - b.origIdx;
+          });
+      }
+
+      function obterQtdVisivelCarrossel() {
+        if (window.innerWidth <= 640) return 1;
+        if (window.innerWidth <= 1180) return 2;
+        return 4;
+      }
+
+      function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "") {
+        const permitido = usuarioTemAcesso(mod);
+        const isFav = favs.includes(mod.key);
+        const relayDelay = `${(slotIdx * 3.2).toFixed(1)}s`;
+
+        return `
+          <div class="card-3d-wrap ${slotClass} ${permitido ? "" : "sem-acesso"}" data-slot-idx="${slotIdx}" data-mod-key="${mod.key}">
+            <div class="card-surface" style="--relay-delay: ${relayDelay};">
+              <div class="card-body">
+                <div class="card-img-banner" style="background-image: url('${mod.imagem}');">
+                  <span class="card-badge-tag ${!permitido ? "locked" : (mod.badgeGold ? "gold" : "")}">
+                    ${permitido ? `${mod.badge} ${svg(mod.icone)}` : `BLOQUEADO ${svg("lock")}`}
+                  </span>
+                  <button type="button" class="btn-fav-card ${isFav ? "favorited" : ""}" data-fav-key="${mod.key}" title="Fixar nos favoritos" aria-label="Fixar nos favoritos">
+                    ${isFav ? svg("starFilled") : svg("star")}
+                  </button>
+                </div>
+
+                <div class="card-copy-block">
+                  <h3 class="card-title-txt">${mod.titulo}</h3>
+                  <p class="card-desc-txt">${mod.desc}</p>
+                </div>
+
+                <div class="kpi-pills-row">
+                  <span class="kpi-pill-item">${formatarKpiHtml(mod, "kpi1")}</span>
+                  <span class="kpi-pill-item">${formatarKpiHtml(mod, "kpi2")}</span>
+                </div>
+
+                <div class="card-actions-stack">
+                  <div class="acessar-line">
+                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido ? "" : "disabled"} title="${permitido ? "Abrir planilha" : "Sem permissão"}">
+                      ${permitido ? `ABRIR ${svg("sheet")}` : `${svg("lock")} BLOQUEADO`}
+                    </button>
+                    <button type="button" class="btn-info-aba btn-detalhes-mod" data-key="${mod.key}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral">
+                      ${svg("info")}
+                    </button>
+                  </div>
+                  <button type="button" class="btn-glass-card btn-detalhes-mod" data-key="${mod.key}">
+                    DETALHES
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderizarCards(forcarRebuild = false) {
+        const itens = obterItensFiltrados();
+        const total = itens.length;
+
+        document.documentElement.style.setProperty("--card-count", Math.max(1, total));
+        cardsWrapper.classList.toggle("grid-mode", modoVisualizacao === "grade");
+        cardsWrapper.classList.toggle("mode-3d", modoVisualizacao === "3d");
+
+        const qtdVisivel = Math.min(obterQtdVisivelCarrossel(), total);
+        const mostraSetas = modoVisualizacao !== "grade" && (modoVisualizacao === "3d" ? total > 1 : total > qtdVisivel);
+        document.getElementById("carouselNavControls").style.display = mostraSetas ? "inline-flex" : "none";
+        paginationDots.style.display = mostraSetas ? "flex" : "none";
+
+        const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
+        document.getElementById("carouselStatusLabel").innerHTML =
+          `${svg("sheet")} EXIBINDO ${total} DE ${PLANILHAS_ELLCA.length} PLANILHAS · USUÁRIO: ${usuarioAtual.toUpperCase()} · ${nomeModo}`;
+
+        if (total === 0) {
+          assinaturaDomAtual = "vazio";
+          cardsWrapper.innerHTML = `
+            <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
+              <div class="card-surface">
+                <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
+                  <strong style="color:#7dd3fc; font-size:15px;">Nenhuma planilha encontrada para o filtro atual.</strong>
+                  <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
+                </div>
+              </div>
+            </div>
+          `;
+          paginationDots.innerHTML = "";
+          return;
+        }
+
+        if (indiceCarrossel >= total) indiceCarrossel = 0;
+        const favs = obterFavoritos();
+
+        if (modoVisualizacao === "3d") {
+          const prevIdx = (indiceCarrossel - 1 + total) % total;
+          const nextIdx = (indiceCarrossel + 1) % total;
+          const novaAssinatura = `3d|${modoIconeAtivo}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+
+          if (!forcarRebuild && assinaturaDomAtual === novaAssinatura) {
+            cardsWrapper.querySelectorAll(".card-3d-wrap[data-slot-idx]").forEach((wrap, idx) => {
+              wrap.classList.remove("slot-center", "slot-left", "slot-right", "slot-hidden");
+              let slotClass = "slot-hidden";
+              if (idx === indiceCarrossel) slotClass = "slot-center";
+              else if (total > 1 && idx === prevIdx) slotClass = "slot-left";
+              else if (total > 2 && idx === nextIdx) slotClass = "slot-right";
+              wrap.classList.add(slotClass);
             });
-        })();
-    </script>
-    <script src="script.js"></script>
+          } else {
+            assinaturaDomAtual = novaAssinatura;
+            cardsWrapper.innerHTML = itens.map((item, idx) => {
+              let slotClass = "slot-hidden";
+              if (idx === indiceCarrossel) slotClass = "slot-center";
+              else if (total > 1 && idx === prevIdx) slotClass = "slot-left";
+              else if (total > 2 && idx === nextIdx) slotClass = "slot-right";
+              return criarHtmlCard(item, favs, idx, slotClass);
+            }).join("");
+            vincularEventosCards();
+            aplicarTilt3D();
+          }
+        } else if (modoVisualizacao === "grade") {
+          const novaAssinatura = `grade|${modoIconeAtivo}|${itens.map(i => i.key).join(",")}|${favs.join(",")}`;
+          if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
+            assinaturaDomAtual = novaAssinatura;
+            cardsWrapper.innerHTML = itens.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
+            vincularEventosCards();
+            aplicarTilt3D();
+          }
+        } else {
+          const listaExibida = [];
+          for (let i = 0; i < qtdVisivel; i++) listaExibida.push(itens[(indiceCarrossel + i) % total]);
+          document.documentElement.style.setProperty("--card-count", Math.max(1, listaExibida.length));
+          const novaAssinatura = `carrossel|${modoIconeAtivo}|${listaExibida.map(i => i.key).join(",")}|${favs.join(",")}`;
+          if (forcarRebuild || assinaturaDomAtual !== novaAssinatura) {
+            assinaturaDomAtual = novaAssinatura;
+            cardsWrapper.innerHTML = listaExibida.map((item, i) => criarHtmlCard(item, favs, i, "")).join("");
+            vincularEventosCards();
+            aplicarTilt3D();
+          }
+        }
+
+        if (mostraSetas) {
+          paginationDots.innerHTML = itens.map((_, idx) => `
+            <button type="button" class="p-dot ${idx === indiceCarrossel ? "active" : ""}" data-dot-idx="${idx}" aria-label="Slide ${idx + 1}"></button>
+          `).join("");
+
+          paginationDots.querySelectorAll(".p-dot").forEach(dot => {
+            dot.addEventListener("click", () => {
+              indiceCarrossel = Number(dot.getAttribute("data-dot-idx"));
+              renderizarCards(false);
+            });
+          });
+        }
+      }
+
+      function vincularEventosCards() {
+        cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const mod = PLANILHAS_ELLCA.find(m => m.key === btn.getAttribute("data-key"));
+            abrirVisualizadorPlanilha(mod);
+          });
+        });
+
+        cardsWrapper.querySelectorAll(".btn-detalhes-mod").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            abrirDrawerDetalhes(btn.getAttribute("data-key"));
+          });
+        });
+
+        cardsWrapper.querySelectorAll(".btn-fav-card").forEach(btn => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const key = btn.getAttribute("data-fav-key");
+            let favs = obterFavoritos();
+            if (favs.includes(key)) favs = favs.filter(x => x !== key);
+            else favs.unshift(key);
+            salvarFavoritos(favs);
+            renderizarCards(true);
+          });
+        });
+
+        cardsWrapper.querySelectorAll(".card-3d-wrap").forEach(wrap => {
+          wrap.addEventListener("click", () => {
+            if (modoVisualizacao !== "3d") return;
+            const slotIdx = Number(wrap.getAttribute("data-slot-idx"));
+            if (!Number.isNaN(slotIdx) && slotIdx !== indiceCarrossel) {
+              indiceCarrossel = slotIdx;
+              renderizarCards(false);
+            }
+          });
+        });
+      }
+
+      function aplicarTilt3D() {
+        document.querySelectorAll(".card-3d-wrap:not(.sem-acesso):not(.slot-left):not(.slot-right):not(.slot-hidden)").forEach(wrap => {
+          const surface = wrap.querySelector(".card-surface");
+          if (!surface || wrap.dataset.tiltBound) return;
+          wrap.dataset.tiltBound = "1";
+          wrap.addEventListener("mousemove", (e) => {
+            if (modoVisualizacao === "3d") return;
+            const rect = wrap.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            surface.style.setProperty("--ry", `${(nx * 2.2).toFixed(2)}deg`);
+            surface.style.setProperty("--rx", `${(-ny * 2.2).toFixed(2)}deg`);
+          });
+          wrap.addEventListener("mouseleave", () => {
+            surface.style.setProperty("--ry", "0deg");
+            surface.style.setProperty("--rx", "0deg");
+          });
+        });
+      }
+
+      function abrirDrawerDetalhes(key) {
+        const mod = PLANILHAS_ELLCA.find(m => m.key === key);
+        if (!mod) return;
+        itemAtualDrawer = mod;
+        const permitido = usuarioTemAcesso(mod);
+        const temLink = linkConfigurado(mod.embedUrl) || linkConfigurado(mod.externoUrl);
+
+        document.getElementById("drawerModTitulo").textContent = mod.titulo;
+        document.getElementById("drawerModDesc").textContent = mod.desc;
+        document.getElementById("drawerModCat").textContent = mod.categoria;
+        document.getElementById("drawerModKpi").textContent = mod.kpiResumo;
+        document.getElementById("drawerModRota").textContent = temLink ? "Vinculada" : "Pendente (#)";
+        document.getElementById("drawerModPerm").textContent = permitido ? "AUTORIZADO" : "BLOQUEADO";
+        document.getElementById("drawerModPerm").style.color = permitido ? "#34d399" : "#f87171";
+
+        document.getElementById("drawerModRecursos").innerHTML = (mod.recursos || []).map(rec => `
+          <li><span>${rec}</span><span style="color:#38bdf8;">${svg("check")}</span></li>
+        `).join("");
+
+        const btnDrawer = document.getElementById("btnDrawerAcessar");
+        btnDrawer.disabled = !permitido;
+        btnDrawer.style.opacity = permitido ? "1" : "0.45";
+        btnDrawer.style.pointerEvents = permitido ? "auto" : "none";
+        btnDrawer.innerHTML = !permitido
+          ? `${svg("lock")} ACESSO BLOQUEADO`
+          : `ABRIR PLANILHA ${svg("sheet")}`;
+
+        detailsBackdrop.classList.add("open");
+        detailsDrawer.classList.add("open");
+      }
+
+      function fecharDrawerDetalhes() {
+        detailsDrawer.classList.remove("open");
+        detailsBackdrop.classList.remove("open");
+      }
+
+      document.getElementById("btnFecharDrawer").addEventListener("click", fecharDrawerDetalhes);
+      detailsBackdrop.addEventListener("click", fecharDrawerDetalhes);
+      document.getElementById("btnDrawerAcessar").addEventListener("click", () => {
+        if (itemAtualDrawer && usuarioTemAcesso(itemAtualDrawer)) {
+          abrirVisualizadorPlanilha(itemAtualDrawer);
+        }
+      });
+
+      function avancarCarrossel(passo) {
+        const total = obterItensFiltrados().length;
+        if (total <= 1) return;
+        indiceCarrossel = (indiceCarrossel + passo + total) % total;
+        renderizarCards(false);
+      }
+
+      document.getElementById("btnPrevCard").addEventListener("click", () => avancarCarrossel(-1));
+      document.getElementById("btnNextCard").addEventListener("click", () => avancarCarrossel(1));
+
+      let touchStartX = 0;
+      let touchStartY = 0;
+      cardsWrapper.addEventListener("touchstart", (e) => {
+        if (!e.touches || !e.touches[0]) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      cardsWrapper.addEventListener("touchend", (e) => {
+        if (modoVisualizacao === "grade" || !e.changedTouches || !e.changedTouches[0]) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          avancarCarrossel(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      function iniciarAutoPlay() {
+        clearInterval(timerCarrossel);
+        document.body.classList.toggle("glow-paused", !autoPlayAtivo);
+        if (!autoPlayAtivo || sheetViewerPanel.classList.contains("open")) return;
+        if (modoVisualizacao === "3d" || modoVisualizacao === "carrossel") {
+          timerCarrossel = setInterval(() => avancarCarrossel(1), 5000);
+        }
+      }
+
+      function alternarAutoPlay() {
+        autoPlayAtivo = !autoPlayAtivo;
+        const icone = autoPlayAtivo ? svg("pause") : svg("play");
+        const texto = autoPlayAtivo ? "AUTOPLAY: ON" : "AUTOPLAY: OFF";
+        document.getElementById("iconAutoPlayWrap").innerHTML = icone;
+        document.getElementById("txtAutoPlay").textContent = texto;
+        document.getElementById("iconAutoPlayWrapMob").innerHTML = icone;
+        document.getElementById("txtAutoPlayMob").textContent = texto;
+        iniciarAutoPlay();
+      }
+
+      document.getElementById("btnAutoPlay").addEventListener("click", alternarAutoPlay);
+      document.getElementById("btnAutoPlayMob").addEventListener("click", () => {
+        alternarAutoPlay();
+        alternarMenuSuspensoMobile(false);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(tag)) return;
+        if (e.key === "Escape") {
+          if (mobileDropdownPanel.classList.contains("open")) alternarMenuSuspensoMobile(false);
+          if (detailsDrawer.classList.contains("open")) fecharDrawerDetalhes();
+          if (sheetViewerPanel.classList.contains("open")) fecharVisualizadorPlanilha();
+          return;
+        }
+        if (sheetViewerPanel.classList.contains("open")) return;
+        if (e.key === "ArrowRight") { e.preventDefault(); avancarCarrossel(1); }
+        else if (e.key === "ArrowLeft") { e.preventDefault(); avancarCarrossel(-1); }
+        else if (e.code === "Space" || e.key === " ") { e.preventDefault(); alternarAutoPlay(); }
+      });
+
+      function atualizarBotoesModo(novoModo) {
+        modoVisualizacao = novoModo;
+        if (sheetViewerPanel.classList.contains("open")) fecharVisualizadorPlanilha();
+        const pares = [
+          ["carrossel", "btnModoCarrossel", "btnModoCarrosselMob"],
+          ["3d", "btnModoCarrossel3D", "btnModoCarrossel3DMob"],
+          ["grade", "btnModoGrade", "btnModoGradeMob"]
+        ];
+        pares.forEach(([modo, idDesk, idMob]) => {
+          const ativo = novoModo === modo;
+          const cls = ativo ? "hero-btn hero-btn-cyan active" : "hero-btn hero-btn-blue";
+          document.getElementById(idDesk).className = `${cls} desktop-only-control`;
+          document.getElementById(idMob).className = cls;
+        });
+        renderizarCards(true);
+        iniciarAutoPlay();
+      }
+
+      document.getElementById("btnModoCarrossel").addEventListener("click", () => atualizarBotoesModo("carrossel"));
+      document.getElementById("btnModoCarrossel3D").addEventListener("click", () => atualizarBotoesModo("3d"));
+      document.getElementById("btnModoGrade").addEventListener("click", () => atualizarBotoesModo("grade"));
+
+      document.getElementById("btnModoCarrosselMob").addEventListener("click", () => {
+        atualizarBotoesModo("carrossel");
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById("btnModoCarrossel3DMob").addEventListener("click", () => {
+        atualizarBotoesModo("3d");
+        alternarMenuSuspensoMobile(false);
+      });
+      document.getElementById("btnModoGradeMob").addEventListener("click", () => {
+        atualizarBotoesModo("grade");
+        alternarMenuSuspensoMobile(false);
+      });
+
+      document.getElementById("btnFiltroFavoritos").addEventListener("click", () => {
+        if (sheetViewerPanel.classList.contains("open")) fecharVisualizadorPlanilha();
+        somenteFavoritos = !somenteFavoritos;
+        document.getElementById("btnFiltroFavoritos").classList.toggle("active", somenteFavoritos);
+        indiceCarrossel = 0;
+        renderizarCards(true);
+      });
+
+      document.querySelectorAll("#categoryPills .cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (sheetViewerPanel.classList.contains("open")) fecharVisualizadorPlanilha();
+          document.querySelectorAll("#categoryPills .cat-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          categoriaAtiva = btn.getAttribute("data-cat");
+          indiceCarrossel = 0;
+          renderizarCards(true);
+        });
+      });
+
+      document.getElementById("planilhaSearch").addEventListener("input", () => {
+        if (sheetViewerPanel.classList.contains("open")) fecharVisualizadorPlanilha();
+        indiceCarrossel = 0;
+        renderizarCards(true);
+      });
+
+      document.getElementById("btnToggleMenu").addEventListener("click", () => {
+        const oculto = document.body.classList.toggle("menu-hidden");
+        document.getElementById("iconToggleMenuWrap").innerHTML = svg(oculto ? "menu" : "eyeOff");
+        document.getElementById("txtToggleMenu").textContent = oculto ? "MOSTRAR MENU" : "OCULTAR MENU";
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 640 && mobileDropdownPanel.classList.contains("open")) {
+          alternarMenuSuspensoMobile(false);
+        }
+        if (modoVisualizacao === "carrossel") renderizarCards(true);
+      });
+
+      reaplicarTodosOsIcones();
+      iniciarLocalizacaoClima();
+      setInterval(renderizarSaudacaoEHorario, 1000);
+      setInterval(iniciarLocalizacaoClima, 15 * 60 * 1000);
+      renderizarCards(true);
+      iniciarAutoPlay();
+      tentarAtivarIconesDoSite();
+
+      // Abre diretamente no visualizador caso venha com ?setor=... na URL
+      const params = new URLSearchParams(window.location.search);
+      const setorParam = params.get("setor");
+      if (setorParam) {
+        const planInicial = localizarPlanilhaPorChave(setorParam);
+        if (planInicial && usuarioTemAcesso(planInicial)) {
+          abrirVisualizadorPlanilha(planInicial);
+        }
+      }
+    })();
+  </script>
 </body>
+
 </html>
