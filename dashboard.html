@@ -116,7 +116,7 @@
       100% { transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* ==========================================================================
+  /* ==========================================================================
 2. RESET E FUNDO GLOBAL DA PÁGINA
        ========================================================================== */
     *, *::before, *::after {
@@ -215,7 +215,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: var(--page-gap);
-    }
+    }  
 
     /* ==========================================================================
 4. BARRA SUPERIOR (DESKTOP) E MENU SUSPENSO (MOBILE)
@@ -381,7 +381,7 @@
       border: 1px solid transparent;
       border-radius: clamp(5px, 0.6vw, 8px);
       white-space: nowrap;
-      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .top-nav-link:hover {
@@ -401,13 +401,15 @@
       filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.45));
     }
 
-    /* Regra de autorização da navbar: link sem permissão (apenas transparente e não clicável) */
-    .top-nav-link.nav-sem-acesso,
-    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso,
-    .top-nav-link.nav-sem-acesso:hover,
-    .mobile-dd-nav-grid .top-nav-link.nav-sem-acesso:hover {
-      opacity: 0.35;
+    /* Estilo aplicado pelo auth-guard.js nos links da navbar sem acesso */
+    .top-nav-link.nav-sem-acesso {
+      opacity: 0.34 !important;
+      filter: saturate(0.2);
+      cursor: not-allowed !important;
       pointer-events: none;
+      color: #64748b !important;
+      border-color: transparent !important;
+      background: rgba(15, 23, 42, 0.35) !important;
     }
 
     /* Botão circular de voltar para aba anterior */
