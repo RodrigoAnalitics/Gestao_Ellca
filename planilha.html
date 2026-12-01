@@ -4,12 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ELLCA | BANCO DE DADOS & PLANILHAS</title>
+  <title>ELLCA | SUPERVISÃO DE PRODUÇÃO • PREMIUM</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
+  <!-- Guarda central de autenticação e permissões -->
+  <script src="js/auth-guard.js"></script>
   <script>
     if (sessionStorage.getItem('ellca_auth') !== 'true') {
       window.location.replace('login.html');
@@ -340,10 +342,10 @@
     }
 
     .top-nav-link.nav-sem-acesso {
-      opacity: 0.34;
+      opacity: 0.34 !important;
       filter: saturate(0.25);
       pointer-events: none;
-      cursor: not-allowed;
+      cursor: not-allowed !important;
       color: #64748b !important;
       background: rgba(15, 23, 42, 0.35) !important;
       border-color: rgba(148, 163, 184, 0.14) !important;
@@ -489,7 +491,7 @@
       padding: 15px 22px;
       background:
         linear-gradient(135deg, rgba(14, 32, 66, 0.82) 0%, rgba(9, 17, 36, 0.86) 55%, rgba(15, 32, 64, 0.80) 100%),
-        url('img/Capa_planilha.jpg') center/cover no-repeat;
+        url('img/Programacao.jpg') center/cover no-repeat;
       backdrop-filter: blur(20px) saturate(145%);
       -webkit-backdrop-filter: blur(20px) saturate(145%);
       border: 1px solid rgba(56, 189, 248, 0.32);
@@ -579,7 +581,7 @@
 
     .hero-greeting-pill::-webkit-scrollbar { display: none; }
 
-    #planGreetingText {
+    #supGreetingText {
       display: inline-flex;
       align-items: center;
       flex-wrap: nowrap;
@@ -1835,7 +1837,7 @@
     <div class="top-navbar-collapse">
       <header class="top-navbar">
         <div class="nav-brand-side">
-          <a href="#" class="brand-logo" title="ELLCA">
+          <a href="home.html" class="brand-logo" title="ELLCA">
             <img src="img/logo_ellca.png" alt="Logo ELLCA"
                  onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='inline-flex';" />
             <span id="logoFallback" class="brand-fallback">🌀Ellca</span>
@@ -1843,7 +1845,7 @@
 
           <span class="module-pill">
             <span class="dot"></span>
-            REDES ONLINE • 12ms · BANCO DE DADOS
+            REDES ONLINE • 12ms · SUPERVISÃO PRODUÇÃO
           </span>
 
           <span class="user-avatar-ring" id="userAvatarInitials" title="Rodrigo Lopes">RL</span>
@@ -1860,8 +1862,8 @@
         <nav class="nav-links-side" aria-label="Menu do Portal">
           <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
           <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
-          <a href="#" class="top-nav-link active" data-svg="sheet">PLANILHAS</a>
-          <a href="supervisor.html" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
+          <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+          <a href="supervisor.html" class="top-nav-link active" data-svg="shieldUser">SUPERVISÃO</a>
           <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
           <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
           <button type="button" class="btn-back-circle" id="btnVoltarHome" title="Voltar para a aba anterior" aria-label="Voltar para a aba anterior"></button>
@@ -1874,12 +1876,12 @@
     <div class="mobile-dropdown-panel" id="mobileDropdownPanel" aria-hidden="true">
       <div class="mobile-dd-section-title">Navegação do Portal</div>
       <div class="mobile-dd-nav-grid">
-        <a href="#" class="top-nav-link" data-svg="home">HOME</a>
-        <a href="#" class="top-nav-link" data-svg="pie">DASHBOARD</a>
-        <a href="#" class="top-nav-link active" data-svg="sheet">PLANILHAS</a>
-        <a href="#" class="top-nav-link" data-svg="shieldUser">SUPERVISÃO</a>
-        <a href="#" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
-        <a href="#" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
+        <a href="home.html" class="top-nav-link" data-svg="home">HOME</a>
+        <a href="dashboard.html" class="top-nav-link" data-svg="pie">DASHBOARD</a>
+        <a href="planilha.html" class="top-nav-link" data-svg="sheet">PLANILHAS</a>
+        <a href="supervisor.html" class="top-nav-link active" data-svg="shieldUser">SUPERVISÃO</a>
+        <a href="gerencial.html" class="top-nav-link" data-svg="crown">GERÊNCIA</a>
+        <a href="organograma.html" class="top-nav-link" data-svg="sitemap">ORGANOGRAMA</a>
       </div>
 
       <div class="mobile-dd-section-title">Modo de Exibição</div>
@@ -1899,29 +1901,29 @@
         <div class="hero-title-row">
           <div class="hero-icon-box" id="heroMainIconBox"></div>
           <div class="hero-title-col">
-            <div class="hero-greeting-pill tabular" id="planGreetingPill">
-              <span id="planGreetingIconWrap"></span>
-              <span id="planGreetingText">Olá, Boa tarde, Rodrigo Lopes • Carregando local e clima...</span>
+            <div class="hero-greeting-pill tabular" id="supGreetingPill">
+              <span id="supGreetingIconWrap"></span>
+              <span id="supGreetingText">Olá, Boa tarde, Rodrigo Lopes • Carregando local e clima...</span>
             </div>
-            <h1 class="hero-main-title">PLANILHAS <span>INTELIGENTES</span></h1>
+            <h1 class="hero-main-title">SUPERVISÃO DE <span>PRODUÇÃO</span></h1>
             <p class="hero-subtitle">
-              Controle unificado, bases operacionais e planilhas inteligentes para auditoria, medição, inspeção de campo e acompanhamento por período.
+              Acompanhamento de frentes ativas, programação de campo, produtividade por equipe e controle operacional em tempo real.
             </p>
           </div>
         </div>
 
         <div class="hero-right-stats tabular">
           <div class="quick-stat-pill">
-            <small>Bases Ativas</small>
-            <strong id="statQtdPlanilhas">13 Planilhas</strong>
+            <small>Frentes Ativas</small>
+            <strong id="statQtdFrentes">4 Frentes</strong>
           </div>
           <div class="quick-stat-pill">
-            <small>Auditoria / Dados</small>
-            <strong style="color:#7dd3fc;">92% Aderência</strong>
+            <small>Programado vs. Real</small>
+            <strong style="color:#7dd3fc;">93% Aderência</strong>
           </div>
           <div class="quick-stat-pill">
-            <small>Sincronização</small>
-            <strong style="color:#34d399;">Tempo Real</strong>
+            <small>Status Campo</small>
+            <strong style="color:#34d399;">Em Operação</strong>
           </div>
         </div>
       </div>
@@ -1953,17 +1955,14 @@
     <!-- 3. BARRA DE FILTROS & PESQUISA -->
     <div class="filter-toolbar">
       <div class="category-pills" id="categoryPills">
-        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todas (13)</button>
-        <button type="button" class="cat-btn" data-cat="OPERACIONAL" data-svg="hardHat">Operacional</button>
-        <button type="button" class="cat-btn" data-cat="PESSOAS" data-svg="users">Pessoas</button>
-        <button type="button" class="cat-btn" data-cat="SEGURANÇA" data-svg="helmetSafety">Segurança</button>
-        <button type="button" class="cat-btn" data-cat="ADMINISTRATIVO" data-svg="invoice">Administrativo</button>
-        <button type="button" class="cat-btn" data-cat="GOVERNANÇA" data-svg="sitemap">Governança</button>
-        <button type="button" class="cat-btn" data-cat="SUPORTE" data-svg="building">Suporte</button>
+        <button type="button" class="cat-btn active" data-cat="TODOS" data-svg="layers">Todos (4)</button>
+        <button type="button" class="cat-btn" data-cat="CAMPO" data-svg="hardHat">Campo &amp; Equipes</button>
+        <button type="button" class="cat-btn" data-cat="PLANEJAMENTO" data-svg="calendarCheck">Programação</button>
+        <button type="button" class="cat-btn" data-cat="QUALIDADE" data-svg="clipboardCheck">Qualidade &amp; Segurança</button>
       </div>
 
       <div class="search-box-wrap" id="searchBoxWrap">
-        <input type="text" id="moduleSearch" class="search-input" placeholder="Pesquisar planilha ou base de dados..." />
+        <input type="text" id="moduleSearch" class="search-input" placeholder="Pesquisar frente, equipe ou rotina de supervisão..." />
       </div>
     </div>
 
@@ -1990,7 +1989,7 @@
       <div class="footer-system-text" id="footerSysText">
         <span>Sistema ELLCA <strong>v2.5.0</strong></span>
         <span>•</span>
-        <span>Módulo: <strong>Banco de Dados &amp; Planilhas</strong></span>
+        <span>Módulo: <strong>Supervisão de Produção</strong></span>
       </div>
 
       <div class="footer-right-actions">
@@ -2006,22 +2005,22 @@
   <div class="details-drawer-backdrop" id="detailsBackdrop"></div>
   <aside class="details-drawer" id="detailsDrawer" aria-hidden="true">
     <div class="details-drawer-top">
-      <h3 id="drawerModTitulo">Planilha</h3>
+      <h3 id="drawerModTitulo">Frente de Supervisão</h3>
       <button type="button" class="details-drawer-close" id="btnFecharDrawer" title="Fechar Detalhes" aria-label="Fechar Detalhes"></button>
     </div>
     <p id="drawerModDesc" class="ellipsis-multi" style="font-size:12px; color:#cbd5e1; line-height:1.55; -webkit-line-clamp: 4;"></p>
     <div class="details-meta-grid">
       <div class="details-meta-box">
         <small>Categoria</small>
-        <strong id="drawerModCat">OPERACIONAL</strong>
+        <strong id="drawerModCat">CAMPO</strong>
       </div>
       <div class="details-meta-box">
         <small>Indicador</small>
-        <strong id="drawerModKpi">92% Período</strong>
+        <strong id="drawerModKpi">93% Aderência</strong>
       </div>
       <div class="details-meta-box">
-        <small>Rota</small>
-        <strong id="drawerModRota">#</strong>
+        <small>Área</small>
+        <strong id="drawerModRota">Produção</strong>
       </div>
       <div class="details-meta-box">
         <small>Permissão</small>
@@ -2029,14 +2028,14 @@
       </div>
     </div>
     <div style="font-size:10px; font-weight:800; color:#38bdf8; text-transform:uppercase; letter-spacing:1px;">
-      Campos &amp; Controles Principais
+      Rotinas de Supervisão
     </div>
     <ul class="details-sublist" id="drawerModRecursos"></ul>
     <button type="button" class="btn-drawer-blue" id="btnDrawerAcessar"></button>
   </aside>
 
   <script>
-    (function iniciarPlanilhaPortal() {
+    (function iniciarSupervisor() {
       // ================= ESTADO GLOBAL INICIALIZADO NO TOPO =================
       let modoVisualizacao = "carrossel";
       let categoriaAtiva = "TODOS";
@@ -2048,7 +2047,7 @@
       let assinaturaDomAtual = "";
       let timerBordaSeq = null;
       let indiceBordaSeq = 0;
-      const pilhaHistoricoAbas = ["planilha.html"];
+      const pilhaHistoricoAbas = ["home.html", "supervisor.html"];
 
       let modoIconeAtivo = "nativo"; // "nativo" | "site"
       const cacheIconesSite = {};
@@ -2070,23 +2069,19 @@
         check: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="20 6.5 9.5 17 4.5 12"/></svg>',
         arrowRight: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
         arrowLeft: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+        arrowUp: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
         lock: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.5" y="11" width="17" height="10.5" rx="2.2"/><path d="M7.5 11V7.2a4.5 4.5 0 0 1 9 0V11"/></svg>',
         layers: '<svg class="ico-svg" viewBox="0 0 24 24"><polygon points="12 2.5 2.5 7.5 12 12.5 21.5 7.5 12 2.5"/><polyline points="2.5 16.8 12 21.5 21.5 16.8"/><polyline points="2.5 12.2 12 17 21.5 12.2"/></svg>',
         pie: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 15.8A9.5 9.5 0 1 1 8.2 3"/><path d="M21.5 12A9.5 9.5 0 0 0 12 2.5V12z"/></svg>',
-        trendUp: '<svg class="ico-svg" viewBox="0 0 24 24"><polyline points="21.5 7 13.5 15 8.5 10 2.5 16"/><polyline points="15.5 7 21.5 7 21.5 13"/></svg>',
-        calendar: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/></svg>',
         calendarCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="3.2" y="4.2" width="17.6" height="16.8" rx="2.2"/><line x1="16" y1="2.2" x2="16" y2="6.2"/><line x1="8" y1="2.2" x2="8" y2="6.2"/><line x1="3.2" y1="10" x2="20.8" y2="10"/><polyline points="9 15 11.2 17.2 15.5 13"/></svg>',
-        clock: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="12 6.8 12 12 15.5 14"/></svg>',
-        rotate: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><polyline points="21 3 21 8 16 8"/></svg>',
         sheet: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.2 2.5H6.2a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11.6a2 2 0 0 0 2-2V8z"/><polyline points="14.2 2.5 14.2 8 19.8 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>',
         crown: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m2.5 4.8 2.8 11.4h13.4l2.8-11.4-5.7 6.5L12 4.8l-3.8 6.5-5.7-6.5z"/><line x1="5" y1="19.8" x2="19" y2="19.8"/></svg>',
         shield: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/></svg>',
         shieldUser: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M12 21.8s7.8-3.9 7.8-9.8V5.2L12 2.4 4.2 5.2V12c0 5.9 7.8 9.8 7.8 9.8z"/><circle cx="12" cy="10.2" r="2.4"/></svg>',
         users: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="9.2" cy="7.5" r="3.6"/><path d="M22 20.5v-1.8a3.6 3.6 0 0 0-2.7-3.5"/><path d="M15.8 3.9a3.6 3.6 0 0 1 0 7.2"/></svg>',
-        userPlus: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><line x1="19.5" y1="8.5" x2="19.5" y2="14.5"/><line x1="16.5" y1="11.5" x2="22.5" y2="11.5"/></svg>',
         userCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M15.5 20.5v-1.8a3.8 3.8 0 0 0-3.8-3.8H5.8A3.8 3.8 0 0 0 2 18.7v1.8"/><circle cx="8.8" cy="7.5" r="3.6"/><polyline points="17 11.2 19.2 13.4 22.8 9.4"/></svg>',
-        idBadge: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4.2" y="2.4" width="15.6" height="19.2" rx="2.2"/><circle cx="12" cy="9.2" r="2.4"/><path d="M8 16.2c0-1.8 1.8-3 4-3s4 1.2 4 3"/></svg>',
         clipboardCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 4.2h1.8a2 2 0 0 1 2 2v13.6a2 2 0 0 1-2 2H6.2a2 2 0 0 1-2-2V6.2a2 2 0 0 1 2-2H8"/><rect x="8" y="2.2" width="8" height="4" rx="1.1"/><polyline points="9 14 11.2 16.2 15.2 12"/></svg>',
+        listCheck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg>',
         home: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m3 9.5 9-7 9 7V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9.2 22 9.2 12.5 14.8 12.5 14.8 22"/></svg>',
         sitemap: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="9" y="2.4" width="6" height="4.8" rx="1.1"/><rect x="2.4" y="16.8" width="6" height="4.8" rx="1.1"/><rect x="15.6" y="16.8" width="6" height="4.8" rx="1.1"/><path d="M12 7.2v4.8M5.4 16.8V12h13.2v4.8"/></svg>',
         sliders: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="4.5" y1="21" x2="4.5" y2="14"/><line x1="4.5" y1="10" x2="4.5" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="19.5" y1="21" x2="19.5" y2="16"/><line x1="19.5" y1="12" x2="19.5" y2="3"/><line x1="1.8" y1="14" x2="7.2" y2="14"/><line x1="9.3" y1="8" x2="14.7" y2="8"/><line x1="16.8" y1="16" x2="22.2" y2="16"/></svg>',
@@ -2103,20 +2098,9 @@
         close: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
         headset: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M3.2 18v-6a8.8 8.8 0 0 1 17.6 0v6"/><path d="M20.8 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3.2 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3.2z"/></svg>',
         logout: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M9.2 21H5.2a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>',
-        ruler: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></svg>',
-        boxes: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>',
-        invoice: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M14.5 13.5c0-.8-.9-1.5-2.5-1.5s-2.5.7-2.5 1.5.9 1.3 2.5 1.5 2.5.7 2.5 1.5-.9 1.5-2.5 1.5-2.5-.7-2.5-1.5"/></svg>',
-        truck: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>',
-        fuel: '<svg class="ico-svg" viewBox="0 0 24 24"><line x1="3" y1="22" x2="15" y2="22"/><line x1="4" y1="9" x2="14" y2="9"/><path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"/><path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"/></svg>',
-        building: '<svg class="ico-svg" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg>',
-        wrench: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-        gauge: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>',
-        target: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.8"/></svg>',
         route: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>',
-        compass: '<svg class="ico-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
-        folderOpen: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg>',
         hardHat: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg>',
-        helmetSafety: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v2z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><path d="M14 6a6 6 0 0 1 6 6v3"/></svg>'
+        usersGear: '<svg class="ico-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><circle cx="19" cy="11" r="2"/><path d="M19 8v1M19 13v1M21.6 9.5l-.87.5M17.27 12l-.87.5M21.6 12.5l-.87-.5M17.27 10l-.87-.5"/></svg>'
       };
 
       // ================= ÍCONES DO SITE (LUCIDE CDN) COM FALLBACK NATIVO =================
@@ -2136,23 +2120,19 @@
         check: "check",
         arrowRight: "arrow-right",
         arrowLeft: "arrow-left",
+        arrowUp: "arrow-up",
         lock: "lock",
         layers: "layers",
         pie: "chart-pie",
-        trendUp: "trending-up",
-        calendar: "calendar",
         calendarCheck: "calendar-check",
-        clock: "clock",
-        rotate: "rotate-cw",
         sheet: "file-spreadsheet",
         crown: "crown",
         shield: "shield",
         shieldUser: "shield-check",
         users: "users",
-        userPlus: "user-plus",
         userCheck: "user-check",
-        idBadge: "contact",
         clipboardCheck: "clipboard-check",
+        listCheck: "list-checks",
         home: "home",
         sitemap: "network",
         sliders: "sliders-horizontal",
@@ -2169,20 +2149,9 @@
         close: "x",
         headset: "headphones",
         logout: "log-out",
-        ruler: "ruler",
-        boxes: "package",
-        invoice: "receipt",
-        truck: "truck",
-        fuel: "fuel",
-        building: "building-2",
-        wrench: "wrench",
-        gauge: "gauge",
-        target: "target",
         route: "route",
-        compass: "compass",
-        folderOpen: "folder-open",
         hardHat: "hard-hat",
-        helmetSafety: "hard-hat"
+        usersGear: "user-cog"
       };
 
       function svg(name) {
@@ -2239,279 +2208,86 @@
         }
       }
 
-      const PERMISSOES_POR_USUARIO = {
-        "Administrador": ["todos"],
-        "Rodrigo Lopes": ["todos"],
-        "Arioston Paixão": ["todos"],
-        "Jhonattan Alencar": ["todos"],
-        "Adriana Costa": ["almoxarifado"],
-        "Adriano Leite": ["produtividade", "estrutura", "programacao"],
-        "Elenilson Lima": ["produtividade", "estrutura", "programacao"],
-        "Jadison Santos": ["produtividade", "estrutura", "programacao", "backoffice"],
-        "Janilson Vieira": ["produtividade", "estrutura", "programacao"],
-        "José Amiel": ["produtividade", "estrutura", "programacao"],
-        "Júlio Moura": ["produtividade", "estrutura", "programacao"],
-        "Fabio Lima": ["projeto", "programacao"],
-        "Ana Carolina": ["backoffice"],
-        "Danel Pantoja": ["backoffice"],
-        "Gladson Afonso": ["backoffice"],
-        "Suellem Lopes": ["projeto", "programacao"],
-        "Eduarda Ribeiro": ["rh", "dp"],
-        "Alex Sandro": ["frota"],
-        "Andreza Gomes": ["rh", "dp"],
-        "Vanessa Oliveira": ["rh", "dp"],
-        "Wellington Pantoja": ["rh", "dp"],
-        "Jacqueline Pimentel": ["infraestrutura"],
-        "Fernanda Dantas": ["infraestrutura"]
-      };
-
-      const PLANILHAS_BASE = [
+      const FRENTES_SUPERVISAO = [
         {
-          key: "almox.EPI/EPC",
-          setor: "almoxarifado",
-          categoria: "OPERACIONAL",
-          badge: "EPI/EPC",
-          badgeGold: true,
-          icone: "ruler",
-          imagem: "img/capa_excel.png",
-          titulo: "Almox. EPI/EPC",
-          desc: "Controle de estoque, validade, inspeção e entrega de equipamentos de proteção.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "94%",
-          kpi2Ico: "calendar",
-          kpi2Txt: "Mensal",
-          kpiResumo: "94% · Mensal",
-          url: "#",
-          searchTags: "controle de estoque de EPI e EPC validade inspeção entrega",
-          recursos: ["Conferência por período e equipe", "Histórico de entregas e CA", "Validação de validade e estoque"]
-        },
-        {
-          key: "almoxarifado",
-          setor: "almoxarifado",
-          categoria: "OPERACIONAL",
-          badge: "ALMOXARIFADO",
-          badgeGold: false,
-          icone: "boxes",
-          imagem: "img/capa_excel.png",
-          titulo: "Almoxarifado",
-          desc: "Gestão de materiais, recebimento, inventário e suprimento das equipes.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "96%",
-          kpi2Ico: "rotate",
-          kpi2Txt: "Diário",
-          kpiResumo: "96% · Diário",
-          url: "#",
-          searchTags: "almoxarifado estoque recebimento inventário materiais suprimento",
-          recursos: ["Controle de entradas e saídas", "Inventário e giro de itens", "Rastreabilidade de suprimentos"]
-        },
-        {
-          key: "backoffice",
-          setor: "backoffice",
-          categoria: "ADMINISTRATIVO",
-          badge: "BACKOFFICE",
-          badgeGold: false,
-          icone: "invoice",
-          imagem: "img/capa_excel.png",
-          titulo: "Backoffice",
-          desc: "Suporte administrativo, conferência de processos, medições e faturamento.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "92%",
-          kpi2Ico: "calendar",
-          kpi2Txt: "Mensal",
-          kpiResumo: "92% · Mensal",
-          url: "#",
-          searchTags: "backoffice administrativo conferência processos medições faturamento",
-          recursos: ["Conferência de medições e notas", "Acompanhamento de pendências", "Consolidado de fechamento"]
-        },
-        {
-          key: "dp",
-          setor: "dp",
-          categoria: "PESSOAS",
-          badge: "DP",
-          badgeGold: false,
-          icone: "idBadge",
-          imagem: "img/capa_excel.png",
-          titulo: "DP",
-          desc: "Gestão de ponto, folha de pagamento, benefícios, férias e rotinas trabalhistas.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "98%",
-          kpi2Ico: "clock",
-          kpi2Txt: "Mensal",
-          kpiResumo: "98% · Mensal",
-          url: "#",
-          searchTags: "dp departamento pessoal ponto folha benefícios férias trabalhistas",
-          recursos: ["Apuração de ponto e horas", "Controle de férias e afastamentos", "Conferência de benefícios"]
-        },
-        {
-          key: "dsc",
-          setor: "dsc",
-          categoria: "OPERACIONAL",
-          badge: "DSC",
-          badgeGold: false,
-          icone: "clipboardCheck",
-          imagem: "img/capa_excel.png",
-          titulo: "DSC",
-          desc: "Acompanhamento de indicadores, conformidade em campo e controle de desvios.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "91%",
-          kpi2Ico: "trendUp",
-          kpi2Txt: "Semanal",
-          kpiResumo: "91% · Semanal",
-          url: "#",
-          searchTags: "dsc indicadores conformidade campo desvios qualidade",
-          recursos: ["Monitoramento de desvios", "Indicadores de conformidade", "Histórico de planos de ação"]
-        },
-        {
-          key: "estrutura",
-          setor: "estrutura",
-          categoria: "GOVERNANÇA",
-          badge: "ESTRUTURA",
-          badgeGold: true,
-          icone: "sitemap",
-          imagem: "img/capa_excel.png",
-          titulo: "Estrutura",
-          desc: "Visão organizacional, hierarquia, liderança setorial e integração das áreas.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "100%",
-          kpi2Ico: "users",
-          kpi2Txt: "Geral",
-          kpiResumo: "100% · Geral",
-          url: "#",
-          searchTags: "estrutura organograma hierarquia liderança setores equipes",
-          recursos: ["Mapeamento de cargos e setores", "Distribuição de lideranças", "Integração intersetorial"]
-        },
-        {
-          key: "frota",
-          setor: "frota",
-          categoria: "OPERACIONAL",
-          badge: "FROTA",
-          badgeGold: false,
-          icone: "truck",
-          imagem: "img/capa_excel.png",
-          titulo: "Frota",
-          desc: "Controle de veículos, manutenções preventivas/corretivas, combustível e rastreio.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "93%",
-          kpi2Ico: "fuel",
-          kpi2Txt: "Diário",
-          kpiResumo: "93% · Diário",
-          url: "#",
-          searchTags: "frota veículos manutenção preventiva corretiva combustível rastreio",
-          recursos: ["Controle de manutenções", "Consumo e abastecimento", "Disponibilidade de veículos"]
-        },
-        {
-          key: "infraestrutura",
-          setor: "infraestrutura",
-          categoria: "SUPORTE",
-          badge: "INFRAESTRUTURA",
-          badgeGold: false,
-          icone: "building",
-          imagem: "img/capa_excel.png",
-          titulo: "Infraestrutura",
-          desc: "Manutenção predial, bases operacionais, energia e serviços de apoio.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "95%",
-          kpi2Ico: "wrench",
-          kpi2Txt: "Contínuo",
-          kpiResumo: "95% · Contínuo",
-          url: "#",
-          searchTags: "infraestrutura predial bases operacionais energia manutenção apoio",
-          recursos: ["Acompanhamento de bases", "Manutenção predial e utilidades", "Chamados de serviços gerais"]
-        },
-        {
-          key: "produtividade",
-          setor: "produtividade",
-          categoria: "OPERACIONAL",
-          badge: "PRODUTIVIDADE",
-          badgeGold: true,
-          icone: "gauge",
-          imagem: "img/capa_excel.png",
-          titulo: "Produtividade",
-          desc: "Monitoramento de rendimento, metas operacionais, indicadores e eficiência.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "89%",
-          kpi2Ico: "target",
-          kpi2Txt: "Diário",
-          kpiResumo: "89% · Diário",
-          url: "#",
-          searchTags: "produtividade rendimento metas indicadores eficiência desempenho",
-          recursos: ["Acompanhamento de metas", "Comparativo por equipe e período", "Indicadores de eficiência"]
-        },
-        {
-          key: "programacao",
+          key: "sup_programacao",
           setor: "programacao",
-          categoria: "OPERACIONAL",
-          badge: "PROGRAMAÇÃO",
+          categoria: "PLANEJAMENTO",
+          badge: "AGENDA",
           badgeGold: false,
           icone: "calendarCheck",
-          imagem: "img/capa_excel.png",
-          titulo: "Programação",
-          desc: "Planejamento diário, roteirização de ordens de serviço e alocação de equipes.",
+          imagem: "img/Programacao.jpg",
+          titulo: "PROGRAMAÇÃO DE CAMPO",
+          desc: "Distribuição diária de ordens de serviço, roteirização e alocação das equipes.",
           kpi1Ico: "checkCircle",
-          kpi1Txt: "95%",
+          kpi1Txt: "96%",
           kpi2Ico: "route",
           kpi2Txt: "Diário",
-          kpiResumo: "95% · Diário",
-          url: "#",
-          searchTags: "programação planejamento roteirização ordens de serviço equipes",
-          recursos: ["Distribuição de ordens de serviço", "Roteirização e agenda diária", "Acompanhamento de execução"]
+          kpiResumo: "96% · Diário",
+          url: "#sup-programacao",
+          setorLabel: "Programação",
+          searchTags: "programação campo agenda ordens de serviço roteirização equipes",
+          recursos: ["Distribuição de OS por equipe", "Acompanhamento de roteiros diários", "Reprogramação e prioridades"]
         },
         {
-          key: "projeto",
-          setor: "projeto",
-          categoria: "OPERACIONAL",
-          badge: "PROJETO",
-          badgeGold: false,
-          icone: "compass",
-          imagem: "img/capa_excel.png",
-          titulo: "Projeto",
-          desc: "Análise técnica, levantamentos, desenhos e acompanhamento de obras e projetos.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "90%",
-          kpi2Ico: "folderOpen",
-          kpi2Txt: "Etapas",
-          kpiResumo: "90% · Etapas",
-          url: "#",
-          searchTags: "projeto análise técnica levantamentos desenhos obras acompanhamento",
-          recursos: ["Controle de etapas técnicas", "Levantamentos e especificações", "Status de entregas e obras"]
-        },
-        {
-          key: "rh",
-          setor: "rh",
-          categoria: "PESSOAS",
-          badge: "RH",
-          badgeGold: false,
-          icone: "users",
-          imagem: "img/capa_excel.png",
-          titulo: "RH",
-          desc: "Recrutamento e seleção, integração, treinamentos, desenvolvimento e clima.",
-          kpi1Ico: "checkCircle",
-          kpi1Txt: "94%",
-          kpi2Ico: "userPlus",
-          kpi2Txt: "Mensal",
-          kpiResumo: "94% · Mensal",
-          url: "#",
-          searchTags: "rh recursos humanos recrutamento seleção integração treinamentos clima",
-          recursos: ["Controle de vagas e admissões", "Matriz de treinamentos", "Acompanhamento de equipes"]
-        },
-        {
-          key: "sesmt",
-          setor: "sesmt",
-          categoria: "SEGURANÇA",
-          badge: "SESMT",
+          key: "sup_produtividade",
+          setor: "produtividade",
+          categoria: "CAMPO",
+          badge: "EQUIPES",
           badgeGold: true,
-          icone: "helmetSafety",
-          imagem: "img/capa_excel.png",
-          titulo: "SESMT",
-          desc: "Segurança do trabalho, prevenção de riscos, normas regulamentadoras e saúde ocupacional.",
+          icone: "users",
+          imagem: "img/Card_Produtividade.jpg",
+          titulo: "PRODUÇÃO DE CAMPO",
+          desc: "Acompanhamento diário de entregas, ritmo das equipes e metas por frente.",
+          kpi1Ico: "arrowUp",
+          kpi1Txt: "94%",
+          kpi2Ico: "users",
+          kpi2Txt: "Equipes",
+          kpiResumo: "94% · Equipes",
+          url: "#sup-produtividade",
+          setorLabel: "Produção",
+          searchTags: "produção produtividade campo equipes ritmo metas entregas",
+          recursos: ["Acompanhamento diário por equipe", "Comparativo com meta do dia", "Identificação de atrasos"]
+        },
+        {
+          key: "sup_inspecoes",
+          setor: "sesmt",
+          categoria: "QUALIDADE",
+          badge: "INSPEÇÕES",
+          badgeGold: true,
+          icone: "clipboardCheck",
+          imagem: "img/sesmt.jpg",
+          titulo: "INSPEÇÕES DE CAMPO E BASE",
+          desc: "Vistorias técnicas, conformidade operacional, segurança e organização nas bases.",
+          kpi1Ico: "shield",
+          kpi1Txt: "98%",
+          kpi2Ico: "listCheck",
+          kpi2Txt: "Vistorias",
+          kpiResumo: "98% · Vistorias",
+          url: "#sup-inspecoes",
+          setorLabel: "Inspeções de Campo e Base",
+          searchTags: "inspeções campo base vistorias segurança conformidade checklist",
+          recursos: ["Checklist de campo e bases", "Registro de não conformidades", "Acompanhamento de tratativas"]
+        },
+        {
+          key: "sup_estrutura",
+          setor: "estrutura",
+          categoria: "CAMPO",
+          badge: "ESTRUTURA",
+          badgeGold: false,
+          icone: "sitemap",
+          imagem: "img/estrutura.jpg",
+          titulo: "ESTRUTURA OPERACIONAL",
+          desc: "Visão organizacional, formação de equipes, lideranças e alocação por frente.",
           kpi1Ico: "checkCircle",
-          kpi1Txt: "97%",
-          kpi2Ico: "shield",
-          kpi2Txt: "Contínuo",
-          kpiResumo: "97% · Contínuo",
-          url: "#",
-          searchTags: "sesmt segurança do trabalho prevenção riscos normas saúde ocupacional",
-          recursos: ["Inspeções e normas regulamentadoras", "Prevenção e controle de riscos", "Indicadores de segurança"]
+          kpi1Txt: "100%",
+          kpi2Ico: "usersGear",
+          kpi2Txt: "Equipes",
+          kpiResumo: "100% · Equipes",
+          url: "estrutura.html",
+          setorLabel: "Estrutura",
+          searchTags: "estrutura equipes formação lideranças organização frente campo",
+          recursos: ["Composição e efetivo por frente", "Mapeamento de lideranças de campo", "Cobertura e remanejamento de equipes"]
         }
       ];
 
@@ -2534,11 +2310,57 @@
       const usuarioAtual = sessionStorage.getItem("ellca_user_name") || "Rodrigo Lopes";
       const nomeExibicao = formatarNomeSobrenome(usuarioAtual);
 
-      let setoresSessao = null;
-      try {
-        const raw = sessionStorage.getItem("ellca_user_setores");
-        if (raw) setoresSessao = JSON.parse(raw);
-      } catch { setoresSessao = null; }
+      // ================= CONTROLE DE ACESSO INTEGRADO AO AUTH-GUARD =================
+      function podeAcessarRotaGuard(rotaHref) {
+        const rotaLimpa = String(rotaHref || "").split("/").pop().split("?")[0].toLowerCase();
+        if (!rotaLimpa || rotaLimpa === "#") return true;
+
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.podeAcessarPagina === "function") {
+          return Boolean(window.ELLCA_ACCESS.podeAcessarPagina(rotaLimpa));
+        }
+
+        try {
+          const navSalvo = JSON.parse(sessionStorage.getItem("ellca_navbar_permitido") || "null");
+          if (Array.isArray(navSalvo)) {
+            const listaNav = navSalvo.map(p => String(p).toLowerCase());
+            if (listaNav.includes("*") || listaNav.includes(rotaLimpa)) return true;
+          }
+        } catch {}
+
+        return true;
+      }
+
+      function usuarioTemAcesso(item) {
+        if (!item) return false;
+
+        if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.podeAcessarCard === "function") {
+          return Boolean(window.ELLCA_ACCESS.podeAcessarCard(item.key, item.setor || "produtividade"));
+        }
+
+        try {
+          const cardsPermitidos = JSON.parse(sessionStorage.getItem("ellca_cards_permitidos") || "null");
+          if (Array.isArray(cardsPermitidos)) {
+            const listaCards = cardsPermitidos.map(c => String(c).toLowerCase());
+            if (listaCards.includes("*") || listaCards.includes(String(item.key).toLowerCase())) return true;
+          }
+
+          const setoresSalvos = JSON.parse(sessionStorage.getItem("ellca_user_setores") || "null");
+          if (Array.isArray(setoresSalvos)) {
+            const listaSetores = setoresSalvos.map(s => String(s).toLowerCase());
+            if (listaSetores.includes("todos") || listaSetores.includes("*") || listaSetores.includes(String(item.setor || "").toLowerCase())) {
+              return true;
+            }
+          }
+
+          const navSalvo = JSON.parse(sessionStorage.getItem("ellca_navbar_permitido") || "null");
+          if (Array.isArray(navSalvo)) {
+            const listaNav = navSalvo.map(p => String(p).toLowerCase());
+            return listaNav.includes("*") || listaNav.includes("supervisor.html");
+          }
+        } catch {}
+
+        return true;
+      }
 
       const cardsWrapper = document.getElementById("cardsWrapper");
       const paginationDots = document.getElementById("paginationDots");
@@ -2579,8 +2401,8 @@
         const ss = String(now.getSeconds()).padStart(2, "0");
         const saudacao = obterSaudacaoPorHorario(h);
 
-        const iconWrap = document.getElementById("planGreetingIconWrap");
-        const textEl = document.getElementById("planGreetingText");
+        const iconWrap = document.getElementById("supGreetingIconWrap");
+        const textEl = document.getElementById("supGreetingText");
         const clockEl = document.getElementById("liveClockTxt");
 
         if (iconWrap) iconWrap.innerHTML = svg(estadoClima.icone);
@@ -2595,7 +2417,7 @@
             <span class="pill-item pill-clock">${hh}:${mm}:${ss}</span>
           `;
         }
-        if (clockEl) clockEl.textContent = `Bases Sincronizadas · ${hh}:${mm}`;
+        if (clockEl) clockEl.textContent = `Campo Monitorado · ${hh}:${mm}`;
       }
 
       function reaplicarTodosOsIcones() {
@@ -2608,9 +2430,9 @@
           document.getElementById("btnVoltarHome").innerHTML = svg("arrowLeft");
           document.getElementById("btnVoltarMobile").innerHTML = svg("arrowLeft");
           document.getElementById("iconMobileMenuBtn").innerHTML = svg(mobileDropdownPanel.classList.contains("open") ? "close" : "menu");
-          document.getElementById("heroMainIconBox").innerHTML = svg("sheet");
+          document.getElementById("heroMainIconBox").innerHTML = svg("shieldUser");
           const clockEl = document.getElementById("liveClockTxt");
-          const clockText = clockEl ? clockEl.textContent : "Bases Sincronizadas · --:--";
+          const clockText = clockEl ? clockEl.textContent : "Campo Monitorado · --:--";
           document.getElementById("liveBadgeEl").innerHTML = `${svg("checkCircle")}<span id="liveClockTxt">${clockText}</span>`;
           document.getElementById("favStarIcon").innerHTML = svg("starFilled");
           document.getElementById("iconAutoPlayWrap").innerHTML = svg(autoPlayAtivo ? "pause" : "play");
@@ -2686,82 +2508,36 @@
         }
       }
 
-      const REGRAS_NAVBAR_POR_ROTA = {
-        "home.html": "*",
-        "dashboard.html": "*",
-        "planilha.html": "*",
-        "supervisor.html": ["todos", "produtividade", "estrutura", "programacao", "backoffice", "projeto"],
-        "gerencial.html": ["todos", "gerencial"],
-        "organograma.html": ["todos", "estrutura", "rh", "dp", "gerencial"]
-      };
-
-      function usuarioTemAcessoRota(rotaHref) {
-        const rotaLimpa = String(rotaHref || "").split("/").pop().split("?")[0].toLowerCase();
-        const regra = REGRAS_NAVBAR_POR_ROTA[rotaLimpa];
-        if (!regra || regra === "*") return true;
-
-        const permitidos = obterSetoresPermitidosUsuario();
-        if (permitidos.includes("todos") || permitidos.includes("*")) return true;
-        return regra.some(setorExigido => permitidos.includes(String(setorExigido).toLowerCase()));
-      }
-
-      function aplicarPermissoesNavbar() {
-        document.querySelectorAll(".top-nav-link").forEach(link => {
-          const href = link.getAttribute("href") || "";
-          const autorizado = usuarioTemAcessoRota(href);
-          link.classList.toggle("nav-sem-acesso", !autorizado);
-          link.setAttribute("aria-disabled", String(!autorizado));
-          if (!autorizado) {
-            link.setAttribute("tabindex", "-1");
-            if (!link.dataset.origTitle) {
-              link.dataset.origTitle = link.getAttribute("title") || link.textContent.trim();
-            }
-            link.setAttribute("title", "Acesso não autorizado para o seu perfil");
-          } else {
-            link.removeAttribute("tabindex");
-            if (link.dataset.origTitle) {
-              link.setAttribute("title", link.dataset.origTitle);
-            }
-          }
-        });
-      }
-
-      function obterSetoresPermitidosUsuario() {
-        if (Array.isArray(setoresSessao) && setoresSessao.length > 0) {
-          return setoresSessao.map(s => String(s).toLowerCase());
-        }
-        const lista = PERMISSOES_POR_USUARIO[usuarioAtual] || [];
-        return lista.map(s => String(s).toLowerCase());
-      }
-
-      function usuarioTemAcesso(item) {
-        if (!item.setor) return true;
-        const permitidos = obterSetoresPermitidosUsuario();
-        return permitidos.includes("todos") || permitidos.includes("*") || permitidos.includes(String(item.setor).toLowerCase());
-      }
-
-      function rotaTravada(url) {
-        const destino = String(url || "").trim();
-        return !destino || destino === "#";
+      function temLinkExternoOuPagina(url) {
+        const limpo = String(url || "").trim();
+        return limpo !== "" && limpo !== "#" && !limpo.startsWith("#");
       }
 
       function navegarParaDestino(mod, novaAba = false) {
-        if (!mod || !usuarioTemAcesso(mod) || rotaTravada(mod.url)) return;
-        registrarVisitaAba(mod.url);
-        if (novaAba) window.open(mod.url.trim(), "_blank", "noopener");
-        else window.location.href = mod.url.trim();
+        if (!mod || !usuarioTemAcesso(mod)) return;
+        if (temLinkExternoOuPagina(mod.url)) {
+          if (!podeAcessarRotaGuard(mod.url)) return;
+          registrarVisitaAba(mod.url);
+          if (novaAba) window.open(mod.url.trim(), "_blank", "noopener");
+          else window.location.href = mod.url.trim();
+        } else {
+          abrirDrawerDetalhes(mod.key);
+        }
       }
 
-      const qtdAutorizadas = PLANILHAS_BASE.filter(usuarioTemAcesso).length;
-      document.getElementById("statQtdPlanilhas").textContent = `${qtdAutorizadas} de ${PLANILHAS_BASE.length} Bases`;
-      const btnTodas = document.querySelector('#categoryPills .cat-btn[data-cat="TODOS"]');
-      if (btnTodas) {
-        btnTodas.innerHTML = `${svg("layers")} Todas (${PLANILHAS_BASE.length})`;
+      document.getElementById("statQtdFrentes").textContent = `${FRENTES_SUPERVISAO.length} Frentes`;
+      const btnTodosCat = document.querySelector('#categoryPills .cat-btn[data-cat="TODOS"]');
+      if (btnTodosCat) {
+        btnTodosCat.innerHTML = `${svg("layers")} Todos (${FRENTES_SUPERVISAO.length})`;
       }
 
       document.getElementById("footerUserName").textContent = usuarioAtual;
       document.getElementById("userAvatarInitials").textContent = obterIniciais(usuarioAtual);
       document.getElementById("userAvatarInitials").title = usuarioAtual;
+
+      if (window.ELLCA_ACCESS && typeof window.ELLCA_ACCESS.aplicarNavbar === "function") {
+        window.ELLCA_ACCESS.aplicarNavbar();
+      }
 
       document.getElementById("btnFooterSupport").addEventListener("click", () => {
         alert("E-mail de suporte: Rodrigo.lopes@ellca2.com.br");
@@ -2795,7 +2571,7 @@
       function obterAbaAtual() {
         const path = window.location.pathname || "";
         const nomeArquivo = path.split("/").pop();
-        return nomeArquivo || "planilha.html";
+        return nomeArquivo || "supervisor.html";
       }
 
       function sincronizarHistoricoAbas() {
@@ -2836,7 +2612,7 @@
             return pilhaHistoricoAbas[i];
           }
         }
-        return "#";
+        return "home.html";
       }
 
       function sincronizarLinkAtivoMenu() {
@@ -2844,13 +2620,13 @@
         document.querySelectorAll(".top-nav-link").forEach(link => {
           const destino = (link.getAttribute("href") || "").split("/").pop().toLowerCase();
           link.classList.remove("prev-tab-highlight");
-          link.classList.toggle("active", destino === atual || (atual.includes("planilha") && link.textContent.trim().includes("PLANILHAS")));
+          link.classList.toggle("active", destino === atual);
         });
       }
 
       function atualizarVisualBotaoVoltar() {
         const abaAnterior = descobrirAbaAnterior();
-        const labelAnterior = abaAnterior === "#" ? "ANTERIOR" : abaAnterior.replace(".html", "").toUpperCase();
+        const labelAnterior = abaAnterior.replace(".html", "").toUpperCase();
         [btnVoltarPortal, btnVoltarMobile].forEach(btn => {
           if (!btn) return;
           btn.dataset.prevTab = abaAnterior;
@@ -2866,28 +2642,26 @@
         while (pilhaHistoricoAbas.length > 0 && pilhaHistoricoAbas[pilhaHistoricoAbas.length - 1] === atual) {
           pilhaHistoricoAbas.pop();
         }
-        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "#";
+        const abaAnterior = pilhaHistoricoAbas.pop() || btnVoltarPortal.dataset.prevTab || "home.html";
         try {
           sessionStorage.setItem("ellca_tab_history", JSON.stringify(pilhaHistoricoAbas));
         } catch {}
-        if (abaAnterior && abaAnterior !== "#") {
-          window.location.href = abaAnterior;
-        }
+        window.location.href = abaAnterior;
       }
 
       sincronizarHistoricoAbas();
       atualizarVisualBotaoVoltar();
-      aplicarPermissoesNavbar();
 
       document.querySelectorAll(".top-nav-link").forEach(link => {
         link.addEventListener("click", (e) => {
-          if (link.classList.contains("nav-sem-acesso") || !usuarioTemAcessoRota(link.getAttribute("href"))) {
+          const href = link.getAttribute("href") || "";
+          if (link.classList.contains("nav-sem-acesso") || !podeAcessarRotaGuard(href)) {
             e.preventDefault();
             e.stopPropagation();
             return;
           }
           alternarMenuSuspensoMobile(false);
-          registrarVisitaAba(link.getAttribute("href"));
+          registrarVisitaAba(href);
         });
       });
 
@@ -2898,16 +2672,18 @@
         sessionStorage.removeItem("ellca_auth");
         sessionStorage.removeItem("ellca_user_name");
         sessionStorage.removeItem("ellca_user_setores");
+        sessionStorage.removeItem("ellca_navbar_permitido");
+        sessionStorage.removeItem("ellca_cards_permitidos");
         window.location.href = "login.html";
       });
 
       function obterFavoritos() {
-        try { return JSON.parse(localStorage.getItem("ellca_planilha_favs") || "[]"); }
+        try { return JSON.parse(localStorage.getItem("ellca_supervisor_favs") || "[]"); }
         catch { return []; }
       }
 
       function salvarFavoritos(lista) {
-        localStorage.setItem("ellca_planilha_favs", JSON.stringify(lista));
+        localStorage.setItem("ellca_supervisor_favs", JSON.stringify(lista));
         document.getElementById("favCountTxt").textContent = lista.length;
       }
       document.getElementById("favCountTxt").textContent = obterFavoritos().length;
@@ -2916,7 +2692,7 @@
         const termo = document.getElementById("moduleSearch").value.trim().toLowerCase();
         const favs = obterFavoritos();
 
-        return PLANILHAS_BASE
+        return FRENTES_SUPERVISAO
           .map((mod, idx) => ({ ...mod, origIdx: idx }))
           .filter(mod => {
             const okCat = categoriaAtiva === "TODOS" || mod.categoria === categoriaAtiva;
@@ -2940,7 +2716,6 @@
 
       function criarHtmlCard(mod, favs, slotIdx = 0, slotClass = "") {
         const permitido = usuarioTemAcesso(mod);
-        const travado = rotaTravada(mod.url);
         const isFav = favs.includes(mod.key);
 
         return `
@@ -2968,8 +2743,8 @@
 
                 <div class="card-actions-stack">
                   <div class="acessar-line">
-                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido && !travado ? "" : "disabled"} title="${travado ? "Link pendente (#)" : "Acessar planilha"}">
-                      ${permitido ? `ACESSAR ${svg("arrowRight")}` : `${svg("lock")} BLOQUEADO`}
+                    <button type="button" class="btn-primary-card btn-abrir-mod" data-key="${mod.key}" ${permitido ? "" : "disabled"}>
+                      ${permitido ? "ABRIR" : "BLOQUEADO"}
                     </button>
                     <button type="button" class="btn-info-aba btn-info-detalhes" data-key="${mod.key}" title="Ver detalhes na barra lateral" aria-label="Ver detalhes na barra lateral" ${permitido ? "" : "disabled"}>
                       ${svg("info")}
@@ -2993,13 +2768,18 @@
         cardsWrapper.classList.toggle("mode-3d", modoVisualizacao === "3d");
 
         const qtdVisivel = Math.min(obterQtdVisivelCarrossel(), total);
-        const mostraSetas = modoVisualizacao !== "grade" && (modoVisualizacao === "3d" ? total > 1 : total > qtdVisivel);
-        document.getElementById("carouselNavControls").style.display = mostraSetas ? "inline-flex" : "none";
-        paginationDots.style.display = mostraSetas ? "flex" : "none";
+        const mostraControlesCarrossel = modoVisualizacao !== "grade" && total > 0;
+        const podeNavegar = total > 1;
+        document.getElementById("carouselNavControls").style.display = mostraControlesCarrossel ? "inline-flex" : "none";
+        document.getElementById("btnPrevCard").disabled = !podeNavegar;
+        document.getElementById("btnNextCard").disabled = !podeNavegar;
+        document.getElementById("btnPrevCard").style.opacity = podeNavegar ? "1" : "0.4";
+        document.getElementById("btnNextCard").style.opacity = podeNavegar ? "1" : "0.4";
+        paginationDots.style.display = (modoVisualizacao !== "grade" && podeNavegar) ? "flex" : "none";
 
         const nomeModo = modoVisualizacao === "3d" ? "CARROSSEL 3D" : (modoVisualizacao === "grade" ? "MODO GRADE" : "MODO CARROSSEL");
         document.getElementById("carouselStatusLabel").innerHTML =
-          `${svg("sheet")} EXIBINDO ${total} DE ${PLANILHAS_BASE.length} PLANILHAS · USUÁRIO: ${usuarioAtual.toUpperCase()} · ${nomeModo}`;
+          `${svg("shieldUser")} EXIBINDO ${total} DE ${FRENTES_SUPERVISAO.length} FRENTES · USUÁRIO: ${usuarioAtual.toUpperCase()} · ${nomeModo}`;
 
         if (total === 0) {
           assinaturaDomAtual = "vazio";
@@ -3007,7 +2787,7 @@
             <div class="card-3d-wrap" style="grid-column: 1 / -1; position: relative; height: auto; max-height: none; max-width: 100%;">
               <div class="card-surface">
                 <div class="card-body" style="text-align:center; padding:24px; min-height:160px;">
-                  <strong style="color:#7dd3fc; font-size:15px;">Nenhuma planilha encontrada para o filtro atual.</strong>
+                  <strong style="color:#7dd3fc; font-size:15px;">Nenhuma frente encontrada para o filtro atual.</strong>
                   <span style="font-size:12px; color:#94a3b8; margin-top:4px;">Limpe a busca ou altere a categoria selecionada.</span>
                 </div>
               </div>
@@ -3092,7 +2872,7 @@
         cardsWrapper.querySelectorAll(".btn-abrir-mod").forEach(btn => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const mod = PLANILHAS_BASE.find(m => m.key === btn.getAttribute("data-key"));
+            const mod = FRENTES_SUPERVISAO.find(m => m.key === btn.getAttribute("data-key"));
             if (!mod || !usuarioTemAcesso(mod)) return;
             navegarParaDestino(mod, false);
           });
@@ -3101,7 +2881,7 @@
         cardsWrapper.querySelectorAll(".btn-info-detalhes").forEach(btn => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const mod = PLANILHAS_BASE.find(m => m.key === btn.getAttribute("data-key"));
+            const mod = FRENTES_SUPERVISAO.find(m => m.key === btn.getAttribute("data-key"));
             if (!mod || !usuarioTemAcesso(mod)) return;
             abrirDrawerDetalhes(mod.key);
           });
@@ -3159,18 +2939,19 @@
       }
 
       function abrirDrawerDetalhes(key) {
-        const mod = PLANILHAS_BASE.find(m => m.key === key);
+        const mod = FRENTES_SUPERVISAO.find(m => m.key === key);
         if (!mod) return;
         itemAtualDrawer = mod;
         const permitido = usuarioTemAcesso(mod);
-        const travado = rotaTravada(mod.url);
+        const possuiPagina = temLinkExternoOuPagina(mod.url);
+        const rotaPermitida = !possuiPagina || podeAcessarRotaGuard(mod.url);
 
         document.getElementById("drawerModTitulo").textContent = mod.titulo;
         document.getElementById("drawerModTitulo").title = mod.titulo;
         document.getElementById("drawerModDesc").textContent = mod.desc;
         document.getElementById("drawerModCat").textContent = mod.categoria;
         document.getElementById("drawerModKpi").textContent = mod.kpiResumo;
-        document.getElementById("drawerModRota").textContent = travado ? "Não vinculado (#)" : mod.url;
+        document.getElementById("drawerModRota").textContent = mod.setorLabel;
         document.getElementById("drawerModPerm").textContent = permitido ? "AUTORIZADO" : "BLOQUEADO";
         document.getElementById("drawerModPerm").style.color = permitido ? "#34d399" : "#f87171";
 
@@ -3182,13 +2963,15 @@
         `).join("");
 
         const btnDrawer = document.getElementById("btnDrawerAcessar");
-        const podeClicar = permitido && !travado;
+        const podeClicar = permitido && possuiPagina && rotaPermitida;
         btnDrawer.disabled = !podeClicar;
         btnDrawer.style.opacity = podeClicar ? "1" : "0.45";
         btnDrawer.style.pointerEvents = podeClicar ? "auto" : "none";
         btnDrawer.innerHTML = !permitido
           ? `${svg("lock")} ACESSO BLOQUEADO`
-          : (travado ? `${svg("lock")} LINK PENDENTE` : `ACESSAR ${svg("arrowRight")}`);
+          : (possuiPagina
+              ? (rotaPermitida ? `ABRIR PAINEL DE SUPERVISÃO ${svg("shieldUser")}` : `${svg("lock")} ROTA RESTRITA`)
+              : `${svg("checkCircle")} MÓDULO EM IMPLANTAÇÃO`);
 
         detailsBackdrop.classList.add("open");
         detailsDrawer.classList.add("open");
@@ -3216,7 +2999,6 @@
       document.getElementById("btnPrevCard").addEventListener("click", () => avancarCarrossel(-1));
       document.getElementById("btnNextCard").addEventListener("click", () => avancarCarrossel(1));
 
-      // Suporte a gesto de arraste (swipe) em telas touch
       let touchStartX = 0;
       let touchStartY = 0;
       cardsWrapper.addEventListener("touchstart", (e) => {
